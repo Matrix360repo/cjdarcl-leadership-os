@@ -151,3 +151,31 @@ export function retrievedUrl(url: string | undefined, citations: { url: string }
     return sameHost ? url : null;
   } catch { return null; }
 }
+
+/**
+ * Confirms a source link is real by opening it: 2xx/3xx only, and a deep link that
+ * silently redirects to the site's home page (a common "not found" pattern) is rejected.
+ */
+export async function urlExists(url: string, timeoutMs = 8000): Promise<string | null> {
+  let u: URL;
+  try { u = new URL(url); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(u.toString(), {
+      redirect: 'follow', signal: ctl.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LeadershipOS-SourceCheck/1.0)', Accept: 'text/html,application/pdf,*/*' },
+    });
+    r.body?.cancel().catch(() => {});
+    if (r.status >= 400) return null;
+    const final = new URL(r.url || u.toString());
+    if (u.pathname.length > 1 && (final.pathname === '/' || final.pathname === '')) return null;
+    return u.toString();
+  } catch { return null; } finally { clearTimeout(t); }
+}
+
+/** A source is accepted if the search tool retrieved it, or if the page is confirmed to exist. */
+export async function verifiedSource(url: string | undefined, citations: { url: string }[]): Promise<string | null> {
+  return retrievedUrl(url, citations) ?? (url ? urlExists(url) : null);
+}

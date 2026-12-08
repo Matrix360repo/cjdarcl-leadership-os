@@ -8,7 +8,7 @@
 //   (event_type "competitor_observation") so history builds up over time.
 // ============================================================
 import { webSearch, cleanUrl, hostOf } from '@/lib/web/search';
-import { db, companyId, getCompanyProfile, hash, normaliseTitle, extractJSON, retrievedUrl, todayIST } from './core';
+import { db, companyId, getCompanyProfile, hash, normaliseTitle, extractJSON, verifiedSource, todayIST } from './core';
 
 export const OBSERVATION_TYPES = ['Expansion', 'Service launch', 'Partnership', 'Major contract', 'Customer win', 'Technology', 'Pricing / service change', 'Financial results', 'Leadership / corporate', 'Other'];
 
@@ -31,14 +31,18 @@ export async function discoverCompetitors(force = false): Promise<Record<string,
     `Return ONLY a JSON array: [{"name":"official company name","website":"https://...","segment":"main services","hq":"city","listed":true|false,"ticker":"NSE/BSE symbol or null","why":"one sentence on how they compete","source":"URL backing this"}]`,
     { timeoutMs: 120000 }
   );
-  if (!r || !r.citations.length) throw new Error('competitor discovery: web search returned no sourced result');
+  if (!r) throw new Error('competitor discovery: web search unavailable');
   const items = extractJSON<{ name?: string; website?: string; segment?: string; hq?: string; listed?: boolean; ticker?: string | null; why?: string; source?: string }[]>(r.text) ?? [];
   const self = profile.name.toLowerCase().split(' ').slice(0, 2).join(' ');
   const known = new Set(current.map((c) => c.id));
-  const rows = items
-    .filter((c) => c.name && !c.name.toLowerCase().includes(self))
-    .slice(0, profile.competitorCount)
-    .map((c) => ({
+  const candidates = items.filter((c) => c.name && !c.name.toLowerCase().includes(self)).slice(0, profile.competitorCount);
+  // Each competitor must be backed by a source that was retrieved or confirmed to exist
+  const sources = await Promise.all(candidates.map((c) => verifiedSource(c.source, r.citations)));
+  const rejected = candidates.filter((_, i) => !sources[i]).map((c) => c.name);
+  const rows = candidates
+    .map((c, i) => ({ c, src: sources[i] }))
+    .filter((x) => x.src)
+    .map(({ c, src }) => ({
       id: `COMP-${slug(c.name!)}`,
       company_id: companyId(),
       name: c.name!,
@@ -46,7 +50,7 @@ export async function discoverCompetitors(force = false): Promise<Record<string,
       description: c.why ?? '',
       attributes: {
         website: c.website ?? null, segment: c.segment ?? null, hq: c.hq ?? null, listed: !!c.listed, ticker: c.ticker ?? null,
-        discoveredAt: new Date().toISOString(), discoverySource: retrievedUrl(c.source, r.citations) ?? r.citations[0].url,
+        discoveredAt: new Date().toISOString(), discoverySource: src,
       },
     }))
     .filter((row) => force || !known.has(row.id));
@@ -54,7 +58,8 @@ export async function discoverCompetitors(force = false): Promise<Record<string,
     const { error } = await db().from('entities').upsert(rows);
     if (error) throw new Error('competitor store failed: ' + error.message);
   }
-  return { discovered: rows.length, tracked: current.length + rows.filter((x) => !known.has(x.id)).length, names: rows.map((x) => x.name) };
+  if (!rows.length && !current.length) throw new Error('competitor discovery: no competitor had a verifiable source' + (rejected.length ? ' (' + rejected.join(', ') + ')' : ''));
+  return { discovered: rows.length, tracked: current.length + rows.filter((x) => !known.has(x.id)).length, names: rows.map((x) => x.name), rejectedNoSource: rejected };
 }
 
 interface RawObs { date?: string; type?: string; title?: string; summary?: string; url?: string; source?: string }
@@ -74,8 +79,10 @@ async function researchOne(c: Competitor, today: string) {
   let rejected = 0;
   const rows = [];
   const seen = new Set<string>();
-  for (const o of parsed.observations ?? []) {
-    const url = retrievedUrl(o.url, r.citations);
+  const obs = Array.isArray(parsed.observations) ? parsed.observations : [];
+  const obsUrls = await Promise.all(obs.map((o) => verifiedSource(o.url, r.citations)));
+  for (const [i, o] of obs.entries()) {
+    const url = obsUrls[i];
     const t = o.date ? Date.parse(o.date) : NaN;
     if (!url || !o.title || Number.isNaN(t) || (Date.now() - t) / 86400e3 > 60 || t - Date.now() > 86400e3) { rejected++; continue; }
     const th = hash(normaliseTitle(o.title));
@@ -104,7 +111,7 @@ async function researchOne(c: Competitor, today: string) {
   // Snapshot: keep only if its numbers come from a retrieved source; append to dated history
   let snapshot = false;
   const s = parsed.snapshot;
-  const sUrl = s && retrievedUrl(s.url, r.citations);
+  const sUrl = s ? await verifiedSource(s.url, r.citations) : null;
   if (s && sUrl) {
     const history = (Array.isArray(c.attributes?.snapshots) ? (c.attributes.snapshots as unknown[]) : []).slice(-29);
     const snap = { ...s, url: cleanUrl(sUrl), capturedAt: today };

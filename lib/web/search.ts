@@ -97,7 +97,7 @@ export async function webSearch(
         citations.push({ url, title: src.title });
       }
     }
-    if (!citations.length) console.warn('webSearch: no sources returned', JSON.stringify((data.output ?? []).map((o: { type: string }) => o.type)));
+    if (!citations.length) console.warn('webSearch: no sources returned', JSON.stringify((data.output ?? []).filter((o: { type: string }) => o.type === 'web_search_call').map((o: { action?: unknown; status?: string }) => ({ status: o.status, action: o.action }))).slice(0, 400));
     // Clean tracking params inside the text too
     text = text.replace(/\?utm_source=openai/g, '').replace(/&utm_source=openai/g, '');
     if (!text.trim()) return null;

@@ -6,7 +6,7 @@
 // (event_type "industry_news"). History is kept, so it is searchable.
 // ============================================================
 import { webSearch, cleanUrl, hostOf } from '@/lib/web/search';
-import { db, companyId, getCompanyProfile, hash, normaliseTitle, llmJSON, extractJSON, retrievedUrl, todayIST } from './core';
+import { db, companyId, getCompanyProfile, hash, normaliseTitle, llmJSON, extractJSON, verifiedSource, todayIST } from './core';
 
 export const NEWS_CATEGORIES = ['Policy & Regulation', 'Market & Demand', 'Fuel & Costs', 'Deals & Investments', 'Technology & EV', 'Infrastructure', 'Warehousing & Cold Chain', 'Competitors'];
 export const OPPORTUNITY_TYPES = ['New business', 'Cost saving', 'Partnership', 'Risk mitigation', 'Regulatory', 'Technology', 'Investment', 'None'];
@@ -51,9 +51,11 @@ export async function scanNews(): Promise<Record<string, unknown>> {
   const seen = new Set<string>();
   for (const { r } of searches) {
     if (!r) continue;
-    const items = extractJSON<RawNews[]>(r.text) ?? [];
-    for (const it of Array.isArray(items) ? items : []) {
-      const url = retrievedUrl(it.url, r.citations);
+    const parsed = extractJSON<RawNews[]>(r.text) ?? [];
+    const items = Array.isArray(parsed) ? parsed : [];
+    const urls = await Promise.all(items.map((it) => verifiedSource(it.url, r.citations)));
+    for (const [i, it] of items.entries()) {
+      const url = urls[i];
       const published = validDate(it.published);
       if (!url || !published || !it.headline) { rejected++; continue; }
       const key = cleanUrl(url).replace(/[?#].*$/, '');
