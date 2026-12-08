@@ -2883,8 +2883,8 @@ async function notesAIAsk(prompt){
   msgs.scrollTop=msgs.scrollHeight;
   try{
     const r=await askBackend('Here are my current leadership notes:\n\n'+notes+'\n\nRequest: '+prompt+'\n\nBe concise and executive-ready; give numbered actions with owners and dates where useful.','notes','executive');
-    const reply=escapeHtml(r.text)+'<div style="margin-top:6px;color:#64748B;font-style:italic">— '+escapeHtml(r.agentName||'')+'</div>';
-    document.getElementById(thinkId).outerHTML=`<div style="background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:#C8D6E8;line-height:1.65;white-space:pre-wrap;">${reply}</div>`;
+    const reply=renderMarkdown(r.text)+'<div style="margin-top:6px;color:#64748B;font-style:italic">— '+escapeHtml(r.agentName||'')+'</div>';
+    document.getElementById(thinkId).outerHTML=`<div style="background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:#C8D6E8;line-height:1.65;">${reply}</div>`;
   }catch(e){
     document.getElementById(thinkId).outerHTML=`<div style="background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2);border-radius:8px;padding:8px 12px;font-size:11px;color:#FF4757;">AI unavailable — check API connectivity.</div>`;
   }
@@ -2990,7 +2990,50 @@ All data is tagged with provenance: [VERIFIED] from DRHP filings, [BENCHMARK] fr
 }
 
 function escapeHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function renderMarkdown(text) {
+// ═══════════════════════════════════════
+// SOURCES — pull "[Source: ...]" citations out of the answer text and
+// show them as small clickable chips under the reply.
+// ═══════════════════════════════════════
+const SOURCE_BLOCK_RE=/\[Sources?:\s*((?:[^\[\]]|\[[^\]]*\]\([^)]*\))*)\]/gi;
+function extractSources(text){
+  const urls=[];let internal=false;
+  const addUrl=(u,label)=>{u=u.replace(/[),.;]+$/,'');if(!urls.some(x=>x.url===u))urls.push({url:u,label:label||''});};
+  let body=String(text).replace(SOURCE_BLOCK_RE,(m,inner)=>{
+    let rest=inner.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(mm,label,u)=>{addUrl(u,label);return ' ';});
+    rest=rest.replace(/https?:\/\/[^\s,\]]+/g,(u)=>{addUrl(u);return ' ';});
+    if(/[A-Za-z0-9]/.test(rest))internal=true; // Company Brain ids such as CJD-xxxx, REPORT
+    return '';
+  });
+  // A trailing bare "Sources:" line with links
+  body=body.replace(/\n\s*(?:\*\*)?Sources?:?(?:\*\*)?\s*\n?((?:\s*[-•*]?\s*(?:\[[^\]]+\]\()?https?:\/\/\S+\)?\s*)+)$/i,(m,list)=>{
+    list.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(mm,l,u)=>{addUrl(u,l);return '';}).replace(/https?:\/\/[^\s)\]]+/g,(u)=>{addUrl(u);return '';});
+    return '';
+  });
+  body=body.replace(/[ \t]+([.,;:])/g,'$1').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  return {body,urls,internal};
+}
+function hostLabel(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}}
+function sourcesHtml(urls,internal){
+  if(!urls.length&&!internal)return '';
+  const chip='display:inline-flex;align-items:center;gap:4px;padding:3px 9px;margin:4px 6px 0 0;border-radius:999px;font-size:11px;line-height:1.4;text-decoration:none;border:1px solid var(--bd,rgba(148,163,184,.35));background:rgba(13,110,253,0.06);color:var(--ab,#4D9FFF);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;';
+  const seen=new Set();let chips='';
+  for(const s of urls){
+    const h=hostLabel(s.url);if(seen.has(h))continue;seen.add(h);
+    const title=escapeHtml(s.label?(s.label+' — '+s.url):s.url).replace(/"/g,'&quot;');
+    chips+='<a href="'+escapeHtml(s.url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" title="'+title+'" style="'+chip+'">🔗 '+escapeHtml(h)+'</a>';
+  }
+  if(internal)chips+='<span title="CJ Darcl Company Brain (Supabase)" style="'+chip+'cursor:default;">🗄️ Company data</span>';
+  return '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd,rgba(148,163,184,.35));"><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-right:6px;">Sources</span>'+chips+'</div>';
+}
+function renderMarkdown(text){
+  // keep the "— Agent · n sources" footer as the last line
+  const t=String(text);const fm=t.match(/\n\n\*— [^\n]*\*\s*$/);
+  const footer=fm?fm[0]:'';const main=fm?t.slice(0,fm.index):t;
+  const {body,urls,internal}=extractSources(main);
+  return renderMarkdownCore(body)+sourcesHtml(urls,internal)+(footer?renderMarkdownCore(footer.trim()):'');
+}
+
+function renderMarkdownCore(text) {
   // Process line by line for clean numbered list handling
   const lines = escapeHtml(text).split('\n');
   let html = '';
@@ -2998,6 +3041,7 @@ function renderMarkdown(text) {
     let line = lines[i];
     // Apply inline formatting first
     line = line
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--ab);text-decoration:underline">$1</a>')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
       .replace(/`(.*?)`/g, '<code style="background:var(--bd);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;">$1</code>');
