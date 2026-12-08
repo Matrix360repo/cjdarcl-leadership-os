@@ -769,13 +769,17 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
   // 2. Build brain context (+ live web search for time-sensitive or uncovered company questions)
   const timeSensitive = WEB_TRIGGER.test(query);
   const scope = await departmentScope(department);
+  // A department-scoped user must not get company figures from the web either (that would
+  // bypass the scope); public market and competitor news stays available.
+  const companyQuestion = COMPANY_TRIGGER.test(query);
+  const webAllowed = !scope.allowed || !companyQuestion;
   const [brain, earlyWeb, intel] = await Promise.all([
     buildBrainContext(query, primaryAgentId as AgentId, scope.allowed),
-    timeSensitive ? buildWebContext(query) : Promise.resolve(null),
+    timeSensitive && webAllowed ? buildWebContext(query) : Promise.resolve(null),
     buildMarketIntel(query),
   ]);
   let web = earlyWeb;
-  if (!web && !timeSensitive && brain.citations.length === 0 && COMPANY_TRIGGER.test(query)) {
+  if (!web && webAllowed && !timeSensitive && brain.citations.length === 0 && companyQuestion) {
     web = await buildWebContext(query);
   }
   const brainContext = scope.instruction + brain.context + intel.context + (web?.context ?? '');
