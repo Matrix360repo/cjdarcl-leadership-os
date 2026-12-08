@@ -176,6 +176,8 @@ export async function urlExists(url: string, timeoutMs = 8000): Promise<string |
 }
 
 /** A source is accepted if the search tool retrieved it, or if the page is confirmed to exist. */
-export async function verifiedSource(url: string | undefined, citations: { url: string }[]): Promise<string | null> {
+export async function verifiedSource(raw: string | undefined, citations: { url: string }[]): Promise<string | null> {
+  // Models sometimes join several links in one field: keep the first well-formed URL only
+  const url = raw?.match(/https?:\/\/[^\s"'<>,;]+/)?.[0]?.split(/%20/)[0]?.replace(/[).\]]+$/, '');
   return retrievedUrl(url, citations) ?? (url ? urlExists(url) : null);
 }

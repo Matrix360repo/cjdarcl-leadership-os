@@ -21,6 +21,8 @@ export function createServerClient() {
       autoRefreshToken: false,
       persistSession: false,
     },
+    // Always read fresh rows: Next.js may otherwise reuse an identical earlier read
+    global: { fetch: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, { ...init, cache: 'no-store' }) },
   });
 }
 
