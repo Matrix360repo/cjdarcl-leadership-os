@@ -244,7 +244,12 @@ const INTENT_PATTERNS: Array<{
     agent: 'risk-sentinel',
   },
   {
-    patterns: [/execution|milestone|progress|delivery|KPI|status|tracker|on.track|delayed/i],
+    patterns: [/execution|execute|milestones?|tracker|track(ing)?\b|on.track|delayed|implementation|action plan|rollout|deadline/i],
+    agent: 'execution-tracker',
+    weight: 4,
+  },
+  {
+    patterns: [/progress|delivery|KPI|status/i],
     agent: 'execution-tracker',
   },
   {
@@ -264,13 +269,19 @@ const INTENT_PATTERNS: Array<{
     weight: 2,
   },
   {
+    patterns: [/\bnews\b|latest|recent(ly)?|announce|press release|\bIPO\b|DRHP|RHP|SEBI|listing|this week|today/i],
+    agent: 'research-coordinator',
+    weight: 3,
+  },
+  {
     patterns: [/decision|recommend|advise|option|choice|priority|should (I|we)|what should|invest(ment)?/i],
     agent: 'decision-advisor',
     weight: 2,
   },
   {
-    patterns: [/governance|delegation|authority|approve|HIOF|patent|compliance/i],
+    patterns: [/governance|delegation|authority|approv(e|al)|board|HIOF|patent|escalat|sign.off|human.in.the.loop/i],
     agent: 'governance-guardian',
+    weight: 4,
   },
   {
     patterns: [/learn|lessons?|retrospective|what worked|past decisions|pattern|capability|performance history/i],
@@ -359,6 +370,9 @@ ${AGENT_SKILLS[agentId] ?? config.description}
    COMPANY INTELLIGENCE CONTEXT below, which is fetched live from the Company Brain for this
    question. Cite them as [Source: <id>] and give the period (e.g. FY2026, Q1 FY2027).
    Never invent or "remember" a company figure. Never compare a quarter with a full year as if alike.
+   When the context already holds a computed ratio, use it as-is instead of recalculating
+   (e.g. closing_receivables_days_proxy IS the DSO figure; ebitda_margin, pat_margin are given).
+   If you must calculate, show the inputs and double-check the arithmetic before stating a trend.
 2. Everything else — general business, finance, accounting, economics, logistics industry,
    management concepts, definitions, how-to, current-affairs background, or any question that has
    nothing to do with the company — answer fully and helpfully from your own knowledge. You do not

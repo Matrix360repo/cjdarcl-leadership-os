@@ -75,7 +75,7 @@ const SYNONYMS: Record<string, string[]> = {
   profit: ['pat', 'pbt'], profitability: ['pat', 'margin', 'ebitda'], earnings: ['pat', 'ebitda'],
   debt: ['borrowings'], borrowing: ['borrowings'], loans: ['borrowings'], leverage: ['borrowings', 'lease'],
   interest: ['finance_cost'], finance: ['finance_cost'], cash: ['cash'], liquidity: ['cash', 'receivable'],
-  receivables: ['receivable'], collection: ['receivable'], collections: ['receivable'], dso: ['receivable'],
+  receivables: ['receivable'], collection: ['receivable'], collections: ['receivable'], dso: ['receivables_days', 'receivable'], debtor: ['receivable'],
   fleet: ['fleet'], trucks: ['fleet'], vehicles: ['fleet'], lorry: ['lorry'], warehouse: ['warehouse'],
   warehousing: ['warehouse'], customers: ['customer'], clients: ['customer'],
   concentration: ['top_ten_customer', 'customer'], concentrated: ['top_ten_customer', 'customer'],
