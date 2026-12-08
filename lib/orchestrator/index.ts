@@ -227,6 +227,12 @@ const INTENT_PATTERNS: Array<{
     financial: true,
   },
   {
+    patterns: [/\bDSO\b|receivables?|working capital|debtor days|collections?/i],
+    agent: 'financial-intelligence',
+    financial: true,
+    weight: 3,
+  },
+  {
     patterns: [/strategy|strategic|competitive|competitors?|rivals?|peers?|market share|positioning|vision|mission|long.term|growth plan/i],
     agent: 'strategy-navigator',
     weight: 2,
