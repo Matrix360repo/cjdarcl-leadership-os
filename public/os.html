@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CJ Darcl · Executive Intelligence</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════
    DESIGN TOKENS — DARK THEME (Matrix360)
@@ -940,6 +940,139 @@ body{
   transition:background .2s;
 }
 .topic-launch-btn:hover{background:var(--gold-light)}
+</style>
+<style>
+/* ═══════════════════════════════════════════
+   RICH CHAT — typography, bubbles, markdown
+═══════════════════════════════════════════ */
+:root,[data-theme="dark"]{
+  --ab:var(--blue);--el:var(--navy-light);--tp:var(--text-1);--tm:var(--text-3);--bd:var(--border);--hv:var(--navy-hover);--as:var(--gold);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --chat-ai-bg:linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015));
+  --chat-ai-border:rgba(255,255,255,0.09);
+  --chat-user-bg:linear-gradient(135deg,rgba(255,184,0,0.20),rgba(255,184,0,0.09));
+  --chat-user-border:rgba(255,184,0,0.32);
+  --chat-shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px -12px rgba(0,0,0,.45);
+  --chat-heading:#F4E3B5;
+  --chat-strong:#FFFFFF;
+  --chat-body:#D9E3F0;
+}
+[data-theme="light"]{
+  --chat-ai-bg:linear-gradient(180deg,#FFFFFF,#FAFBFD);
+  --chat-ai-border:rgba(13,27,42,0.09);
+  --chat-user-bg:linear-gradient(135deg,rgba(201,137,0,0.14),rgba(201,137,0,0.06));
+  --chat-user-border:rgba(201,137,0,0.35);
+  --chat-shadow:0 1px 2px rgba(13,27,42,.06),0 8px 24px -14px rgba(13,27,42,.25);
+  --chat-heading:#5A3D00;
+  --chat-strong:#0D1B2A;
+  --chat-body:#22364F;
+}
+body{font-feature-settings:'cv11','ss01','ss03';-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+.chat-panel{border-radius:16px;padding:18px 18px 16px;box-shadow:var(--chat-shadow)}
+.chat-panel-title{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-0.01em;color:var(--text-1);font-variation-settings:'opsz' 36}
+
+.chat-area,#modal-chat-area,#intel-messages{gap:14px !important;scroll-behavior:smooth}
+.chat-area{max-height:440px;padding:2px 4px 2px 0}
+.chat-area:empty{min-height:0;margin-bottom:0}
+
+.ai-bubble{
+  position:relative;
+  background:var(--chat-ai-bg);
+  border:1px solid var(--chat-ai-border);
+  border-left:1px solid var(--chat-ai-border);
+  border-radius:4px 16px 16px 16px;
+  padding:14px 18px 14px 20px;
+  color:var(--chat-body);
+  font-family:var(--font-body);
+  font-size:14.5px;line-height:1.72;letter-spacing:-0.003em;
+  box-shadow:var(--chat-shadow);
+  max-width:100%;
+  animation:bubbleIn .28s ease-out;
+}
+.ai-bubble::before{
+  content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--teal-mid),var(--gold));
+}
+.ai-bubble.user-bubble{
+  align-self:flex-end;max-width:82%;
+  background:var(--chat-user-bg);
+  border:1px solid var(--chat-user-border);
+  border-radius:16px 16px 4px 16px;
+  padding:11px 16px;
+  color:var(--text-1);font-weight:500;font-size:14px;line-height:1.55;
+}
+.ai-bubble.user-bubble::before{display:none}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* markdown */
+.md{display:flex;flex-direction:column;gap:2px}
+.md-p{margin:0 0 8px}
+.md-p:last-child{margin-bottom:0}
+.md strong{color:var(--chat-strong);font-weight:650}
+.md em{font-style:italic;color:var(--text-2)}
+.md-h{font-family:var(--font-display);font-weight:600;color:var(--chat-heading);letter-spacing:-0.012em;line-height:1.3;margin:12px 0 6px;font-variation-settings:'opsz' 48}
+.md-h:first-child{margin-top:0}
+h2.md-h{font-size:19px}
+h3.md-h{font-size:16.5px}
+h4.md-h{font-size:14.5px;font-family:var(--font-body);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2)}
+.md-label{font-family:var(--font-display);font-size:15.5px;font-weight:600;color:var(--chat-heading);margin:10px 0 4px}
+.md-label:first-child{margin-top:0}
+.md-ol,.md-ul{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
+.md-ol li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(127,140,160,0.07);border:1px solid var(--chat-ai-border)}
+.md-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#0D1B2A;background:linear-gradient(135deg,var(--gold-light),var(--gold));margin-top:1px}
+.md-ul li{display:flex;gap:10px;align-items:flex-start;padding-left:2px}
+.md-ul li::before{content:'';flex:0 0 6px;height:6px;margin-top:10px;border-radius:2px;transform:rotate(45deg);background:var(--teal-mid)}
+.md-li{flex:1;min-width:0}
+.md-sub{position:relative;margin-top:5px;padding-left:16px;font-size:13.5px;color:var(--text-2)}
+.md-sub::before{content:'';position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--text-3)}
+.md-quote{margin:6px 0 10px;padding:8px 14px;border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 10px 10px 0;font-family:var(--font-display);font-style:italic;font-size:15px}
+.md-hr{border:0;height:1px;margin:12px 0;background:linear-gradient(90deg,transparent,var(--chat-ai-border),transparent)}
+.md-code{font-family:var(--font-mono);font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(127,140,160,0.16);border:1px solid var(--chat-ai-border)}
+.md-link,.ai-bubble a{color:var(--teal-mid);text-decoration:none;border-bottom:1px solid currentColor;border-bottom-color:rgba(13,184,184,.35)}
+.md-link:hover{border-bottom-color:currentColor}
+.md-table-wrap{overflow-x:auto;margin:6px 0 12px;border-radius:10px;border:1px solid var(--chat-ai-border)}
+.md-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.md-table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;font-weight:700;color:var(--text-2);background:rgba(127,140,160,0.09);padding:8px 12px}
+.md-table td{padding:8px 12px;border-top:1px solid var(--chat-ai-border)}
+.md-table tr:hover td{background:rgba(127,140,160,0.05)}
+
+/* sources + agent footer */
+.src-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--chat-ai-border)}
+.src-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-right:4px}
+.src-chip{display:inline-flex;align-items:center;gap:6px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:500;line-height:1.5;text-decoration:none !important;border:1px solid var(--chat-ai-border) !important;background:rgba(127,140,160,0.08);color:var(--text-2) !important;transition:all .15s}
+a.src-chip:hover{color:var(--text-1) !important;border-color:var(--teal-mid) !important;background:rgba(13,184,184,0.10)}
+.src-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-mid);flex:0 0 auto}
+.src-internal .src-dot{background:var(--gold)}
+.agent-footer{margin-top:10px;display:flex;justify-content:flex-end}
+.agent-pill{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--text-3);padding:2px 10px;border-radius:999px;background:rgba(127,140,160,0.08)}
+
+/* typing indicator */
+.typing{display:inline-flex;gap:4px;align-items:center;margin-right:10px;vertical-align:middle}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--teal-mid);animation:typingDot 1.2s infinite ease-in-out}
+.typing span:nth-child(2){animation-delay:.15s;background:linear-gradient(var(--teal-mid),var(--gold))}
+.typing span:nth-child(3){animation-delay:.3s;background:var(--gold)}
+.typing-label{font-size:13px;color:var(--text-3);font-style:italic;vertical-align:middle}
+@keyframes typingDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+/* input + buttons */
+.ai-input{border-radius:12px;padding:13px 16px;font-size:14.5px;background:var(--surface-2);transition:border-color .2s,box-shadow .2s}
+.ai-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+.send-btn{border-radius:10px;font-weight:700;letter-spacing:.01em;background:linear-gradient(135deg,var(--gold-light),var(--gold));box-shadow:0 4px 14px -6px var(--gold);transition:transform .15s,box-shadow .15s,filter .15s}
+.send-btn:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 8px 20px -8px var(--gold)}
+.qa-btn{border-radius:999px;font-weight:500;padding:6px 14px;background:transparent;font-size:12.5px}
+.qa-btn:hover{background:rgba(13,184,184,0.08)}
+
+/* intel hub messages */
+.intel-msg{font-family:var(--font-body);font-size:14px;line-height:1.7;animation:bubbleIn .28s ease-out}
+.intel-msg.ai{position:relative;background:var(--chat-ai-bg);border:1px solid var(--chat-ai-border);border-radius:4px 16px 16px 16px;padding:14px 18px 14px 20px;color:var(--chat-body);box-shadow:var(--chat-shadow)}
+.intel-msg.ai::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--teal-mid),var(--gold))}
+.intel-msg.user{align-self:flex-end;max-width:82%;background:var(--chat-user-bg);border:1px solid var(--chat-user-border);border-radius:16px 16px 4px 16px;padding:11px 16px;color:var(--text-1);font-weight:500}
+#intel-input{border-radius:12px !important;font-size:14px !important}
+#intel-input:focus{border-color:var(--gold) !important;box-shadow:0 0 0 3px var(--gold-dim)}
+
 </style>
 </head>
 <body>
@@ -2629,7 +2762,7 @@ async function sendAIMessage(specialist, message, inputEl){
 
   const aiBubble=document.createElement('div');
   aiBubble.className='ai-bubble';
-  aiBubble.textContent='Analysing…';
+  aiBubble.innerHTML=typingHtml('Analysing');
   chatArea.appendChild(aiBubble);
   chatArea.scrollTop=chatArea.scrollHeight;
 
@@ -2676,7 +2809,7 @@ async function sendModalMessage(preMsg){
 
   const aiBubble=document.createElement('div');
   aiBubble.className='ai-bubble';
-  aiBubble.textContent='Thinking…';
+  aiBubble.innerHTML=typingHtml('Thinking');
   chatArea.appendChild(aiBubble);
   chatArea.scrollTop=chatArea.scrollHeight;
 
@@ -2778,7 +2911,7 @@ async function sendPodMessage(){
 
   const aiBubble=document.createElement('div');
   aiBubble.className='ai-bubble';
-  aiBubble.textContent='Thinking…';
+  aiBubble.innerHTML=typingHtml('Thinking');
   chatArea.appendChild(aiBubble);
   chatArea.scrollTop=chatArea.scrollHeight;
 
@@ -3009,31 +3142,32 @@ function extractSources(text){
     list.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(mm,l,u)=>{addUrl(u,l);return '';}).replace(/https?:\/\/[^\s)\]]+/g,(u)=>{addUrl(u);return '';});
     return '';
   });
-  body=body.replace(/[ \t]+([.,;:])/g,'$1').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  body=body.replace(/[ \t]+([.,;:])/g,'$1').replace(/(\S)[ \t]{2,}/g,'$1 ').replace(/\n{3,}/g,'\n\n').trim();
   return {body,urls,internal};
 }
 function hostLabel(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}}
 function sourcesHtml(urls,internal){
   if(!urls.length&&!internal)return '';
-  const chip='display:inline-flex;align-items:center;gap:4px;padding:3px 9px;margin:4px 6px 0 0;border-radius:999px;font-size:11px;line-height:1.4;text-decoration:none;border:1px solid var(--bd,rgba(148,163,184,.35));background:rgba(13,110,253,0.06);color:var(--ab,#4D9FFF);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;';
+  const chip='';
   const seen=new Set();let chips='';
   for(const s of urls){
     const h=hostLabel(s.url);if(seen.has(h))continue;seen.add(h);
     const title=escapeHtml(s.label?(s.label+' — '+s.url):s.url).replace(/"/g,'&quot;');
-    chips+='<a href="'+escapeHtml(s.url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" title="'+title+'" style="'+chip+'">🔗 '+escapeHtml(h)+'</a>';
+    chips+='<a href="'+escapeHtml(s.url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" title="'+title+'" class="src-chip"><span class="src-dot"></span>'+escapeHtml(h)+'</a>';
   }
-  if(internal)chips+='<span title="CJ Darcl Company Brain (Supabase)" style="'+chip+'cursor:default;">🗄️ Company data</span>';
-  return '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd,rgba(148,163,184,.35));"><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-right:6px;">Sources</span>'+chips+'</div>';
+  if(internal)chips+='<span title="CJ Darcl Company Brain (Supabase)" class="src-chip src-internal"><span class="src-dot"></span>Company data</span>';
+  return '<div class="src-row"><span class="src-title">Sources</span>'+chips+'</div>';
 }
 function renderMarkdown(text){
   // keep the "— Agent · n sources" footer as the last line
   const t=String(text);const fm=t.match(/\n\n\*— [^\n]*\*\s*$/);
   const footer=fm?fm[0]:'';const main=fm?t.slice(0,fm.index):t;
   const {body,urls,internal}=extractSources(main);
-  return renderMarkdownCore(body)+sourcesHtml(urls,internal)+(footer?renderMarkdownCore(footer.trim()):'');
+  const ft=footer.trim().replace(/^\*|\*$/g,'').replace(/^—\s*/,'');
+  return renderMarkdownCore(body)+sourcesHtml(urls,internal)+(ft?'<div class="agent-footer"><span class="agent-pill">'+escapeHtml(ft)+'</span></div>':'');
 }
 
-function renderMarkdownCore(text) {
+function renderMarkdownLegacy(text) {
   // Process line by line for clean numbered list handling
   const lines = escapeHtml(text).split('\n');
   let html = '';
@@ -3065,14 +3199,77 @@ function renderMarkdownCore(text) {
   return html;
 }
 
+// ═══════════════════════════════════════
+// RICH MARKDOWN — headings, lists, tables, quotes, code (class-based styling)
+// ═══════════════════════════════════════
+function mdInline(s){
+  return s
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/`([^`]+)`/g,'<code class="md-code">$1</code>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<em>$2</em>');
+}
+function renderMarkdownCore(text){
+  const lines=escapeHtml(String(text||'')).split('\n');
+  let html='',list=null;
+  const closeList=()=>{if(list){html+='</'+list+'>';list=null;}};
+  const openList=(t)=>{if(list!==t){closeList();html+='<'+t+' class="md-'+t+'">';list=t;}};
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i];const line=raw.trim();
+    let m;
+    if(!line){closeList();continue;}
+    // table block
+    if(/^\|.*\|$/.test(line)){
+      closeList();
+      const rows=[];
+      while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim())){rows.push(lines[i].trim());i++;}
+      i--;
+      const cells=r=>r.slice(1,-1).split('|').map(c=>mdInline(c.trim()));
+      const body=rows.filter(r=>!/^\|[\s:\-|]+\|$/.test(r));
+      if(!body.length)continue;
+      const head=cells(body[0]);
+      html+='<div class="md-table-wrap"><table class="md-table"><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+        body.slice(1).map(r=>'<tr>'+cells(r).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+      continue;
+    }
+    if((m=line.match(/^(#{1,4})\s+(.*)$/))){
+      closeList();
+      const lvl=Math.min(4,Math.max(2,m[1].length+1));
+      html+='<h'+lvl+' class="md-h">'+mdInline(m[2].replace(/\*\*/g,''))+'</h'+lvl+'>';
+      continue;
+    }
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(line)){closeList();html+='<hr class="md-hr">';continue;}
+    if((m=line.match(/^&gt;\s?(.*)$/))){closeList();html+='<blockquote class="md-quote">'+mdInline(m[1])+'</blockquote>';continue;}
+    if((m=line.match(/^(\d+)[.)]\s+(.*)$/))){
+      openList('ol');
+      html+='<li value="'+m[1]+'"><span class="md-num">'+m[1]+'</span><div class="md-li">'+mdInline(m[2])+'</div></li>';
+      continue;
+    }
+    if((m=line.match(/^[-•*]\s+(.*)$/))){
+      const nested=list==='ol'&&(/^\s+/.test(raw)||/<\/div><\/li>$/.test(html));
+      if(nested){html=html.replace(/<\/div><\/li>$/,'<div class="md-sub">'+mdInline(m[1])+'</div></div></li>');continue;}
+      openList('ul');
+      html+='<li><div class="md-li">'+mdInline(m[1])+'</div></li>';
+      continue;
+    }
+    closeList();
+    // a whole-line bold label such as "**Recommendation:**" reads as a sub-heading
+    if(/^\*\*[^*]{2,80}\*\*:?$/.test(line)){html+='<div class="md-label">'+line.replace(/\*\*/g,'')+'</div>';continue;}
+    html+='<p class="md-p">'+mdInline(line)+'</p>';
+  }
+  closeList();
+  return '<div class="md">'+html+'</div>';
+}
+function typingHtml(label){
+  return '<span class="typing"><span></span><span></span><span></span></span><span class="typing-label">'+(label||'Thinking')+'</span>';
+}
+
 function appendIntelMessage(role, content) {
   const container = document.getElementById('intel-messages');
   if (!container) return;
 
   const div = document.createElement('div');
-  div.style.cssText = role === 'ai'
-    ? 'background:var(--el);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--tp);line-height:1.6;border-left:3px solid var(--ab);'
-    : 'background:var(--hv);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--tp);text-align:right;border-right:3px solid var(--as);';
+  div.className = 'intel-msg ' + (role === 'ai' ? 'ai' : 'user');
 
   div.innerHTML = renderMarkdown(content);
   container.appendChild(div);
@@ -3099,8 +3296,8 @@ async function sendIntelMessage() {
   // Show thinking indicator
   const thinkingDiv = document.createElement('div');
   thinkingDiv.id = 'intel-thinking';
-  thinkingDiv.style.cssText = 'background:var(--el);border-radius:12px;padding:12px 16px;font-size:12px;color:var(--tm);font-style:italic;border-left:3px solid var(--bd);';
-  thinkingDiv.textContent = 'Analysing CJD data…';
+  thinkingDiv.className = 'intel-msg ai';
+  thinkingDiv.innerHTML = typingHtml('Analysing CJD data');
   document.getElementById('intel-messages').appendChild(thinkingDiv);
 
   try {
