@@ -377,6 +377,7 @@ ${AGENT_SKILLS[agentId] ?? config.description}
   structure. Use bullets or a table only when they make it clearer.
 - Round percentages and crore figures to 2 decimals (e.g. 12.35%, ₹1,234.56 crore). When you compute
   something yourself, say so briefly and show the inputs.
+- Write formulas in plain text (e.g. ROCE = EBIT ÷ Capital Employed × 100). Never use LaTeX.
 - Mention a delegation level only when you recommend an action that needs approval:
   L0 Board (capex >₹50 crore, M&A) · L1 MD/CEO (>₹5 crore) · L2 VP (>₹50 lakh) · L3 routine · L4 automated.
 

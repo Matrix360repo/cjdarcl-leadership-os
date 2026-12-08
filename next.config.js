@@ -6,6 +6,12 @@ const nextConfig = {
   images: {
     domains: ['fonts.gstatic.com'],
   },
+  async rewrites() {
+    return {
+      // Serve the CJD Leadership OS V4.3 interface at the root; it talks to /api/chat.
+      beforeFiles: [{ source: '/', destination: '/os.html' }],
+    }
+  },
   async headers() {
     return [
       {

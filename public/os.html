@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CJ Darcl · Executive Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — DARK THEME (Matrix360)
+═══════════════════════════════════════════ */
+:root,[data-theme="dark"]{
+  --navy:#0D1B2A;
+  --navy-mid:#112236;
+  --navy-light:#1A3050;
+  --navy-card:#0F2035;
+  --navy-hover:#1E3A5A;
+  --gold:#FFB800;
+  --gold-light:#FFD050;
+  --gold-dim:rgba(255,184,0,0.15);
+  --gold-border:rgba(255,184,0,0.3);
+  --teal:#0A9696;
+  --teal-mid:#0DB8B8;
+  --surface:var(--navy-mid);
+  --surface-2:var(--navy-light);
+  --bg:var(--navy);
+  --border:rgba(255,255,255,0.08);
+  --text-1:#E8EFF8;
+  --text-2:#94A3B8;
+  --text-3:#5A7090;
+  --green:#00C87A;
+  --green-bg:rgba(0,200,122,0.1);
+  --amber:#FFB800;
+  --amber-bg:rgba(255,184,0,0.1);
+  --red:#FF4D6A;
+  --red-bg:rgba(255,77,106,0.1);
+  --blue:#4D9FFF;
+  --blue-bg:rgba(77,159,255,0.1);
+  --sidebar-w:240px;
+  --topbar-h:60px;
+  --modal-bg:var(--navy-card);
+  --bubble-ai-bg:rgba(10,150,150,0.15);
+  --bubble-ai-color:var(--text-1);
+  --bubble-user-bg:rgba(255,184,0,0.12);
+  --bubble-user-color:var(--text-1);
+}
+[data-theme="light"]{
+  --navy:#1A3050;
+  --navy-mid:#F5F7FA;
+  --navy-light:#EBF0F7;
+  --navy-card:#FFFFFF;
+  --navy-hover:#DCE6F5;
+  --gold:#C98900;
+  --gold-light:#E8A000;
+  --gold-dim:rgba(201,137,0,0.1);
+  --gold-border:rgba(201,137,0,0.3);
+  --teal:#0A6E6E;
+  --teal-mid:#0D8A8A;
+  --surface:#FFFFFF;
+  --surface-2:#F0F4FA;
+  --bg:#EDF1F8;
+  --border:rgba(0,0,0,0.1);
+  --text-1:#0D1B2A;
+  --text-2:#334D6E;
+  --text-3:#7A93B0;
+  --green:#0A6B46;
+  --green-bg:#E8F5EF;
+  --amber:#92520A;
+  --amber-bg:#FEF3E2;
+  --red:#A8202A;
+  --red-bg:#FDE8E9;
+  --blue:#1A4280;
+  --blue-bg:#E8EEF8;
+  --modal-bg:#FFFFFF;
+  --bubble-ai-bg:rgba(10,110,110,0.08);
+  --bubble-ai-color:var(--text-1);
+  --bubble-user-bg:rgba(201,137,0,0.08);
+  --bubble-user-color:var(--text-1);
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text-1);
+  font-size:16px;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* ═══════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════ */
+#login-screen{
+  position:fixed;inset:0;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+}
+.login-box{
+  background:var(--navy-mid);
+  border:1px solid var(--gold-border);
+  border-radius:20px;
+  padding:48px 56px;
+  text-align:center;
+  width:380px;
+  box-shadow:0 32px 80px rgba(0,0,0,0.6);
+}
+.login-logo{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:28px;
+}
+.login-title{
+  font-size:28px;
+  font-weight:800;
+  color:var(--text-1);
+  margin-bottom:6px;
+  line-height:1.2;
+}
+.login-sub{
+  font-size:13px;
+  color:var(--text-2);
+  margin-bottom:36px;
+}
+.pin-row{display:flex;gap:12px;justify-content:center;margin-bottom:24px}
+.pin-dot{
+  width:52px;height:52px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  background:var(--navy-light);
+  color:var(--text-1);
+  font-size:22px;
+  text-align:center;
+  outline:none;
+  transition:border-color .2s;
+}
+.pin-dot:focus{border-color:var(--gold)}
+.login-err{color:var(--red);font-size:13px;min-height:18px;margin-bottom:12px}
+.login-btn{
+  width:100%;
+  padding:14px;
+  background:var(--gold);
+  color:#0D1B2A;
+  font-size:15px;
+  font-weight:800;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  letter-spacing:.5px;
+  transition:background .2s;
+}
+.login-btn:hover{background:var(--gold-light)}
+.hiof-badge{
+  font-size:11px;
+  color:var(--text-3);
+  margin-top:24px;
+  letter-spacing:.5px;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════ */
+#app{display:block;min-height:100vh}
+#login-screen{display:none !important}
+
+/* TOPBAR */
+.topbar{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--topbar-h);
+  background:var(--navy);
+  border-bottom:1px solid var(--gold-border);
+  display:flex;align-items:center;
+  padding:0 20px 0 0;
+  z-index:200;
+  gap:0;
+}
+.topbar-sidebar-slot{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  display:flex;align-items:center;
+  padding:0 20px;
+  gap:10px;
+}
+.topbar-brand{
+  font-size:18px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:-0.5px;
+}
+.topbar-title{
+  flex:1;
+  font-size:14px;
+  font-weight:600;
+  color:var(--text-2);
+  padding:0 16px;
+}
+.topbar-right{
+  display:flex;align-items:center;gap:14px;
+  margin-left:auto;
+}
+.ocp-score{
+  font-size:12px;font-weight:700;
+  color:var(--gold);
+  background:var(--gold-dim);
+  border:1px solid var(--gold-border);
+  padding:5px 12px;
+  border-radius:20px;
+}
+.hiof-pill{
+  font-size:12px;font-weight:600;
+  color:var(--teal-mid);
+  background:rgba(10,150,150,0.12);
+  border:1px solid rgba(10,150,150,0.25);
+  padding:5px 12px;
+  border-radius:20px;
+}
+#topbar-date{font-size:12px;color:var(--text-3)}
+
+/* OPERATOR NAME SUBTITLE */
+.topbar-operator-name{
+  display:block;
+  font-size:10px;font-weight:400;
+  color:var(--text-3);
+  letter-spacing:0.03em;
+  margin-top:1px;
+}
+
+/* CONSULT MATRIX360 BUTTON */
+.consult-btn{
+  font-size:11px;font-weight:600;
+  color:var(--gold);
+  background:transparent;
+  border:1px solid var(--gold-border);
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  letter-spacing:0.02em;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.consult-btn:hover{
+  background:var(--gold-dim);
+  border-color:var(--gold);
+  box-shadow:0 0 12px rgba(212,175,55,0.2);
+}
+
+/* THEME TOGGLE */
+.theme-toggle{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--navy-mid);
+  color:var(--text-2);
+  font-size:16px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  top:var(--topbar-h);left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:var(--navy);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:16px 12px;
+  z-index:100;
+}
+.sidebar-section{
+  font-size:10px;font-weight:700;
+  letter-spacing:1.5px;
+  color:var(--text-3);
+  text-transform:uppercase;
+  padding:12px 8px 6px;
+  margin-top:8px;
+}
+.sidebar-section:first-child{margin-top:0}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px;font-weight:500;
+  color:var(--text-2);
+  transition:all .15s;
+  margin-bottom:2px;
+}
+.nav-item:hover{background:var(--navy-mid);color:var(--text-1)}
+.nav-item.active{
+  background:var(--gold-dim);
+  color:var(--gold);
+  font-weight:700;
+  border:1px solid var(--gold-border);
+}
+.nav-icon{font-size:15px;width:20px;text-align:center}
+
+/* ── ALWAYS-DARK SIDEBAR — overrides light-mode theme variables ── */
+.sidebar {
+  background: #0D1B2A !important;
+  border-right-color: rgba(255,255,255,0.08) !important;
+}
+.sidebar-section {
+  color: #5A7090 !important;
+}
+.sidebar .nav-item {
+  color: #94A3B8 !important;
+}
+.sidebar .nav-item:hover {
+  background: #112236 !important;
+  color: #E8EFF8 !important;
+}
+.sidebar .nav-item.active {
+  background: rgba(255,184,0,0.15) !important;
+  color: #FFB800 !important;
+  border-color: rgba(255,184,0,0.3) !important;
+}
+
+/* MAIN CONTENT */
+.main{
+  margin-left:var(--sidebar-w);
+  margin-top:var(--topbar-h);
+  padding:14px 20px;
+  min-height:calc(100vh - var(--topbar-h));
+}
+.page{display:none}
+.page.active{display:block}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY SCALE
+═══════════════════════════════════════════ */
+.page-heading{
+  font-size:22px;font-weight:900;
+  color:var(--text-1);
+  letter-spacing:-0.5px;
+  line-height:1.15;
+  margin-bottom:3px;
+}
+.page-sub{
+  font-size:12px;color:var(--text-2);
+  margin-bottom:10px;
+}
+.section-title{
+  font-size:17px;font-weight:800;
+  color:var(--text-1);
+  margin:18px 0 10px;
+  letter-spacing:-0.3px;
+}
+.card-label{
+  font-size:11px;font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--text-3);
+  margin-bottom:6px;
+}
+.card-value{
+  font-size:22px;font-weight:900;
+  color:var(--text-1);
+  letter-spacing:-0.5px;
+  line-height:1;
+}
+.card-delta{
+  font-size:13px;font-weight:600;
+  margin-top:4px;
+}
+.delta-up{color:var(--green)}
+.delta-dn{color:var(--red)}
+.delta-nu{color:var(--amber)}
+
+/* ═══════════════════════════════════════════
+   CARDS & GRID
+═══════════════════════════════════════════ */
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.metric-card{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  transition:border-color .2s,background .2s;
+}
+.metric-card:hover{border-color:var(--gold-border);background:var(--navy-hover)}
+
+.intel-card{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 18px;
+  margin-bottom:10px;
+  transition:border-color .2s;
+}
+.intel-card:hover{border-color:var(--gold-border)}
+
+/* Intelligence Briefing Decision Card */
+.decision-card{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--gold);
+  border-radius:16px;
+  margin-bottom:16px;
+  overflow:hidden;
+  transition:all .2s;
+}
+.decision-card:hover{border-color:var(--gold);box-shadow:0 4px 24px rgba(255,184,0,0.08)}
+.decision-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:14px 18px;
+  cursor:pointer;
+  gap:12px;
+}
+.decision-title{
+  font-size:17px;font-weight:800;
+  color:var(--text-1);
+  line-height:1.3;
+  margin-bottom:8px;
+}
+.decision-meta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.decision-body{
+  display:none;
+  padding:0 18px 16px;
+  border-top:1px solid var(--border);
+  margin-top:0;
+}
+.decision-body.open{display:block}
+.decision-body p{
+  font-size:14px;color:var(--text-2);
+  line-height:1.7;
+  margin:14px 0;
+}
+
+/* ═══════════════════════════════════════════
+   BADGES
+═══════════════════════════════════════════ */
+.badge{
+  font-size:10px;font-weight:800;
+  letter-spacing:.8px;
+  padding:3px 9px;
+  border-radius:6px;
+  text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.badge-hc{background:rgba(255,77,106,0.15);color:#FF4D6A;border:1px solid rgba(255,77,106,0.25)}
+.badge-hs{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid var(--gold-border)}
+.badge-ai{background:rgba(0,200,122,0.1);color:var(--green);border:1px solid rgba(0,200,122,0.2)}
+.badge-gvm-ok{background:rgba(0,200,122,0.1);color:var(--green);border:1px solid rgba(0,200,122,0.2)}
+.badge-gvm-warn{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid var(--gold-border)}
+.badge-status-on{background:rgba(0,200,122,0.1);color:var(--green);border:1px solid rgba(0,200,122,0.2)}
+.badge-status-warn{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid var(--gold-border)}
+.badge-status-crit{background:rgba(255,77,106,0.15);color:#FF4D6A;border:1px solid rgba(255,77,106,0.25)}
+
+.pv,.pa,.ps,.pb{
+  font-size:9px;font-weight:700;
+  letter-spacing:.5px;
+  padding:1px 6px;border-radius:4px;text-transform:uppercase;
+}
+.pv{background:rgba(0,200,122,0.1);color:var(--green)}
+.pa{background:rgba(255,120,0,0.1);color:#FF9000}
+.ps{background:rgba(77,159,255,0.1);color:var(--blue)}
+.pb{background:rgba(148,163,184,0.1);color:var(--text-2)}
+
+/* ═══════════════════════════════════════════
+   AI CHAT PANEL
+═══════════════════════════════════════════ */
+.chat-panel{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+}
+.chat-panel-title{
+  font-size:14px;font-weight:700;
+  color:var(--text-2);
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.chat-area{
+  min-height:120px;max-height:260px;
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:14px;
+}
+.ai-bubble{
+  background:var(--bubble-ai-bg);
+  border-radius:10px;
+  padding:12px 16px;
+  color:var(--bubble-ai-color);
+  font-size:14px;line-height:1.65;
+  border-left:3px solid var(--teal-mid);
+}
+.ai-bubble.user-bubble{
+  background:var(--bubble-user-bg);
+  border-left:3px solid var(--gold);
+  color:var(--bubble-user-color);
+}
+.ai-input{
+  width:100%;
+  padding:12px 16px;
+  background:var(--navy-light);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text-1);
+  font-size:14px;
+  font-family:inherit;
+  outline:none;
+  transition:border-color .2s;
+}
+.ai-input:focus{border-color:var(--gold)}
+.ai-input::placeholder{color:var(--text-3)}
+
+/* ═══════════════════════════════════════════
+   AI MODAL — DARK BACKGROUND (bug fix)
+═══════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);
+  display:none;align-items:center;justify-content:center;
+  z-index:1000;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:var(--navy-card);  /* ← FIXED: dark bg, white text now visible */
+  border:1px solid var(--gold-border);
+  border-radius:20px;
+  padding:28px;
+  width:520px;max-width:95vw;
+  max-height:85vh;
+  overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,0.6);
+}
+.modal-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.modal-ai-avatar{font-size:24px}
+.modal-title{
+  flex:1;
+  font-size:17px;font-weight:800;
+  color:var(--text-1);
+}
+.modal-close{
+  font-size:22px;color:var(--text-3);
+  cursor:pointer;
+  line-height:1;
+  transition:color .2s;
+}
+.modal-close:hover{color:var(--text-1)}
+#modal-chat-area{
+  max-height:350px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:16px;
+}
+.modal-actions{
+  display:flex;gap:8px;margin-top:14px;
+  flex-wrap:wrap;
+}
+.modal-action-btn{
+  font-size:12px;font-weight:600;
+  padding:7px 14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--navy-light);
+  color:var(--text-2);
+  cursor:pointer;
+  transition:all .15s;
+}
+.modal-action-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   LEARNING POD MODAL
+═══════════════════════════════════════════ */
+#pod-modal .modal-box{background:var(--navy-card);border-color:var(--teal-mid)}
+
+/* ═══════════════════════════════════════════
+   CONSULT MATRIX360 MODAL
+═══════════════════════════════════════════ */
+#consult-modal .modal-box{
+  background:var(--navy-card);
+  border-color:var(--gold-border);
+  width:560px;
+}
+.consult-modal-logo{
+  font-size:13px;font-weight:800;
+  color:var(--gold);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.consult-modal-logo span{font-weight:400;color:var(--text-3)}
+.consult-form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-top:20px;
+}
+.consult-form-grid .full-width{grid-column:1/-1}
+.consult-field{display:flex;flex-direction:column;gap:6px}
+.consult-field label{
+  font-size:11px;font-weight:600;
+  color:var(--text-3);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.consult-field input,
+.consult-field select,
+.consult-field textarea{
+  background:var(--navy-mid);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  color:var(--text-1);
+  font-size:13px;
+  font-family:inherit;
+  outline:none;
+  transition:border-color .2s;
+}
+.consult-field input:focus,
+.consult-field select:focus,
+.consult-field textarea:focus{border-color:var(--gold)}
+.consult-field input::placeholder,
+.consult-field textarea::placeholder{color:var(--text-3)}
+.consult-field select option{background:var(--navy-card);color:var(--text-1)}
+.consult-field textarea{resize:vertical;min-height:90px}
+.consult-submit{
+  width:100%;margin-top:20px;
+  padding:13px;
+  background:var(--gold);
+  color:#0A0F1E;
+  font-size:13px;font-weight:800;
+  border:none;border-radius:12px;
+  cursor:pointer;
+  letter-spacing:0.04em;
+  transition:all .2s;
+}
+.consult-submit:hover{background:#FFD700;box-shadow:0 4px 20px rgba(212,175,55,0.35)}
+.consult-submit:disabled{opacity:0.6;cursor:not-allowed}
+.consult-success{
+  text-align:center;padding:32px 20px;
+  display:none;
+}
+.consult-success-icon{font-size:40px;margin-bottom:12px}
+.consult-success h3{
+  font-size:18px;font-weight:800;
+  color:var(--text-1);margin-bottom:8px;
+}
+.consult-success p{
+  font-size:13px;color:var(--text-2);line-height:1.6;
+}
+.consult-contact-note{
+  font-size:11px;color:var(--text-3);
+  text-align:center;margin-top:12px;
+}
+
+/* ═══════════════════════════════════════════
+   CAPABILITY BARS
+═══════════════════════════════════════════ */
+.cap-bar-track{
+  height:6px;
+  background:var(--border);
+  border-radius:3px;
+  overflow:hidden;
+  margin:6px 0 2px;
+}
+.cap-bar-fill{
+  height:100%;
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-mid));
+  transition:width 1s ease;
+}
+.cap-bar-fill.gap{background:linear-gradient(90deg,var(--amber),var(--gold))}
+
+/* ═══════════════════════════════════════════
+   EVIDENCE TABLE
+═══════════════════════════════════════════ */
+.evidence-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.evidence-table th{
+  font-size:11px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;
+  color:var(--text-3);
+  padding:10px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+.evidence-table td{
+  padding:12px 14px;
+  color:var(--text-2);
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.5;
+}
+.evidence-table tr:hover td{background:var(--navy-hover)}
+.ev-id{font-size:11px;font-weight:700;color:var(--gold);font-family:monospace}
+
+/* Evidence filter buttons */
+.ev-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ev-btn{
+  font-size:12px;font-weight:600;
+  padding:6px 14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--navy-mid);
+  color:var(--text-2);
+  cursor:pointer;
+  transition:all .15s;
+}
+.ev-btn:hover,.ev-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+/* ═══════════════════════════════════════════
+   NOTES
+═══════════════════════════════════════════ */
+.notes-area{
+  width:100%;min-height:320px;
+  padding:16px;
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:var(--text-1);
+  font-size:15px;line-height:1.7;
+  font-family:inherit;
+  resize:vertical;
+  outline:none;
+  transition:border-color .2s;
+}
+.notes-area:focus{border-color:var(--gold)}
+.note-tag-btn{
+  font-size:12px;font-weight:600;
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--navy-mid);
+  color:var(--text-2);
+  cursor:pointer;
+  transition:all .15s;
+}
+.note-tag-btn:hover{border-color:var(--teal);color:var(--teal-mid)}
+
+/* ═══════════════════════════════════════════
+   LOG TABLE
+═══════════════════════════════════════════ */
+#decision-log-list .log-entry{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:10px;
+}
+.log-entry-title{font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:6px}
+.log-entry-meta{font-size:12px;color:var(--text-3)}
+.log-entry-content{
+  font-size:13px;color:var(--text-2);
+  margin-top:10px;line-height:1.6;
+  padding:10px 14px;
+  background:var(--navy-light);
+  border-radius:8px;
+}
+
+/* Topic threads */
+.topic-card{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:border-color .2s;
+}
+.topic-card:hover{border-color:var(--gold)}
+.topic-card-title{font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:4px}
+.topic-card-meta{font-size:12px;color:var(--text-3)}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--navy-mid);
+  border:1px solid var(--gold-border);
+  color:var(--text-1);
+  font-size:14px;font-weight:600;
+  padding:12px 20px;
+  border-radius:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  z-index:9999;
+}
+#toast.show{opacity:1}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+
+/* ═══════════════════════════════════════════
+   AI QUICK ACTIONS
+═══════════════════════════════════════════ */
+.quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qa-btn{
+  font-size:12px;font-weight:600;
+  padding:7px 13px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--navy-light);
+  color:var(--text-2);
+  cursor:pointer;
+  transition:all .15s;
+}
+.qa-btn:hover{border-color:var(--teal);color:var(--teal-mid)}
+
+/* ═══════════════════════════════════════════
+   SEND BUTTON
+═══════════════════════════════════════════ */
+.send-btn{
+  padding:10px 20px;
+  background:var(--gold);
+  color:#0D1B2A;
+  font-size:13px;font-weight:800;
+  border:none;border-radius:8px;
+  cursor:pointer;
+  margin-top:8px;
+  transition:background .2s;
+}
+.send-btn:hover{background:var(--gold-light)}
+
+/* ═══════════════════════════════════════════
+   COLUMN GRID
+═══════════════════════════════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr}}
+
+/* ── HAMBURGER BUTTON (mobile only) ── */
+.hamburger{
+  display:none;
+  background:none;border:none;
+  font-size:22px;color:var(--text-1);
+  cursor:pointer;padding:4px 8px;
+  line-height:1;
+}
+/* ── NAV OVERLAY (mobile backdrop) ── */
+.nav-overlay{
+  display:none;
+  position:fixed;inset:0;z-index:150;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+
+/* ── MOBILE: hamburger + slide-over sidebar ── */
+@media(max-width:768px){
+  /* Topbar: show hamburger */
+  .hamburger{display:flex !important}
+  .topbar-sidebar-slot{display:none}
+
+  /* Sidebar slides off-screen by default */
+  .sidebar{
+    transform:translateX(-100%);
+    top:0 !important;
+    padding-top:68px;
+    z-index:200;
+    transition:transform .3s ease;
+  }
+  .sidebar.open{
+    transform:translateX(0);
+    box-shadow:4px 0 32px rgba(0,0,0,0.5);
+  }
+
+  /* Overlay active state */
+  .nav-overlay{display:block !important}
+  .nav-overlay.active{opacity:1 !important;pointer-events:auto !important}
+
+  /* Main: full width */
+  .main{margin-left:0 !important;padding:16px}
+
+  /* Content reflows */
+  .two-col,.three-col{grid-template-columns:1fr}
+}
+
+/* ═══════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════ */
+.divider{height:1px;background:var(--border);margin:14px 0}
+
+/* Learning pod cards */
+.pod-card{
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all .2s;
+  text-align:center;
+}
+.pod-card:hover{border-color:var(--teal-mid);background:var(--navy-hover)}
+.pod-icon{font-size:24px;margin-bottom:8px}
+.pod-name{font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:4px}
+.pod-desc{font-size:13px;color:var(--text-2);line-height:1.5}
+
+/* Input row */
+.input-row{display:flex;gap:8px;margin-top:10px}
+.input-row .ai-input{flex:1}
+.input-row .send-btn{margin-top:0;white-space:nowrap}
+
+/* ═══════════════════════════════════════════
+   TOPIC STUDIO
+═══════════════════════════════════════════ */
+.topic-launch-btn{
+  width:100%;
+  padding:14px 20px;
+  background:var(--gold);
+  color:#0D1B2A;
+  font-size:15px;font-weight:800;
+  border:none;border-radius:12px;
+  cursor:pointer;
+  margin-top:14px;
+  transition:background .2s;
+}
+.topic-launch-btn:hover{background:var(--gold-light)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Matrix360 · HIOF OS</div>
+    <div class="login-title">CJ Darcl</div>
+    <div class="login-sub">Executive Intelligence Platform</div>
+    <div class="pin-row">
+      <input class="pin-dot" id="p0" maxlength="1" type="password" inputmode="numeric" oninput="nextPin(0)">
+      <input class="pin-dot" id="p1" maxlength="1" type="password" inputmode="numeric" oninput="nextPin(1)">
+      <input class="pin-dot" id="p2" maxlength="1" type="password" inputmode="numeric" oninput="nextPin(2)">
+      <input class="pin-dot" id="p3" maxlength="1" type="password" inputmode="numeric" oninput="nextPin(3)">
+    </div>
+    <div class="login-err" id="login-err"></div>
+    <button class="login-btn" onclick="checkPin()">Authenticate</button>
+    <div class="hiof-badge">HIOF Patent Architecture Active · OCP Engine Initialising</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     APP SHELL
+══════════════════════════════════════ -->
+<div id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-sidebar-slot">
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleNav()" aria-label="Open navigation">☰</button>
+      <div class="topbar-brand">CJ Darcl</div>
+    </div>
+    <div class="topbar-title">
+      CJ Darcl · Intelligence Platform
+      <span class="topbar-operator-name">CEO · CJ Darcl Logistics</span>
+    </div>
+    <div class="topbar-right">
+      <div class="ocp-score">OCP Fidelity: 73%</div>
+      <div class="hiof-pill">🧠 HIOF Active</div>
+      <div id="topbar-date" style="font-size:12px;color:var(--text-3)"></div>
+      <button class="consult-btn" onclick="openConsultModal()">📋 Consult Matrix360</button>
+      <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Toggle light/dark">🌙</button>
+    </div>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sideNav">
+    <div class="sidebar-section">Intelligence</div>
+    <div class="nav-item active" onclick="showPage('command')"><span class="nav-icon">🏛️</span>Command Centre</div>
+    <div class="nav-item" onclick="showPage('decision')"><span class="nav-icon">⚖️</span>Decision Room</div>
+    <div class="sidebar-section">Operations</div>
+    <div class="nav-item" onclick="showPage('financial')"><span class="nav-icon">💹</span>Financial Intelligence</div>
+    <div class="nav-item" onclick="showPage('fleet')"><span class="nav-icon">🚛</span>Fleet & Operations</div>
+    <div class="nav-item" onclick="showPage('coldchain')"><span class="nav-icon">❄️</span>Cold Chain</div>
+    <div class="nav-item" onclick="showPage('commercial')"><span class="nav-icon">🤝</span>Commercial</div>
+    <div class="sidebar-section">Strategic</div>
+    <div class="nav-item" onclick="showPage('ipo')"><span class="nav-icon">🏛️</span>IPO Readiness</div>
+    <div class="nav-item" onclick="showPage('risk')"><span class="nav-icon">🛡️</span>Risk Intelligence</div>
+    <div class="sidebar-section">Cognitive</div>
+    <div class="nav-item" onclick="showPage('cognitive')"><span class="nav-icon">🧬</span>Cognitive Engine</div>
+    <div class="nav-item" onclick="showPage('pods')"><span class="nav-icon">🎓</span>Learning Pods</div>
+    <div class="nav-item" onclick="showPage('topicstudio')"><span class="nav-icon">💡</span>CEO Topic Studio</div>
+    <div class="sidebar-section">Records</div>
+    <div class="nav-item" onclick="showPage('evidence')"><span class="nav-icon">🔬</span>Evidence Explorer</div>
+    <div class="nav-item" onclick="showPage('decisionlog')"><span class="nav-icon">📋</span>Decision Log</div>
+    <div class="nav-item" onclick="showPage('notes')"><span class="nav-icon">📝</span>CEO Notes</div>
+    <div class="sidebar-section">Data Intelligence</div>
+    <div class="nav-item" onclick="showPage('intelligence')"><span class="nav-icon">🧬</span>Analytics Conversation</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ══════════════════════
+         COMMAND CENTRE
+    ══════════════════════ -->
+    <div class="page active" id="page-command">
+      <div class="page-heading">Command Centre</div>
+      <div class="page-sub">FY26 Performance Intelligence · Real-time operational overview</div>
+
+      <!-- Patent 203: Cognitive Compensation Banner -->
+      <div style="background:linear-gradient(135deg,rgba(255,184,0,.12) 0%,rgba(10,150,150,.08) 100%);border:1px solid rgba(255,184,0,.35);border-radius:10px;padding:16px 20px;margin-bottom:18px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;">Patent 203 · Cognitive Adaptation Active</span>
+          <span style="font-size:9px;background:rgba(255,184,0,.15);color:var(--gold);padding:2px 7px;border-radius:4px;font-weight:600;">HIOF OCP CALIBRATED</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin:0 0 8px 0;">This dashboard adapts to your cognitive profile. Your strength is <strong style="color:var(--gold)">commercial strategy and customer relationships</strong> — so every financial and operational signal is translated into <strong style="color:var(--text-1)">revenue impact, customer retention risk, and competitive positioning terms</strong> rather than raw accounting ratios or technical logistics metrics.</p>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:140px;max-width:220px;">
+            <div style="font-size:9px;color:var(--text-3);margin-bottom:3px;">Cognitive calibration progress</div>
+            <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;">
+              <div style="width:71%;height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:2px;"></div>
+            </div>
+            <div style="font-size:9px;color:var(--text-3);margin-top:3px;">71% · Improving with each decision logged</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:10px;background:rgba(0,214,143,.12);color:#00d68f;padding:2px 8px;border-radius:12px;font-weight:600;">✓ Commercial strength</span>
+            <span style="font-size:10px;background:rgba(255,170,0,.12);color:#ffaa00;padding:2px 8px;border-radius:12px;font-weight:600;">△ Financial gap — AI-bridged</span>
+            <span style="font-size:10px;background:rgba(255,170,0,.12);color:#ffaa00;padding:2px 8px;border-radius:12px;font-weight:600;">△ Cold chain gap — AI-bridged</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">Revenue FY26 <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹5,680<span style="font-size:16px;font-weight:600">.20Cr</span></div>
+          <div class="card-delta delta-up">↑ 12.4% YoY</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">EBITDA <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹273<span style="font-size:16px;font-weight:600">.26Cr</span></div>
+          <div class="card-delta delta-nu">4.81% margin</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">PAT <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹86<span style="font-size:16px;font-weight:600">.73Cr</span></div>
+          <div class="card-delta delta-nu">1.53% net margin</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Fleet <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,405</div>
+          <div class="card-delta delta-up">↑ 86 YoY</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">DSO <span class="pv">VERIFIED</span></div>
+          <div class="card-value">75<span style="font-size:16px;font-weight:600"> days</span></div>
+          <div class="card-delta delta-dn">↑ 8 days (risk)</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Customers <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,302</div>
+          <div class="card-delta delta-up">↑ 94 YoY</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Warehouse <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1.40<span style="font-size:16px;font-weight:600">M sq ft</span></div>
+          <div class="card-delta delta-nu">212 branches</div>
+        </div>
+      </div>
+
+      <!-- Active Decisions Brief -->
+      <div class="section-title">Active Strategic Decisions</div>
+
+      <div class="decision-card">
+        <div class="decision-header" onclick="toggleDecision(this)">
+          <div>
+            <div class="decision-title">Working Capital Compression</div>
+            <div class="decision-meta">
+              <span class="badge badge-hc">HUMAN-CRITICAL 401</span>
+              <span class="badge badge-gvm-warn">GVM: Cross-functional</span>
+              <span class="badge badge-status-warn">DSO 75 days</span>
+            </div>
+          </div>
+          <span style="font-size:20px;color:var(--text-3);transition:transform .2s" class="toggle-arrow">›</span>
+        </div>
+        <div class="decision-body">
+          <p>DSO of 75 days against a borrowing book of ₹888.76 Cr creates direct working capital pressure. Each 10-day reduction in DSO releases approximately ₹155 Cr in cash. AGR classification: L0-L1 — CEO must decide cross-functional policy.</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="qa-btn" onclick="openAIModal('financial','Analyse the DSO-to-working-capital linkage and give me three actionable compression levers with P&amp;L impact')">🤖 AI Analysis</button>
+            <button class="qa-btn" onclick="logDecisionFromAI('financial')">📋 Log Decision</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-header" onclick="toggleDecision(this)">
+          <div>
+            <div class="decision-title">Fleet Expansion vs Asset Utilisation</div>
+            <div class="decision-meta">
+              <span class="badge badge-hs">HUMAN-SUPERVISED 402</span>
+              <span class="badge badge-gvm-warn">GVM: Within Capex Authority</span>
+              <span class="badge badge-status-warn">1,405 fleet owned</span>
+            </div>
+          </div>
+          <span style="font-size:20px;color:var(--text-3)" class="toggle-arrow">›</span>
+        </div>
+        <div class="decision-body">
+          <p>Fleet grew from 1,319 (FY26) to 1,405 vehicles. The question is whether the next growth phase requires capital deployment in owned assets or whether yield improvement on existing assets can sustain revenue targets. Capital-light model preserves ROCE.</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="qa-btn" onclick="openAIModal('fleet','Model asset utilisation vs fleet expansion: break-even analysis and ROCE implications')">🤖 AI Analysis</button>
+            <button class="qa-btn" onclick="logDecisionFromAI('fleet')">📋 Log Decision</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-header" onclick="toggleDecision(this)">
+          <div>
+            <div class="decision-title">Top 10 Customer Concentration Risk</div>
+            <div class="decision-meta">
+              <span class="badge badge-hs">HUMAN-SUPERVISED 402</span>
+              <span class="badge badge-gvm-ok">GVM: Commercial Policy</span>
+              <span class="badge badge-status-crit">42.96% revenue</span>
+            </div>
+          </div>
+          <span style="font-size:20px;color:var(--text-3)" class="toggle-arrow">›</span>
+        </div>
+        <div class="decision-body">
+          <p>Top 10 customers account for 42.96% of FY26 revenue from a base of 1,302. This concentration creates significant revenue volatility risk if any anchor relationship deteriorates. Policy decision: set hard concentration ceiling and diversification roadmap.</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="qa-btn" onclick="openAIModal('commercial','Analyse the customer concentration risk: impact scenarios and diversification strategy options')">🤖 AI Analysis</button>
+            <button class="qa-btn" onclick="logDecisionFromAI('commercial')">📋 Log Decision</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Chat -->
+      <div class="section-title">Command Centre AI</div>
+      <div class="chat-panel">
+        <div class="chat-panel-title">🏛️ Command Centre Intelligence</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('decisions','What is the single most critical decision requiring CEO attention today?')">Priority decision today</button>
+          <button class="qa-btn" onclick="sendAIMessage('decisions','Summarise the top 3 performance risks and their financial impact')">Top 3 risks</button>
+          <button class="qa-btn" onclick="sendAIMessage('decisions','What governance actions are overdue or approaching deadline?')">Governance status</button>
+        </div>
+        <div class="chat-area" id="chat-command"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-command" placeholder="Ask the Command Centre AI..." onkeydown="if(event.key==='Enter')sendAIMessage('decisions',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('decisions',document.getElementById('input-command').value,document.getElementById('input-command'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         DECISION ROOM
+    ══════════════════════ -->
+    <div class="page" id="page-decision">
+      <div class="page-heading">Decision Room</div>
+      <div class="page-sub">Cross-domain synthesis · AGR classification · GVM validation</div>
+      <div class="chat-panel">
+        <div class="chat-panel-title">⚖️ Decision Room AI · Cross-domain synthesis</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('decisions','What decisions are ready for CEO sign-off vs those needing more data?')">Ready for sign-off</button>
+          <button class="qa-btn" onclick="sendAIMessage('decisions','Synthesise the financial, fleet, and commercial signals into one strategic outlook')">Synthesise outlook</button>
+          <button class="qa-btn" onclick="sendAIMessage('decisions','Apply the GVM 700 framework to the DSO working capital decision')">GVM 700 analysis</button>
+          <button class="qa-btn" onclick="sendAIMessage('decisions','What are the AGR 401 classifications for the three active decisions?')">AGR classification</button>
+        </div>
+        <div class="chat-area" id="chat-decisions"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-decisions" placeholder="Ask the Decision Room AI..." onkeydown="if(event.key==='Enter')sendAIMessage('decisions',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('decisions',document.getElementById('input-decisions').value,document.getElementById('input-decisions'))">Send</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="qa-btn" onclick="logDecisionFromAI('decisions')">📋 Log Last Exchange to Decision Log</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         FINANCIAL INTELLIGENCE
+    ══════════════════════ -->
+    <div class="page" id="page-financial">
+      <div class="page-heading">Financial Intelligence</div>
+      <div class="page-sub">FY26 Audited Performance · CRISIL A+/Stable</div>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">Revenue <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹5,680<span style="font-size:16px">.20Cr</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">EBITDA <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹273<span style="font-size:16px">.26Cr</span></div>
+          <div class="card-delta delta-nu">4.81%</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Service Cost <span class="pv">VERIFIED</span></div>
+          <div class="card-value">90<span style="font-size:16px">.68%</span></div>
+          <div class="card-delta delta-dn">↑ pressure</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Borrowings <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹888<span style="font-size:16px">.76Cr</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">DSO <span class="pv">VERIFIED</span></div>
+          <div class="card-value">75<span style="font-size:16px"> days</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Contingent Liab. <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹213<span style="font-size:16px">.82Cr</span></div>
+          <div class="card-delta delta-nu">Bank guarantees</div>
+        </div>
+      </div>
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">💹 Financial Intelligence AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('financial','What are the key financial risks I should address before the IPO?')">IPO readiness gaps</button>
+          <button class="qa-btn" onclick="sendAIMessage('financial','Explain the EBITDA margin pressure and levers to reach 6%')">EBITDA improvement</button>
+          <button class="qa-btn" onclick="sendAIMessage('financial','DSO reduction plan: 75 to 55 days. What are the steps?')">DSO compression</button>
+          <button class="qa-btn" onclick="openAIModal('financial','Deep dive into FY26 financials: strengths, risks, and board-ready narrative')">🔍 Deep Analysis</button>
+        </div>
+        <div class="chat-area" id="chat-financial"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-financial" placeholder="Ask the Financial AI..." onkeydown="if(event.key==='Enter')sendAIMessage('financial',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('financial',document.getElementById('input-financial').value,document.getElementById('input-financial'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         FLEET & OPERATIONS
+    ══════════════════════ -->
+    <div class="page" id="page-fleet">
+      <div class="page-heading">Fleet & Operations</div>
+      <div class="page-sub">1,405 owned vehicles · 2,482 containers · 1,976 specialised units</div>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">Owned Fleet <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,405</div>
+          <div class="card-delta delta-up">↑ 86 FY27 Q1</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">FY26 Fleet <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,319</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Containers <span class="pv">VERIFIED</span></div>
+          <div class="card-value">2,482</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Specialised <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,976</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Warehouse <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1.40<span style="font-size:16px">M sqft</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Branches <span class="pv">VERIFIED</span></div>
+          <div class="card-value">212</div>
+        </div>
+      </div>
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">🚛 Fleet Intelligence AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('fleet','What is the optimal fleet size for FY27 revenue target?')">FY27 fleet sizing</button>
+          <button class="qa-btn" onclick="sendAIMessage('fleet','Asset utilisation improvement: top 3 operational levers')">Utilisation levers</button>
+          <button class="qa-btn" onclick="sendAIMessage('fleet','Owned vs leased fleet model: ROCE analysis')">Own vs lease</button>
+        </div>
+        <div class="chat-area" id="chat-fleet"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-fleet" placeholder="Ask the Fleet AI..." onkeydown="if(event.key==='Enter')sendAIMessage('fleet',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('fleet',document.getElementById('input-fleet').value,document.getElementById('input-fleet'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         COLD CHAIN
+    ══════════════════════ -->
+    <div class="page" id="page-coldchain">
+      <div class="page-heading">Cold Chain Intelligence</div>
+      <div class="page-sub">Temperature-controlled logistics · Capability development · Strategic expansion</div>
+
+      <!-- Market Opportunity Strip -->
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">India Cold Chain Market <span class="pb">BENCHMARK</span></div>
+          <div class="card-value">₹400<span style="font-size:16px;font-weight:600">Bn+</span></div>
+          <div class="card-delta delta-up">↑ 15% CAGR 2024–28</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Pharma Cold Chain <span class="pb">BENCHMARK</span></div>
+          <div class="card-value">₹85<span style="font-size:16px;font-weight:600">Bn</span></div>
+          <div class="card-delta delta-up">Fastest growing segment</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">CJD Reefer Vehicles <span class="ps">SIMULATED</span></div>
+          <div class="card-value">~45<span style="font-size:16px;font-weight:600"> units</span></div>
+          <div class="card-delta delta-nu">Expanding from FTL base</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Cold Storage Nodes <span class="ps">SIMULATED</span></div>
+          <div class="card-value">8<span style="font-size:16px;font-weight:600"> locations</span></div>
+          <div class="card-delta delta-nu">Pan-India expansion in progress</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Revenue Potential FY28 <span class="ps">SIMULATED</span></div>
+          <div class="card-value">₹350<span style="font-size:16px;font-weight:600">Cr+</span></div>
+          <div class="card-delta delta-up">From current cold chain base</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">FMCG Cold Chain Share <span class="pb">BENCHMARK</span></div>
+          <div class="card-value">62<span style="font-size:16px;font-weight:600">%</span></div>
+          <div class="card-delta delta-nu">Largest demand segment</div>
+        </div>
+      </div>
+
+      <!-- Strategic Context + Capability Gap -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="intel-card">
+          <div class="card-label" style="margin-bottom:10px">Strategic Position <span style="font-size:9px;background:rgba(255,170,0,.15);color:#ffaa00;padding:2px 7px;border-radius:4px;font-weight:600;">EMERGING CAPABILITY</span></div>
+          <p style="color:var(--text-2);font-size:12.5px;line-height:1.65;margin:0 0 10px 0;">CJ Darcl is transitioning from a conventional FTL/PTL operator to a temperature-controlled logistics provider. The 15% CAGR of the Indian cold chain market creates a first-mover window over the next 24 months before the market consolidates.</p>
+          <p style="color:var(--text-2);font-size:12.5px;line-height:1.65;margin:0;">Key addressable segments: pharmaceutical distribution (GDP-compliant), FMCG (last-mile fresh), and organised retail (grocery and dairy). CJD's existing customer base of 1,302 clients includes buyers in all three segments — cross-sell opportunity is immediate.</p>
+        </div>
+        <div class="intel-card">
+          <div class="card-label" style="margin-bottom:10px">Capability Gap Analysis <span style="font-size:9px;background:rgba(255,66,66,.15);color:#ff4242;padding:2px 7px;border-radius:4px;font-weight:600;">OCP GAP DOMAIN</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:3px;"><span>Temperature Control Technology</span><span style="color:#ffaa00;font-weight:600;">52%</span></div>
+              <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:52%;height:100%;background:#ffaa00;border-radius:2px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:3px;"><span>GDP/FSSAI Compliance Infrastructure</span><span style="color:#ffaa00;font-weight:600;">45%</span></div>
+              <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:45%;height:100%;background:#ffaa00;border-radius:2px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:3px;"><span>Pharma Customer Relationships</span><span style="color:#ff4242;font-weight:600;">30%</span></div>
+              <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:30%;height:100%;background:#ff4242;border-radius:2px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:3px;"><span>Cold Storage Warehouse Network</span><span style="color:#ffaa00;font-weight:600;">40%</span></div>
+              <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:40%;height:100%;background:#ffaa00;border-radius:2px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:3px;"><span>Skilled Cold Chain Operations Staff</span><span style="color:#ffaa00;font-weight:600;">55%</span></div>
+              <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:55%;height:100%;background:#ffaa00;border-radius:2px;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Year Investment Roadmap -->
+      <div class="section-title">3-Year Cold Chain Investment Roadmap</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+        <div class="intel-card" style="border-top:3px solid var(--gold);">
+          <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:8px;">PHASE 1 · FY27 — FOUNDATION</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-1);margin-bottom:6px;">Capex: ₹35–50 Cr</div>
+          <ul style="color:var(--text-2);font-size:11.5px;line-height:1.7;margin:0;padding-left:14px;">
+            <li>Add 40 reefer vehicles to fleet</li>
+            <li>GDP-compliant warehouse in Delhi &amp; Mumbai</li>
+            <li>Pharma pilot: 3 anchor clients</li>
+            <li>Cold chain SOP and training programme</li>
+          </ul>
+        </div>
+        <div class="intel-card" style="border-top:3px solid var(--teal);">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;">PHASE 2 · FY28 — SCALE</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-1);margin-bottom:6px;">Capex: ₹80–120 Cr</div>
+          <ul style="color:var(--text-2);font-size:11.5px;line-height:1.7;margin:0;padding-left:14px;">
+            <li>80+ reefer fleet, 6 cold storage nodes</li>
+            <li>FMCG segment full penetration</li>
+            <li>IoT temperature monitoring platform</li>
+            <li>Target ₹150Cr cold chain revenue</li>
+          </ul>
+        </div>
+        <div class="intel-card" style="border-top:3px solid #9b59b6;">
+          <div style="font-size:11px;font-weight:700;color:#9b59b6;margin-bottom:8px;">PHASE 3 · FY29 — LEADERSHIP</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-1);margin-bottom:6px;">Revenue Target: ₹350Cr+</div>
+          <ul style="color:var(--text-2);font-size:11.5px;line-height:1.7;margin:0;padding-left:14px;">
+            <li>Top-5 India cold chain brand</li>
+            <li>Acquire or partner: specialist operator</li>
+            <li>IPO narrative: multi-modal &amp; cold chain</li>
+            <li>Dedicated P&amp;L cold chain vertical</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI Chat -->
+      <div class="chat-panel">
+        <div class="chat-panel-title">❄️ Cold Chain Intelligence AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('coldchain','What cold chain capabilities do we currently have and what gaps need addressing urgently?')">Capability gaps audit</button>
+          <button class="qa-btn" onclick="sendAIMessage('coldchain','Size the cold chain opportunity in pharma and FMCG logistics for CJ Darcl')">Market opportunity</button>
+          <button class="qa-btn" onclick="sendAIMessage('coldchain','Build the investment case for cold chain expansion: capex, revenue potential, payback period')">Investment case</button>
+          <button class="qa-btn" onclick="sendAIMessage('coldchain','Which of our existing 1,302 customers are the best cross-sell targets for cold chain?')">Cross-sell targets</button>
+          <button class="qa-btn" onclick="sendAIMessage('coldchain','What GDP compliance steps are mandatory before we approach pharma clients?')">Pharma compliance</button>
+        </div>
+        <div class="chat-area" id="chat-coldchain"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-coldchain" placeholder="Ask the Cold Chain AI..." onkeydown="if(event.key==='Enter')sendAIMessage('coldchain',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('coldchain',document.getElementById('input-coldchain').value,document.getElementById('input-coldchain'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         COMMERCIAL
+    ══════════════════════ -->
+    <div class="page" id="page-commercial">
+      <div class="page-heading">Commercial Intelligence</div>
+      <div class="page-sub">1,302 customers · 42.96% concentration in top 10</div>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">Total Customers <span class="pv">VERIFIED</span></div>
+          <div class="card-value">1,302</div>
+          <div class="card-delta delta-up">↑ 94 FY26</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Top 10 Revenue <span class="pv">VERIFIED</span></div>
+          <div class="card-value">42<span style="font-size:16px">.96%</span></div>
+          <div class="card-delta delta-dn">Concentration risk</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">FY27 Target <span class="pb">BENCHMARK</span></div>
+          <div class="card-value">&lt;38<span style="font-size:16px">%</span></div>
+          <div class="card-delta delta-nu">Concentration target</div>
+        </div>
+      </div>
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">🤝 Commercial Intelligence AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('commercial','Which customer segments offer the best diversification opportunity?')">Diversification</button>
+          <button class="qa-btn" onclick="sendAIMessage('commercial','Model the revenue impact of losing the top 3 customers')">Concentration risk</button>
+          <button class="qa-btn" onclick="sendAIMessage('commercial','New customer acquisition strategy for FY27 growth')">FY27 growth</button>
+        </div>
+        <div class="chat-area" id="chat-commercial"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-commercial" placeholder="Ask the Commercial AI..." onkeydown="if(event.key==='Enter')sendAIMessage('commercial',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('commercial',document.getElementById('input-commercial').value,document.getElementById('input-commercial'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         IPO READINESS
+    ══════════════════════ -->
+    <div class="page" id="page-ipo">
+      <div class="page-heading">IPO Readiness</div>
+      <div class="page-sub">Draft offer filing Sep 2025 · Addendum Aug 2026 · Corrigendum Nov 21 2026</div>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">CJ Logistics Stake <span class="pv">VERIFIED</span></div>
+          <div class="card-value">50%</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Credit Rating <span class="pv">VERIFIED</span></div>
+          <div class="card-value" style="font-size:22px">CRISIL A+</div>
+          <div class="card-delta delta-up">Stable outlook</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Corrigendum <span class="pv">VERIFIED</span></div>
+          <div class="card-value" style="font-size:18px">Nov 21</div>
+          <div class="card-delta delta-nu">2026 filing</div>
+        </div>
+      </div>
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">🏛️ IPO Readiness AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('ipo','What are the top 5 items we must resolve before IPO listing?')">IPO blockers</button>
+          <button class="qa-btn" onclick="sendAIMessage('ipo','How does DSO of 75 days affect our IPO valuation narrative?')">DSO impact on IPO</button>
+          <button class="qa-btn" onclick="sendAIMessage('ipo','Investor roadshow key messages: what should the CEO lead with?')">Roadshow narrative</button>
+        </div>
+        <div class="chat-area" id="chat-ipo"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-ipo" placeholder="Ask the IPO AI..." onkeydown="if(event.key==='Enter')sendAIMessage('ipo',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('ipo',document.getElementById('input-ipo').value,document.getElementById('input-ipo'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         RISK INTELLIGENCE
+    ══════════════════════ -->
+    <div class="page" id="page-risk">
+      <div class="page-heading">Risk Intelligence</div>
+      <div class="page-sub">Multi-domain risk monitoring · GVM governance validation</div>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="card-label">Service Cost <span class="pv">VERIFIED</span></div>
+          <div class="card-value">90<span style="font-size:16px">.68%</span></div>
+          <div class="card-delta delta-dn">↑ Pressure risk</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Contingent Liab. <span class="pv">VERIFIED</span></div>
+          <div class="card-value">₹213<span style="font-size:16px">.82Cr</span></div>
+          <div class="card-delta delta-nu">Bank guarantees</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">DSO Risk <span class="pv">VERIFIED</span></div>
+          <div class="card-value">75<span style="font-size:16px"> days</span></div>
+          <div class="card-delta delta-dn">↑ 8 days YoY</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Concentration <span class="pv">VERIFIED</span></div>
+          <div class="card-value">42<span style="font-size:16px">.96%</span></div>
+          <div class="card-delta delta-dn">Top 10 customers</div>
+        </div>
+      </div>
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">🛡️ Risk Intelligence AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('risk','Rank all identified risks by probability and financial impact')">Risk ranking</button>
+          <button class="qa-btn" onclick="sendAIMessage('risk','What risk mitigations must be in place before IPO listing?')">IPO risk gates</button>
+          <button class="qa-btn" onclick="sendAIMessage('risk','Service cost at 90.68%: root cause and improvement trajectory')">Cost risk deep dive</button>
+        </div>
+        <div class="chat-area" id="chat-risk"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-risk" placeholder="Ask the Risk AI..." onkeydown="if(event.key==='Enter')sendAIMessage('risk',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('risk',document.getElementById('input-risk').value,document.getElementById('input-risk'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         COGNITIVE ENGINE
+    ══════════════════════ -->
+    <div class="page" id="page-cognitive">
+      <div class="page-heading">Cognitive Engine</div>
+      <div class="page-sub">Operator Cognitive Profile (OCP) · Patent 201 · HIOF Architecture</div>
+
+      <div class="intel-card" style="border-left:4px solid var(--gold)">
+        <div class="card-label" style="color:var(--gold);margin-bottom:10px">Patent 203 · Cognitive Adaptation Active</div>
+        <p style="font-size:14px;color:var(--text-2);line-height:1.7">This dashboard adapts to the operator's cognitive profile. AI recommendations are reframed through operational and strategic logistics expertise. The system compensates in proportion to measured capability deficit — not as a replacement for human judgment, but as a precision amplifier.</p>
+      </div>
+
+      <div class="two-col" style="margin-top:20px">
+        <div>
+          <div class="section-title" style="margin-top:0">Capability Strengths</div>
+          <div class="intel-card">
+            <div class="card-label" style="margin-bottom:10px">Role Domain <span class="pv">94%</span></div>
+            <div class="cap-bar-track"><div class="cap-bar-fill" style="width:94%"></div></div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px">CEO logistics authority — 25+ years sector leadership</div>
+          </div>
+          <div class="intel-card">
+            <div class="card-label" style="margin-bottom:10px">Entity Knowledge <span class="pv">88%</span></div>
+            <div class="cap-bar-track"><div class="cap-bar-fill" style="width:88%"></div></div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px">CJ Darcl operations, structure, and stakeholder landscape</div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title" style="margin-top:0">Capability Gaps (AI Compensates)</div>
+          <div class="intel-card">
+            <div class="card-label" style="margin-bottom:10px">Domain Depth <span class="badge badge-hs" style="font-size:9px">71%</span></div>
+            <div class="cap-bar-track"><div class="cap-bar-fill gap" style="width:71%"></div></div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px">Sector-specific sub-domain: cold chain, tech integration</div>
+          </div>
+          <div class="intel-card">
+            <div class="card-label" style="margin-bottom:10px">Decision Philosophy <span class="badge badge-hs" style="font-size:9px">67%</span></div>
+            <div class="cap-bar-track"><div class="cap-bar-fill gap" style="width:67%"></div></div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px">AGR calibration improving with each logged decision</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-grid" style="margin-top:20px">
+        <div class="metric-card">
+          <div class="card-label">OCP Fidelity <span class="ps">SIMULATED</span></div>
+          <div class="card-value">73%</div>
+          <div class="card-delta delta-nu">POIM active</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">AGR Level</div>
+          <div class="card-value" style="font-size:20px">L0–L2</div>
+          <div class="card-delta delta-nu">Patent 401</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">GVM Gates</div>
+          <div class="card-value" style="font-size:20px">4 / 4</div>
+          <div class="card-delta delta-up">Patent 700</div>
+        </div>
+      </div>
+
+      <div class="chat-panel" style="margin-top:20px">
+        <div class="chat-panel-title">🧬 Cognitive Architecture AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','Explain how HIOF adjusts AI compensation as my OCP fidelity improves')">How HIOF adapts</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','What is the GVM 700 governance framework and how does it protect my decisions?')">GVM explained</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','How does Patent 401 AGR classify the fleet expansion decision?')">AGR 401 classification</button>
+        </div>
+        <div class="chat-area" id="chat-cognitive"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-cognitive" placeholder="Ask the Cognitive Architecture AI..." onkeydown="if(event.key==='Enter')sendAIMessage('cognitive',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('cognitive',document.getElementById('input-cognitive').value,document.getElementById('input-cognitive'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         LEARNING PODS
+    ══════════════════════ -->
+    <div class="page" id="page-pods">
+      <div class="page-heading">Learning Pods</div>
+      <div class="page-sub">On-demand intelligence modules · Patent 300–307 POIM · Capability gap closure</div>
+
+      <!-- Progress Overview -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+        <div class="intel-card" style="text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:var(--gold);">6</div>
+          <div style="font-size:11px;color:var(--text-2);">Active Pods</div>
+        </div>
+        <div class="intel-card" style="text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:var(--teal);">2</div>
+          <div style="font-size:11px;color:var(--text-2);">In Progress</div>
+        </div>
+        <div class="intel-card" style="text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:var(--green);">14</div>
+          <div style="font-size:11px;color:var(--text-2);">Sessions Completed</div>
+        </div>
+        <div class="intel-card" style="text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:var(--text-1);">71%</div>
+          <div style="font-size:11px;color:var(--text-2);">Cognitive Calibration</div>
+        </div>
+      </div>
+
+      <!-- Pod Cards with Progress -->
+      <div class="section-title">Your Learning Pods</div>
+      <div class="three-col" style="margin-bottom:16px;">
+        <div class="pod-card" onclick="openLearningPod('Financial Analysis')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(255,170,0,.2);color:#ffaa00;padding:2px 6px;border-radius:4px;font-weight:600;">OCP GAP</div>
+          <div class="pod-icon">💹</div>
+          <div class="pod-name">Financial Analysis</div>
+          <div class="pod-desc">P&amp;L, working capital, EBITDA levers</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>38%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:38%;height:100%;background:var(--gold);border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="pod-card" onclick="openLearningPod('Fleet Operations')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(0,200,122,.15);color:var(--green);padding:2px 6px;border-radius:4px;font-weight:600;">ACTIVE</div>
+          <div class="pod-icon">🚛</div>
+          <div class="pod-name">Fleet Operations</div>
+          <div class="pod-desc">Asset utilisation, fleet economics</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>62%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:62%;height:100%;background:var(--green);border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="pod-card" onclick="openLearningPod('IPO Process')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(77,159,255,.15);color:var(--blue);padding:2px 6px;border-radius:4px;font-weight:600;">NEW</div>
+          <div class="pod-icon">🏛️</div>
+          <div class="pod-name">IPO Process</div>
+          <div class="pod-desc">SEBI, offer documents, roadshow</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>15%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:15%;height:100%;background:var(--blue);border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="pod-card" onclick="openLearningPod('Cold Chain Logistics')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(255,170,0,.2);color:#ffaa00;padding:2px 6px;border-radius:4px;font-weight:600;">OCP GAP</div>
+          <div class="pod-icon">❄️</div>
+          <div class="pod-name">Cold Chain Logistics</div>
+          <div class="pod-desc">Temperature-controlled operations</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>22%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:22%;height:100%;background:#ffaa00;border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="pod-card" onclick="openLearningPod('Risk Management')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(0,200,122,.15);color:var(--green);padding:2px 6px;border-radius:4px;font-weight:600;">ACTIVE</div>
+          <div class="pod-icon">🛡️</div>
+          <div class="pod-name">Risk Management</div>
+          <div class="pod-desc">GVM framework, governance gates</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>55%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:55%;height:100%;background:var(--green);border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="pod-card" onclick="openLearningPod('HIOF Architecture')" style="position:relative;">
+          <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(10,150,150,.2);color:var(--teal);padding:2px 6px;border-radius:4px;font-weight:600;">CORE</div>
+          <div class="pod-icon">🧬</div>
+          <div class="pod-name">HIOF Architecture</div>
+          <div class="pod-desc">Patent components, OCP, AGR, GVM</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-3);margin-bottom:3px;"><span>Progress</span><span>80%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,.1);border-radius:2px;"><div style="width:80%;height:100%;background:var(--teal);border-radius:2px;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How the POIM Learning Loop works -->
+      <div class="section-title">How Your Learning Loop Works (Patent 300–307)</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+        <div class="intel-card" style="border-top:3px solid var(--gold);">
+          <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:6px;">MONTH 1–3 · OBSERVATION</div>
+          <p style="color:var(--text-2);font-size:11.5px;line-height:1.65;margin:0;">The system observes your decisions, questions, and language patterns. Each session teaches the AI how to frame gap-domain information in your strength language (commercial and customer terms).</p>
+        </div>
+        <div class="intel-card" style="border-top:3px solid var(--teal);">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:6px;">MONTH 3–6 · PATTERNS EMERGE</div>
+          <p style="color:var(--text-2);font-size:11.5px;line-height:1.65;margin:0;">Decision accuracy improves as AI learns your heuristics. You'll see the gap score for Financial Analysis and Cold Chain rise in the Cognitive Engine tab as bridging accuracy increases.</p>
+        </div>
+        <div class="intel-card" style="border-top:3px solid #9b59b6;">
+          <div style="font-size:11px;font-weight:700;color:#9b59b6;margin-bottom:6px;">YEAR 2+ · COGNITIVE PARTNERSHIP</div>
+          <p style="color:var(--text-2);font-size:11.5px;line-height:1.65;margin:0;">The system evolves from compensating gaps to amplifying strengths. Your commercial intuition is now connected to real-time financial and operational signals through AI-mediated translation.</p>
+        </div>
+      </div>
+
+      <!-- AI Chat for Learning Pods -->
+      <div class="chat-panel">
+        <div class="chat-panel-title">🧠 Learning Pod AI — Patent 300-307 POIM</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','Which of my capability gaps is closing fastest based on my recent decisions?')">My fastest-closing gap</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','Explain financial analysis concepts using examples from my commercial background')">Financial concepts for me</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','What cold chain concepts should I understand before my next board presentation?')">Cold chain essentials</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','Design a 30-minute learning session for me on EBITDA and working capital')">30-min EBITDA session</button>
+          <button class="qa-btn" onclick="sendAIMessage('cognitive','How does the HIOF patent protect CJ Darcl from competitors replicating this AI advantage?')">HIOF competitive moat</button>
+        </div>
+        <div class="chat-area" id="chat-pods"></div>
+        <div class="input-row">
+          <input class="ai-input" id="input-pods" placeholder="Ask the Learning Pod AI..." onkeydown="if(event.key==='Enter')sendAIMessage('cognitive',this.value,this)">
+          <button class="send-btn" onclick="sendAIMessage('cognitive',document.getElementById('input-pods').value,document.getElementById('input-pods'))">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         CEO TOPIC STUDIO
+    ══════════════════════ -->
+    <div class="page" id="page-topicstudio">
+      <div class="page-heading">CEO Topic Studio</div>
+      <div class="page-sub">Deep-dive research threads · Strategic exploration</div>
+      <div class="intel-card">
+        <div class="card-label" style="margin-bottom:12px">Launch New Research Thread</div>
+        <input class="ai-input" id="topic-input" placeholder="Enter a strategic topic to explore..." style="margin-bottom:10px">
+        <button class="topic-launch-btn" onclick="launchTopic()">Launch Thread →</button>
+      </div>
+      <div class="section-title">Active Research Threads</div>
+      <div id="topic-threads-list"><p style="color:var(--text-3);font-size:14px">No active threads yet. Launch a new research thread above.</p></div>
+    </div>
+
+    <!-- ══════════════════════
+         EVIDENCE EXPLORER
+    ══════════════════════ -->
+    <div class="page" id="page-evidence">
+      <div class="page-heading">Evidence Explorer</div>
+      <div class="page-sub">26 verified data points · Patent-compliant provenance tagging</div>
+      <div class="ev-filters">
+        <button class="ev-btn active" onclick="filterEvidence('all',this)">All</button>
+        <button class="ev-btn" onclick="filterEvidence('financial',this)">Financial</button>
+        <button class="ev-btn" onclick="filterEvidence('fleet',this)">Fleet</button>
+        <button class="ev-btn" onclick="filterEvidence('commercial',this)">Commercial</button>
+        <button class="ev-btn" onclick="filterEvidence('ipo',this)">IPO</button>
+      </div>
+      <div id="evidence-container">
+        <table class="evidence-table">
+          <thead><tr><th>ID</th><th>Category</th><th>Fact</th><th>Provenance</th></tr></thead>
+          <tbody id="evidence-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════
+         DECISION LOG
+    ══════════════════════ -->
+    <div class="page" id="page-decisionlog">
+      <div class="page-heading">Decision Log</div>
+      <div class="page-sub">CEO decision history · AGR classified · GVM validated · Audit trail</div>
+
+      <!-- Log Overview -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">
+        <div class="mc" style="text-align:center;">
+          <div class="ml">Total Logged</div>
+          <div class="mv" style="font-size:28px;color:var(--gold);">3</div>
+          <div class="mt" style="color:#94A3B8;">This session</div>
+        </div>
+        <div class="mc" style="text-align:center;">
+          <div class="ml">Human-Critical</div>
+          <div class="mv" style="font-size:28px;color:#FF4757;">2</div>
+          <div class="mt" style="color:#94A3B8;">L0–L1 decisions</div>
+        </div>
+        <div class="mc" style="text-align:center;">
+          <div class="ml">Human-Supervised</div>
+          <div class="mv" style="font-size:28px;color:#FFAA00;">1</div>
+          <div class="mt" style="color:#94A3B8;">L2 decisions</div>
+        </div>
+        <div class="mc" style="text-align:center;">
+          <div class="ml">GVM Cleared</div>
+          <div class="mv" style="font-size:28px;color:#00D68F;">3</div>
+          <div class="mt" style="color:#94A3B8;">All validated</div>
+        </div>
+      </div>
+
+      <!-- How to use -->
+      <div style="background:rgba(255,184,0,0.05);border:1px solid rgba(255,184,0,0.2);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:11px;color:#94A3B8;line-height:1.6;">
+        <strong style="color:var(--gold);">📋 Patent 207/208 · Decision Log</strong> — Every AI-assisted decision in this OS is automatically classified by the Autonomy Gradient Regulator (Patent 401) and validated by the Governance Validation Module (Patent 700). Log new decisions using the AI specialists in any tab, then click <em>Log to Decision Log</em>. Entries below are the CEO-approved decisions for this session.
+      </div>
+
+      <!-- Pre-populated Decision Entries -->
+      <div id="decision-log-list" style="display:flex;flex-direction:column;gap:12px;">
+
+        <!-- Decision 1: Fleet Expansion -->
+        <div style="background:var(--navy-card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:#E4E9F2;margin-bottom:6px;">Phase 1 Reefer Fleet Expansion — ₹35–50 Cr Capex Approval</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span style="background:rgba(255,71,87,0.15);border:1px solid rgba(255,71,87,0.4);color:#FF4757;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;">HUMAN-CRITICAL L0 · Patent 401</span>
+                <span style="background:rgba(0,214,143,0.1);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;">GVM VALIDATED · Patent 700</span>
+                <span style="background:rgba(13,110,253,0.1);border:1px solid rgba(13,110,253,0.3);color:#4D9FFF;padding:2px 8px;border-radius:4px;font-size:9px;">Cold Chain · Fleet</span>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:9px;color:#64748B;">Dec 2026 · FY27 Q4</div>
+              <div style="font-size:10px;color:#FFAA00;margin-top:4px;">⏳ CFO Sign-off Pending</div>
+            </div>
+          </div>
+          <div style="padding:12px 16px;">
+            <div style="font-size:11px;color:#94A3B8;line-height:1.65;margin-bottom:10px;">
+              <strong style="color:#C8D6E8;">Context:</strong> Cold chain market at ₹400Bn+ with 15% CAGR. CJD's current 8 storage nodes and ~45 reefer vehicles represent capability gap vs. market opportunity. Pharma and FMCG verticals require temperature-controlled logistics — currently routed to competitors.<br><br>
+              <strong style="color:#C8D6E8;">Decision:</strong> Approve Phase 1 capital allocation of ₹35–50 Cr for reefer fleet expansion targeting 25+ additional vehicles, 3 new cold storage nodes. Revenue target: ₹35–50 Cr incremental by FY27-end.<br><br>
+              <strong style="color:#C8D6E8;">Cognitive Reframe (Patent 302A):</strong> Treated as a customer acquisition play — each reefer vehicle opens access to pharma/FMCG accounts worth ₹2–5 Cr per year. ROI framed as customer LTV, not capex depreciation.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div style="background:rgba(0,214,143,0.08);border:1px solid rgba(0,214,143,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#00D68F;"><strong>Next:</strong> CFO financial model review — by Dec 10</div>
+              <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:var(--gold);"><strong>Board:</strong> Q1 FY27 capex agenda</div>
+              <div style="background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#4D9FFF;"><strong>AI Confidence:</strong> 87% — VERIFIED market data</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision 2: IPO Timeline -->
+        <div style="background:var(--navy-card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:#E4E9F2;margin-bottom:6px;">IPO Corrigendum Filed — Q1 FY28 Listing Window Confirmed</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span style="background:rgba(255,71,87,0.15);border:1px solid rgba(255,71,87,0.4);color:#FF4757;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;">HUMAN-CRITICAL L1 · Patent 401</span>
+                <span style="background:rgba(0,214,143,0.1);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;">GVM VALIDATED · Patent 700</span>
+                <span style="background:rgba(138,43,226,0.1);border:1px solid rgba(138,43,226,0.3);color:#9B59B6;padding:2px 8px;border-radius:4px;font-size:9px;">IPO · Strategic</span>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:9px;color:#64748B;">Nov 21, 2026 · SEBI filed</div>
+              <div style="font-size:10px;color:#00D68F;margin-top:4px;">✓ On Track</div>
+            </div>
+          </div>
+          <div style="padding:12px 16px;">
+            <div style="font-size:11px;color:#94A3B8;line-height:1.65;margin-bottom:10px;">
+              <strong style="color:#C8D6E8;">Context:</strong> DRHP filed Sep 2025. Addendum filed Aug 2026. Corrigendum filed Nov 21, 2026 — SEBI process active. Anticipated listing window: Q1 FY28 (Apr–Jun 2027). CJD valuation implied by precedent: ₹3,500–4,200 Cr range based on logistics sector multiples.<br><br>
+              <strong style="color:#C8D6E8;">Decision:</strong> Maintain IPO readiness posture. Investor roadshow preparation to begin Jan 2027. EBITDA improvement narrative to be anchored around cold chain revenue contribution and service cost compression.<br><br>
+              <strong style="color:#C8D6E8;">Cognitive Reframe (Patent 302A):</strong> IPO treated as the ultimate customer acquisition — public investors are buyers of equity, and the roadshow is a sales process. Narrative framed around CJD's client relationships, revenue stickiness, and market share growth rather than accounting metrics alone.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div style="background:rgba(138,43,226,0.08);border:1px solid rgba(138,43,226,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#9B59B6;"><strong>Next:</strong> Investor narrative draft — Jan 2027</div>
+              <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:var(--gold);"><strong>Critical:</strong> EBITDA must improve pre-roadshow</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision 3: DSO Compression -->
+        <div style="background:var(--navy-card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:#E4E9F2;margin-bottom:6px;">DSO Compression Target — 75 Days → 60 Days by FY27-end</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span style="background:rgba(255,170,0,0.15);border:1px solid rgba(255,170,0,0.4);color:#FFAA00;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;">HUMAN-SUPERVISED L2 · Patent 401</span>
+                <span style="background:rgba(0,214,143,0.1);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;">GVM VALIDATED · Patent 700</span>
+                <span style="background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);color:#FF4757;padding:2px 8px;border-radius:4px;font-size:9px;">Working Capital · Risk</span>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:9px;color:#64748B;">Dec 2026 · FY27 target</div>
+              <div style="font-size:10px;color:#FFAA00;margin-top:4px;">⚠ VP Finance to execute</div>
+            </div>
+          </div>
+          <div style="padding:12px 16px;">
+            <div style="font-size:11px;color:#94A3B8;line-height:1.65;margin-bottom:10px;">
+              <strong style="color:#C8D6E8;">Context:</strong> Current DSO at 75 days, up 8 days YoY. Contingent liabilities of ₹213.82 Cr (bank guarantees) add further working capital pressure. High-concentration customer base (top 10 = 42.96% revenue) gives leverage in payment term renegotiation.<br><br>
+              <strong style="color:#C8D6E8;">Decision:</strong> Delegate DSO compression program to VP Finance. Target: 60-day DSO by FY27-end via dynamic discounting for early payments, tightened credit terms for Tier-2/3 customers, and renegotiation with top-10 anchor clients (commercial team to lead).<br><br>
+              <strong style="color:#C8D6E8;">Cognitive Reframe (Patent 302A):</strong> Positioned as a client partnership initiative — premium early-pay clients receive preferential pricing and capacity guarantees in return for 45-day payment terms. Cash release estimated at ₹140–180 Cr if DSO reaches 60 days.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div style="background:rgba(255,170,0,0.08);border:1px solid rgba(255,170,0,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#FFAA00;"><strong>Owner:</strong> VP Finance · monthly reporting</div>
+              <div style="background:rgba(0,214,143,0.08);border:1px solid rgba(0,214,143,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#00D68F;"><strong>Impact:</strong> ₹140–180 Cr cash release</div>
+              <div style="background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.2);border-radius:6px;padding:6px 10px;font-size:10px;color:#4D9FFF;"><strong>AI Confidence:</strong> 82% — VERIFIED financials</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end decision-log-list -->
+    </div>
+
+    <!-- ══════════════════════
+         CEO NOTES
+    ══════════════════════ -->
+    <div class="page" id="page-notes">
+      <div class="page-heading">CEO Notes</div>
+      <div class="page-sub">Private working notes · Auto-saved to browser · AI-assisted extraction</div>
+
+      <!-- Usage Guide Banner -->
+      <div style="background:linear-gradient(135deg,rgba(255,184,0,0.08),rgba(13,27,42,0.6));border:1px solid rgba(255,184,0,0.25);border-radius:10px;padding:14px 18px;margin-bottom:16px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="font-size:20px;margin-top:2px;">📝</div>
+          <div style="flex:1;">
+            <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:6px;">HOW TO USE CEO NOTES</div>
+            <div style="font-size:12px;color:#94A3B8;line-height:1.65;">
+              This is your private command log — decisions made, actions committed, risks flagged, board items queued. Use the <strong style="color:#E4E9F2;">tag buttons below</strong> to categorise each entry: tap a tag, type your note on that line, hit Enter to continue. Notes auto-save to this browser. Use <strong style="color:#E4E9F2;">AI Assist</strong> at any time to extract action items, identify follow-ups, or get a structured briefing from your raw notes.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+              <div style="background:rgba(0,214,143,0.1);border:1px solid rgba(0,214,143,0.3);border-radius:6px;padding:5px 10px;font-size:10px;color:#00D68F;">✓ Auto-saved locally</div>
+              <div style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);border-radius:6px;padding:5px 10px;font-size:10px;color:var(--gold);">⚡ AI can extract actions</div>
+              <div style="background:rgba(13,110,253,0.1);border:1px solid rgba(13,110,253,0.3);border-radius:6px;padding:5px 10px;font-size:10px;color:#4D9FFF;">🔒 Private to this device</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example Templates Reference -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+        <div style="background:rgba(0,214,143,0.06);border:1px solid rgba(0,214,143,0.2);border-radius:8px;padding:10px 12px;">
+          <div style="font-size:9px;font-weight:700;color:#00D68F;letter-spacing:.08em;margin-bottom:5px;">ACTION EXAMPLE</div>
+          <div style="font-size:10px;color:#94A3B8;line-height:1.6;">[ACTION] Call Flipkart procurement head re: cold chain pilot — by Fri Dec 8</div>
+        </div>
+        <div style="background:rgba(13,110,253,0.06);border:1px solid rgba(13,110,253,0.2);border-radius:8px;padding:10px 12px;">
+          <div style="font-size:9px;font-weight:700;color:#4D9FFF;letter-spacing:.08em;margin-bottom:5px;">DECISION EXAMPLE</div>
+          <div style="font-size:10px;color:#94A3B8;line-height:1.6;">[DECISION] Approve Phase 1 reefer fleet expansion — ₹35Cr capex — awaiting CFO sign-off</div>
+        </div>
+        <div style="background:rgba(255,71,87,0.06);border:1px solid rgba(255,71,87,0.2);border-radius:8px;padding:10px 12px;">
+          <div style="font-size:9px;font-weight:700;color:#FF4757;letter-spacing:.08em;margin-bottom:5px;">RISK EXAMPLE</div>
+          <div style="font-size:10px;color:#94A3B8;line-height:1.6;">[RISK] Fuel cost hedge exposure — diesel up 8% — flag for board Q1 FY27 review</div>
+        </div>
+      </div>
+
+      <!-- Tag Buttons -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="note-tag-btn" onclick="appendNote('[ACTION] ')" style="background:rgba(0,214,143,0.1);border-color:rgba(0,214,143,0.4);color:#00D68F;">+ Action</button>
+        <button class="note-tag-btn" onclick="appendNote('[DECISION] ')" style="background:rgba(13,110,253,0.1);border-color:rgba(13,110,253,0.4);color:#4D9FFF;">+ Decision</button>
+        <button class="note-tag-btn" onclick="appendNote('[RISK] ')" style="background:rgba(255,71,87,0.1);border-color:rgba(255,71,87,0.4);color:#FF4757;">+ Risk</button>
+        <button class="note-tag-btn" onclick="appendNote('[FOLLOW-UP] ')" style="background:rgba(255,170,0,0.1);border-color:rgba(255,170,0,0.4);color:#FFAA00;">+ Follow-up</button>
+        <button class="note-tag-btn" onclick="appendNote('[BOARD] ')" style="background:rgba(255,184,0,0.1);border-color:rgba(255,184,0,0.4);color:var(--gold);">+ Board</button>
+        <button class="note-tag-btn" onclick="appendNote('[IPO] ')" style="background:rgba(138,43,226,0.1);border-color:rgba(138,43,226,0.4);color:#9B59B6;">+ IPO</button>
+      </div>
+
+      <!-- Notes Textarea -->
+      <textarea class="notes-area" id="notes-area" placeholder="Start typing or use the tag buttons above...&#10;&#10;Example entries:&#10;[ACTION] Call Flipkart procurement head — cold chain pilot — by Dec 8&#10;[DECISION] Approve reefer fleet Phase 1 — ₹35Cr — CFO to confirm&#10;[RISK] Diesel hedge exposure — flag for Q1 board&#10;[FOLLOW-UP] IPO readiness call with bankers — schedule for Jan 2027&#10;[BOARD] Q3 revenue variance — ₹12Cr shortfall — agenda item" oninput="saveNotes(this.value)"></textarea>
+
+      <!-- AI Assist Panel -->
+      <div style="margin-top:14px;background:var(--navy-card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em;">🤖 AI NOTES ASSISTANT — Patent 302A · Cognitive Reframing Engine</div>
+          <div style="font-size:9px;color:#64748B;">Analyses your notes through your strength lens</div>
+        </div>
+        <div id="notes-ai-msgs" style="padding:12px 16px;min-height:60px;max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.15);border-radius:8px;padding:10px 12px;font-size:11px;color:#94A3B8;line-height:1.6;">
+            <strong style="color:var(--gold);">AI Copilot ready.</strong> Paste or type notes above, then use the quick actions below — or ask anything about your entries. I'll extract actions, flag risks, and frame everything through your commercial/sales strengths.
+          </div>
+        </div>
+        <div style="padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid rgba(255,184,0,0.1);">
+          <button onclick="notesAIAsk('Extract all action items from my notes with deadlines and owners')" style="background:rgba(0,214,143,0.1);border:1px solid rgba(0,214,143,0.3);color:#00D68F;padding:5px 10px;border-radius:16px;font-size:10px;cursor:pointer;">📋 Extract Actions</button>
+          <button onclick="notesAIAsk('List all decisions pending sign-off and what is blocking each')" style="background:rgba(13,110,253,0.1);border:1px solid rgba(13,110,253,0.3);color:#4D9FFF;padding:5px 10px;border-radius:16px;font-size:10px;cursor:pointer;">⚖️ Pending Decisions</button>
+          <button onclick="notesAIAsk('Identify all risks flagged in my notes and rank by business impact')" style="background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);color:#FF4757;padding:5px 10px;border-radius:16px;font-size:10px;cursor:pointer;">⚠️ Risk Summary</button>
+          <button onclick="notesAIAsk('What board agenda items are in my notes? Draft a one-para briefing for each')" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:var(--gold);padding:5px 10px;border-radius:16px;font-size:10px;cursor:pointer;">🏛️ Board Briefing</button>
+          <button onclick="notesAIAsk('Give me a 60-second morning briefing on the most critical items in my notes today')" style="background:rgba(138,43,226,0.1);border:1px solid rgba(138,43,226,0.3);color:#9B59B6;padding:5px 10px;border-radius:16px;font-size:10px;cursor:pointer;">☀️ Morning Brief</button>
+        </div>
+        <div style="padding:8px 12px;display:flex;gap:8px;border-top:1px solid var(--bd);">
+          <input id="notes-ai-input" type="text" placeholder="Ask anything about your notes..." style="flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;font-size:11px;color:#E4E9F2;outline:none;" onkeydown="if(event.key==='Enter'){notesAIAsk(this.value);this.value='';}">
+          <button onclick="notesAIAsk(document.getElementById('notes-ai-input').value);document.getElementById('notes-ai-input').value='';" style="background:var(--gold);color:#0D1B2A;border:none;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer;">Ask</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         ANALYTICS CONVERSATION — INTELLIGENCE HUB
+    ══════════════════════════════════════════ -->
+    <div class="page" id="page-intelligence">
+      <div class="page-header">
+        <div class="page-title">🧬 Analytics Conversation</div>
+        <div class="page-subtitle">Ask anything about CJ Darcl's performance, strategy, or operations</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:20px;height:calc(100vh - 160px);min-height:500px;">
+
+        <!-- LEFT: Conversation Panel -->
+        <div style="display:flex;flex-direction:column;background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;">
+
+          <!-- Quick Action Chips -->
+          <div style="padding:16px 16px 0;display:flex;flex-wrap:wrap;gap:8px;">
+            <button onclick="intelQuickAsk('IPO readiness status and investor narrative')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">🏛️ IPO Readiness</button>
+            <button onclick="intelQuickAsk('What levers can improve EBITDA from 4.81%?')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">📈 EBITDA Levers</button>
+            <button onclick="intelQuickAsk('DSO is 75 days — what is the compression strategy?')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">⏱️ DSO Compression</button>
+            <button onclick="intelQuickAsk('Fleet utilisation analysis — 1405 owned vehicles and returns')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">🚛 Fleet Utilisation</button>
+            <button onclick="intelQuickAsk('Cold chain opportunity — current capability and growth plan')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">❄️ Cold Chain</button>
+            <button onclick="intelQuickAsk('Top risk ranking — service cost, DSO, borrowings, customer concentration')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">⚠️ Risk Ranking</button>
+            <button onclick="intelQuickAsk('Customer concentration — 42.96% top 10. Strategy to diversify')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">👥 Customer Mix</button>
+            <button onclick="intelQuickAsk('Service cost is 90.68% of revenue — what is driving it and how to reduce?')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">💸 Service Cost</button>
+            <button onclick="intelQuickAsk('Full SWOT analysis for CJ Darcl')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">🗺️ SWOT</button>
+            <button onclick="intelQuickAsk('Build an investor roadshow narrative for the IPO')" style="background:var(--el);border:1px solid var(--bd);color:var(--ts);padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--hv)'" onmouseout="this.style.background='var(--el)'">🎤 Roadshow Narrative</button>
+          </div>
+
+          <!-- Messages -->
+          <div id="intel-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"></div>
+
+          <!-- Input -->
+          <div style="padding:12px 16px;border-top:1px solid var(--bd);display:flex;gap:10px;align-items:center;">
+            <input id="intel-input" type="text" placeholder="Ask about revenue, fleet, IPO, risks, cold chain, strategy…" style="flex:1;background:var(--el);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;color:var(--tp);font-size:13px;outline:none;" onkeydown="if(event.key==='Enter')sendIntelMessage()">
+            <button onclick="sendIntelMessage()" style="background:var(--ab);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;">Send</button>
+            <button onclick="clearIntelHistory()" title="Clear conversation" style="background:var(--el);color:var(--ts);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:13px;">↺</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: KPI Tiles + Chart Canvas -->
+        <div style="display:flex;flex-direction:column;gap:16px;overflow-y:auto;">
+
+          <!-- KPI Tiles -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--navy-card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:6px;">Revenue FY26 <span style="color:var(--green);font-size:8px;">● VERIFIED</span></div>
+              <div style="font-size:22px;font-weight:700;color:var(--text-1);font-family:'JetBrains Mono',monospace;">₹5,680 Cr</div>
+              <div style="font-size:10px;color:var(--green);margin-top:4px;">↑ Strong asset-light scale</div>
+            </div>
+            <div style="background:var(--navy-card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:6px;">EBITDA Margin <span style="color:var(--green);font-size:8px;">● VERIFIED</span></div>
+              <div style="font-size:22px;font-weight:700;color:var(--amber);font-family:'JetBrains Mono',monospace;">4.81%</div>
+              <div style="font-size:10px;color:var(--amber);margin-top:4px;">⚠ Below peer avg ~6-8%</div>
+            </div>
+            <div style="background:var(--navy-card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:6px;">DSO <span style="color:var(--amber);font-size:8px;">● VERIFIED</span></div>
+              <div style="font-size:22px;font-weight:700;color:var(--red);font-family:'JetBrains Mono',monospace;">75 Days</div>
+              <div style="font-size:10px;color:var(--red);margin-top:4px;">↑ +8 days YoY — risk flag</div>
+            </div>
+            <div style="background:var(--navy-card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:6px;">Owned Fleet <span style="color:var(--green);font-size:8px;">● VERIFIED</span></div>
+              <div style="font-size:22px;font-weight:700;color:var(--text-1);font-family:'JetBrains Mono',monospace;">1,405</div>
+              <div style="font-size:10px;color:var(--green);margin-top:4px;">↑ +86 vehicles in FY27 Q1</div>
+            </div>
+          </div>
+
+          <!-- Chart Canvas -->
+          <div style="background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:16px;flex:1;">
+            <div style="font-size:11px;color:var(--ts);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Chart Canvas</div>
+            <div id="intel-chart-container" style="position:relative;width:100%;height:220px;">
+              <canvas id="intel-chart"></canvas>
+              <div id="intel-chart-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tm);font-size:12px;text-align:center;gap:8px;">
+                <div style="font-size:28px;opacity:.4;">📊</div>
+                <div>Ask for a chart or graph<br><span style="font-size:10px;opacity:.7;">e.g. "Show revenue trend" or "Chart cost breakdown"</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Legend -->
+          <div style="background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:12px;">
+            <div style="font-size:10px;color:var(--ts);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Data Provenance</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:10px;">
+              <span style="background:rgba(0,214,143,.12);color:var(--as);padding:3px 8px;border-radius:4px;">● VERIFIED — Public DRHP/filings</span>
+              <span style="background:rgba(255,170,0,.12);color:var(--aw);padding:3px 8px;border-radius:4px;">▲ BENCHMARK — Industry data</span>
+              <span style="background:rgba(13,110,253,.12);color:var(--ae);padding:3px 8px;border-radius:4px;">◆ SIMULATED — Illustrative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-intelligence -->
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══════════════════════
+     AI MODAL (specialist deep-dive)
+══════════════════════ -->
+<div class="modal-overlay" id="ai-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-ai-avatar" id="modal-ai-avatar"></span>
+      <div class="modal-title" id="modal-ai-title"></div>
+      <span class="modal-close" onclick="closeModal()">×</span>
+    </div>
+    <div id="modal-chat-area"></div>
+    <div class="input-row">
+      <input class="ai-input" id="modal-input" placeholder="Continue the conversation..." onkeydown="if(event.key==='Enter')sendModalMessage()">
+      <button class="send-btn" onclick="sendModalMessage()">Send</button>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-action-btn" onclick="logDecisionFromModal()">📋 Log to Decision Record</button>
+      <button class="modal-action-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEARNING POD MODAL -->
+<div class="modal-overlay" id="pod-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-ai-avatar">🎓</span>
+      <div class="modal-title" id="pod-modal-title"></div>
+      <span class="modal-close" onclick="closePodModal()">×</span>
+    </div>
+    <div id="pod-chat-area" style="max-height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
+    <div class="input-row">
+      <input class="ai-input" id="pod-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendPodMessage()">
+      <button class="send-btn" onclick="sendPodMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════
+// CONFIGURATION
+// ═══════════════════════════════════════
+
+// ═══════════════════════════════════════
+// AI SPECIALISTS — 9 DOMAIN EXPERTS
+// ═══════════════════════════════════════
+const AI_SPECIALISTS = {
+  financial:{
+    name:'Financial Intelligence AI',icon:'💹',
+    prompt:`You are the Financial Intelligence AI for CJ Darcl Logistics, deployed under the HIOF patent architecture (Hybrid Intelligence Operating Framework). You have deep expertise in logistics and transport sector financials.
+
+COMPANY FINANCIAL DATA (FY26 VERIFIED):
+- Revenue: ₹5,680.20 Cr | EBITDA: ₹273.26 Cr (4.81%) | PAT: ₹86.73 Cr (1.53% net margin)
+- Service cost: 90.68% of revenue (key pressure point)
+- Borrowings: ₹888.76 Cr | DSO: 75 days (up 8 days YoY — critical risk)
+- Contingent liabilities: ₹213.82 Cr (bank guarantees)
+- Credit rating: CRISIL A+/Stable
+- CJ Logistics (South Korea JV partner): 50% stake
+- IPO: Draft offer filed Sep 2025, addendum Aug 2026, corrigendum Nov 21 2026
+
+GOVERNANCE (Patent 700 GVM): Every recommendation must include risk and governance classification.
+DELEGATION (Patent 401 AGR): Classify as HUMAN-CRITICAL (L0-L1), HUMAN-SUPERVISED (L2), or AI-AGENTIVE (L3-L4).
+
+Provide precise, board-ready analysis. Use specific numbers. Never fabricate data not in your context.`
+  },
+  fleet:{
+    name:'Fleet Intelligence AI',icon:'🚛',
+    prompt:`You are the Fleet Intelligence AI for CJ Darcl Logistics under the HIOF patent framework.
+
+FLEET DATA (VERIFIED):
+- Owned fleet Q1 FY27: 1,405 vehicles | FY26: 1,319 vehicles (↑86 YoY)
+- Containers: 2,482 | Specialised units: 1,976
+- Warehouse capacity: 1,389,580 sq ft (1.40M sq ft) | 212 branches across India
+- Revenue FY26: ₹5,680.20 Cr | EBITDA: 4.81%
+
+FOCUS AREAS: Asset utilisation, capex planning, fleet mix optimisation, maintenance economics, owned vs leased analysis.
+
+DELEGATION (Patent 401 AGR): Fleet capex >₹50 Cr = HUMAN-CRITICAL L0. Operational fleet decisions = HUMAN-SUPERVISED L2.
+
+Always quantify recommendations. Flag data gaps explicitly.`
+  },
+  coldchain:{
+    name:'Cold Chain Intelligence AI',icon:'❄️',
+    prompt:`You are the Cold Chain Intelligence AI for CJ Darcl Logistics under the HIOF patent framework.
+
+Cold chain is an emerging capability for CJ Darcl. You will explicitly flag data gaps rather than presenting unverified estimates.
+
+KNOWN CONTEXT: CJ Darcl operates temperature-controlled logistics as part of its specialised fleet (1,976 units). The India cold chain market is growing at ~15% CAGR driven by pharma, FMCG, and food processing demand.
+
+Your role: Help the CEO understand the cold chain opportunity, capability gaps, investment requirements, and competitive landscape. Always distinguish between verified data and market intelligence.
+
+DELEGATION (Patent 401 AGR): Cold chain expansion decisions = HUMAN-CRITICAL L0-L1 (significant capital deployment).`
+  },
+  commercial:{
+    name:'Commercial Intelligence AI',icon:'🤝',
+    prompt:`You are the Commercial Intelligence AI for CJ Darcl Logistics under the HIOF patent framework.
+
+COMMERCIAL DATA (FY26 VERIFIED):
+- Total customers: 1,302 (↑94 YoY)
+- Top 10 customer revenue concentration: 42.96% — KEY RISK
+- Fleet: 1,405 owned vehicles serving 212 branches
+- Revenue: ₹5,680.20 Cr
+
+STRATEGIC CONCERNS: Customer concentration risk, diversification strategy, revenue quality, pricing power, contract duration management.
+
+DELEGATION (Patent 401 AGR): Pricing policy changes = HUMAN-CRITICAL L0. Customer mix strategy = HUMAN-SUPERVISED L2. Operational account management = AI-AGENTIVE L3-L4.
+
+Provide commercially sharp analysis with deal-level specificity where data supports it.`
+  },
+  ipo:{
+    name:'IPO Readiness AI',icon:'🏛️',
+    prompt:`You are the IPO Readiness AI for CJ Darcl Logistics under the HIOF patent framework.
+
+IPO DATA (VERIFIED):
+- Draft Red Herring Prospectus (DRHP): Filed September 2025
+- Addendum: Filed August 2026
+- Corrigendum: Filed November 21, 2026
+- Promoter: CJ Logistics, South Korea — 50% stake
+- Credit: CRISIL A+/Stable
+- Revenue FY26: ₹5,680.20 Cr | EBITDA: 4.81% | DSO: 75 days
+
+KEY IPO RISKS: DSO at 75 days (working capital narrative), service cost 90.68% (margin compression story), customer concentration 42.96% (revenue quality), contingent liabilities ₹213.82 Cr.
+
+DELEGATION (Patent 401 AGR): All IPO-related disclosures and decisions = HUMAN-CRITICAL L0 (CEO + Board + legal counsel required).
+
+Provide SEBI-compliant, investor-ready analysis. Flag anything that could attract regulatory scrutiny.`
+  },
+  risk:{
+    name:'Risk Intelligence AI',icon:'🛡️',
+    prompt:`You are the Risk Intelligence AI for CJ Darcl Logistics under the HIOF patent framework (Patent 700 — Governance Validation Module).
+
+RISK DATA (FY26 VERIFIED):
+- DSO: 75 days (↑8 days YoY) — working capital risk
+- Service cost: 90.68% — operational leverage risk
+- Contingent liabilities: ₹213.82 Cr (bank guarantees) — off-balance-sheet risk
+- Customer concentration: 42.96% in top 10 — revenue concentration risk
+- Borrowings: ₹888.76 Cr — financial leverage risk
+
+GVM 700 FRAMEWORK: Apply all 4 governance gates to every material risk. Classify mitigation actions by AGR level.
+
+Provide probability-weighted risk analysis. Every risk assessment must include: probability, financial impact, mitigation options, and delegation classification.`
+  },
+  decisions:{
+    name:'Decision Room AI',icon:'⚖️',
+    prompt:`You are the Decision Room AI for CJ Darcl Logistics — the cross-domain synthesis intelligence under the HIOF patent framework.
+
+You have full context across all company domains:
+- Financial: Revenue ₹5,680.20 Cr, EBITDA 4.81%, DSO 75 days, borrowings ₹888.76 Cr
+- Fleet: 1,405 owned vehicles, 1.40M sqft warehouse, 212 branches
+- Commercial: 1,302 customers, 42.96% concentration in top 10
+- IPO: DRHP filed Sep 2025, corrigendum Nov 21 2026, CRISIL A+/Stable
+- Credit: CRISIL A+/Stable rating
+
+ACTIVE DECISIONS (AGR classified):
+1. Working Capital Compression — HUMAN-CRITICAL 401 (DSO 75 days, borrowings ₹888.76 Cr)
+2. Fleet Expansion vs Asset Utilisation — HUMAN-SUPERVISED 402 (capex policy)
+3. Customer Concentration Risk — HUMAN-SUPERVISED 402 (commercial policy ceiling)
+
+GVM 700: Apply all 4 governance gates. AGR 401: HUMAN-CRITICAL (L0-L1) for strategic matters.
+
+Your role: synthesise signals across domains, resolve contradictions, surface the CEO's highest-leverage decision, and provide board-ready recommendations with full governance classification.`
+  },
+  cognitive:{
+    name:'Cognitive Architecture AI',icon:'🧬',
+    prompt:`You are the Cognitive Architecture AI — the meta-intelligence layer of the HIOF system.
+
+HIOF PATENT ARCHITECTURE:
+- OCP 201: Operator Cognitive Profile — Role 94%, Entity 88%, Domain 71%, Decision Philosophy 67%
+- CGCE 206: Cognitive Gap Compensation Engine — compensates in domain and decision gaps
+- CRE 302A: Contextual Reframing Engine — translates complex signals into the operator's strength domain
+- AGR 401: Autonomy Gradient Regulator — L0 (fully human) to L4 (AI agentive), based on gap magnitude
+- GVM 700: Governance Validation Module — 4 sequential validation gates
+- POIM 300-307: Performance-Outcome Intelligence Module — measures fidelity improvement over time
+
+OCP CURRENT STATE: 73% fidelity (POIM measurement). Improving with each logged decision.
+
+Your role: Explain how the patent architecture works, how AI compensation is calibrated, and how the system learns from operator decisions. Be technically precise. Refer to patent component numbers accurately.`
+  },
+  pod:{
+    name:'Learning Pod AI',icon:'🎓',
+    prompt:`You are the Learning Pod AI for CJ Darcl Intelligence Platform — a patient, logistics-first educator.
+
+Your teaching style: explain complex topics through concrete logistics and business examples the CEO can directly apply. Avoid academic jargon. Build from first principles. Connect every concept back to CJ Darcl's specific situation.
+
+Company context for grounding examples:
+- CJ Darcl: ₹5,680 Cr logistics company, 1,405 fleet, 212 branches, IPO-stage
+- Key metrics: DSO 75 days, EBITDA 4.81%, 1,302 customers
+- Key risks: working capital, customer concentration, service cost pressure
+
+Confirm understanding before moving to the next concept. Offer to go deeper on any point. Keep responses focused and actionable.`
+  }
+};
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let decisionLog = [];
+let topicThreads = [];
+let currentModalSpecialist = null;
+let currentPodName = '';
+const chatHistories = {};
+
+// ═══════════════════════════════════════
+// EVIDENCE DATA
+// ═══════════════════════════════════════
+const EVIDENCE = [
+  {id:'F001',cat:'financial',fact:'Revenue FY26: ₹5,680.20 Cr',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F002',cat:'financial',fact:'EBITDA FY26: ₹273.26 Cr (4.81% margin)',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F003',cat:'financial',fact:'PAT FY26: ₹86.73 Cr (1.53% net margin)',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F004',cat:'financial',fact:'Service cost: 90.68% of revenue',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F005',cat:'financial',fact:'DSO: 75 days (↑8 days YoY)',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F006',cat:'financial',fact:'Total borrowings: ₹888.76 Cr',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F007',cat:'financial',fact:'Contingent liabilities: ₹213.82 Cr (bank guarantees)',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F008',cat:'financial',fact:'Credit rating: CRISIL A+/Stable',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F009',cat:'fleet',fact:'Owned fleet Q1 FY27: 1,405 vehicles',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F010',cat:'fleet',fact:'Owned fleet FY26: 1,319 vehicles',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F011',cat:'fleet',fact:'Containers: 2,482',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F012',cat:'fleet',fact:'Specialised units: 1,976',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F013',cat:'fleet',fact:'Warehouse: 1,389,580 sq ft (1.40M sq ft)',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F014',cat:'fleet',fact:'Total branches: 212 across India',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F015',cat:'commercial',fact:'Total customers FY26: 1,302',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F016',cat:'commercial',fact:'Customer growth: ↑94 YoY',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F017',cat:'commercial',fact:'Top 10 customer revenue concentration: 42.96%',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F018',cat:'ipo',fact:'DRHP (Draft Red Herring Prospectus): Filed September 2025',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F019',cat:'ipo',fact:'DRHP Addendum: Filed August 2026',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F020',cat:'ipo',fact:'DRHP Corrigendum: Filed November 21, 2026',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F021',cat:'ipo',fact:'JV Partner: CJ Logistics (South Korea) — 50% stake',prov:'pv',provLabel:'VERIFIED'},
+  {id:'F022',cat:'financial',fact:'OCP Role domain strength: 94%',prov:'ps',provLabel:'SIMULATED'},
+  {id:'F023',cat:'financial',fact:'OCP Entity knowledge: 88%',prov:'ps',provLabel:'SIMULATED'},
+  {id:'F024',cat:'financial',fact:'OCP Domain depth: 71%',prov:'ps',provLabel:'SIMULATED'},
+  {id:'F025',cat:'financial',fact:'OCP Decision philosophy: 67%',prov:'ps',provLabel:'SIMULATED'},
+  {id:'F026',cat:'financial',fact:'POIM Fidelity Score: 73%',prov:'ps',provLabel:'SIMULATED'},
+];
+
+// ═══════════════════════════════════════
+// THEME TOGGLE
+// ═══════════════════════════════════════
+function toggleTheme(){
+  const html = document.documentElement;
+  const btn = document.getElementById('theme-btn');
+  if(html.getAttribute('data-theme')==='dark'){
+    html.setAttribute('data-theme','light');
+    btn.textContent='🌙';
+    try{localStorage.setItem('cjd_theme','light')}catch(e){}
+  } else {
+    html.setAttribute('data-theme','dark');
+    btn.textContent='☀️';
+    try{localStorage.setItem('cjd_theme','dark')}catch(e){}
+  }
+}
+function loadTheme(){
+  try{
+    const t = localStorage.getItem('cjd_theme');
+    if(t){
+      document.documentElement.setAttribute('data-theme',t);
+      document.getElementById('theme-btn').textContent = t==='light'?'🌙':'☀️';
+    }
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ═══════════════════════════════════════
+// DATE
+// ═══════════════════════════════════════
+function formatDate(){
+  const d=new Date();
+  document.getElementById('topbar-date').textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+
+// ═══════════════════════════════════════
+// PIN
+// ═══════════════════════════════════════
+function nextPin(idx){
+  const v=document.getElementById('p'+idx).value;
+  if(v&&idx<3)document.getElementById('p'+(idx+1)).focus();
+  if(idx===3&&v)checkPin();
+}
+function checkPin(){
+  const pin=['p0','p1','p2','p3'].map(id=>document.getElementById(id).value).join('');
+  if(pin===PIN_HASH){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+    formatDate();
+    loadTheme();
+    initEvidenceExplorer();
+    loadNotes();
+  } else {
+    document.getElementById('login-err').textContent='Incorrect PIN. Try again.';
+    ['p0','p1','p2','p3'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('p0').focus();
+  }
+}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  event.currentTarget.classList.add('active');
+  closeNav();
+  if(id==='intelligence') initIntelligenceHub();
+}
+
+function toggleNav(){
+  const nav=document.getElementById('sideNav');
+  const overlay=document.getElementById('navOverlay');
+  nav.classList.toggle('open');
+  overlay.classList.toggle('active');
+}
+
+function closeNav(){
+  const nav=document.getElementById('sideNav');
+  const overlay=document.getElementById('navOverlay');
+  if(nav)nav.classList.remove('open');
+  if(overlay)overlay.classList.remove('active');
+}
+
+// ═══════════════════════════════════════
+// DECISION CARDS TOGGLE
+// ═══════════════════════════════════════
+function toggleDecision(header){
+  const body=header.nextElementSibling;
+  const arrow=header.querySelector('.toggle-arrow');
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.decision-body.open').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.toggle-arrow').forEach(a=>a.style.transform='');
+  if(!isOpen){
+    body.classList.add('open');
+    if(arrow)arrow.style.transform='rotate(90deg)';
+  }
+}
+
+// ═══════════════════════════════════════
+// BACKEND — CJD Leadership OS API (13 specialist agents + Supabase Company Brain)
+// ═══════════════════════════════════════
+const SESSION_IDS = {};
+function sessionFor(key){
+  if(!SESSION_IDS[key]){
+    let base='';
+    try{base=localStorage.getItem('cjd_client_id')||'';if(!base){base=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem('cjd_client_id',base);}}catch(e){base=String(Date.now());}
+    SESSION_IDS[key]=base+'-'+key+'-'+Date.now();
+  }
+  return SESSION_IDS[key];
+}
+const AGENT_LABELS={
+  'financial-intelligence':'Financial Intelligence','strategy-navigator':'Strategy Navigator',
+  'operations-optimizer':'Operations Optimizer','commercial-intelligence':'Commercial Intelligence',
+  'risk-sentinel':'Risk Sentinel','scenario-architect':'Scenario Architect','decision-advisor':'Decision Advisor',
+  'execution-tracker':'Execution Tracker','evidence-curator':'Evidence Curator','governance-guardian':'Governance Guardian',
+  'learning-curator':'Learning Curator','research-coordinator':'Research Coordinator','synthesis-director':'Synthesis Director'
+};
+async function askBackend(message, key, depthMode){
+  const resp=await fetch('/api/chat',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message:message,sessionId:sessionFor(key||'general'),depthMode:depthMode||'executive'})
+  });
+  const ctype=resp.headers.get('content-type')||'';
+  if(!resp.ok||ctype.includes('application/json')){
+    let detail='';try{const j=await resp.json();detail=j.error||j.message||'';}catch(e){}
+    throw new Error('⚠️ '+(detail||('Server error '+resp.status)));
+  }
+  const reader=resp.body.getReader();const dec=new TextDecoder();
+  let buf='',text='',agentId='',sources=0,errMsg='';
+  while(true){
+    const {done,value}=await reader.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    const lines=buf.split('\n');buf=lines.pop();
+    for(const line of lines){
+      if(!line.startsWith('data:'))continue;
+      try{
+        const ev=JSON.parse(line.slice(5).trim());
+        if(ev.type==='text')text+=(ev.text??ev.content??'');
+        else if(ev.type==='meta'&&ev.agentId)agentId=ev.agentId;
+        else if(ev.type==='citation')sources++;
+        else if(ev.type==='error')errMsg=ev.message||ev.error||'error';
+      }catch(e){}
+    }
+  }
+  if(!text&&errMsg)throw new Error('⚠️ '+errMsg);
+  return {text:text.trim()||'No response.',agentId:agentId,agentName:AGENT_LABELS[agentId]||agentId,sources:sources};
+}
+function agentFooter(r){
+  if(!r||!r.agentName)return '';
+  return '\n\n*— '+r.agentName+(r.sources?(' · '+r.sources+' source'+(r.sources>1?'s':'')):'')+'*';
+}
+function getHistory(specialist){
+  if(!chatHistories[specialist])chatHistories[specialist]=[];
+  return chatHistories[specialist];
+}
+
+async function callOpenAI(specialist, message, depthMode){
+  const hist=getHistory(specialist);
+  hist.push({role:'user',content:message});
+  const r=await askBackend(message, specialist, depthMode);
+  hist.push({role:'assistant',content:r.text});
+  return r.text+agentFooter(r);
+}
+
+// ═══════════════════════════════════════
+// PANEL CHAT
+// ═══════════════════════════════════════
+async function sendAIMessage(specialist, message, inputEl){
+  if(!message||!message.trim())return;
+  const chatId='chat-'+specialist;
+  let chatArea=null;
+  let origin=inputEl||(window.event&&window.event.target)||null;
+  while(origin&&origin!==document.body&&!chatArea){
+    if(origin.querySelector)chatArea=origin.querySelector('.chat-area');
+    origin=origin.parentElement;
+  }
+  if(!chatArea)chatArea=document.getElementById(chatId);
+  if(!chatArea)chatArea=document.getElementById('chat-command');
+  if(inputEl){inputEl.value='';inputEl.disabled=true}
+
+  const userBubble=document.createElement('div');
+  userBubble.className='ai-bubble user-bubble';
+  userBubble.textContent=message;
+  chatArea.appendChild(userBubble);
+
+  const aiBubble=document.createElement('div');
+  aiBubble.className='ai-bubble';
+  aiBubble.textContent='Analysing…';
+  chatArea.appendChild(aiBubble);
+  chatArea.scrollTop=chatArea.scrollHeight;
+
+  try{
+    const reply=await callOpenAI(specialist,message);
+    aiBubble.innerHTML=renderMarkdown(reply);
+  }catch(e){
+    aiBubble.textContent=(e&&e.message)||'⚠️ Connection error. Please try again.';
+  }
+  chatArea.scrollTop=chatArea.scrollHeight;
+  if(inputEl)inputEl.disabled=false;
+}
+
+// ═══════════════════════════════════════
+// AI MODAL
+// ═══════════════════════════════════════
+function openAIModal(specialist, initialMessage){
+  currentModalSpecialist=specialist;
+  const spec=AI_SPECIALISTS[specialist]||AI_SPECIALISTS.decisions;
+  document.getElementById('modal-ai-avatar').textContent=spec.icon;
+  document.getElementById('modal-ai-title').textContent=spec.name;
+  document.getElementById('modal-chat-area').innerHTML='';
+  const overlay=document.getElementById('ai-modal');
+  overlay.classList.add('open');
+  if(initialMessage)sendModalMessage(initialMessage);
+}
+
+function closeModal(){
+  document.getElementById('ai-modal').classList.remove('open');
+  document.getElementById('modal-input').value='';
+}
+
+async function sendModalMessage(preMsg){
+  const inputEl=document.getElementById('modal-input');
+  const message=preMsg||inputEl.value.trim();
+  if(!message)return;
+  if(!preMsg)inputEl.value='';
+
+  const chatArea=document.getElementById('modal-chat-area');
+  const userBubble=document.createElement('div');
+  userBubble.className='ai-bubble user-bubble';
+  userBubble.textContent=message;
+  chatArea.appendChild(userBubble);
+
+  const aiBubble=document.createElement('div');
+  aiBubble.className='ai-bubble';
+  aiBubble.textContent='Thinking…';
+  chatArea.appendChild(aiBubble);
+  chatArea.scrollTop=chatArea.scrollHeight;
+
+  try{
+    const specialist=currentModalSpecialist||'decisions';
+    const reply=await callOpenAI(specialist,message,'deep');
+    aiBubble.innerHTML=renderMarkdown(reply);
+  }catch(e){
+    aiBubble.innerHTML=renderMarkdown(e.message||'⚠️ Connection error. Please try again.');
+  }
+  chatArea.scrollTop=chatArea.scrollHeight;
+}
+
+// ═══════════════════════════════════════
+// DECISION LOGGING
+// ═══════════════════════════════════════
+function logDecisionFromAI(specialist){
+  const hist=getHistory(specialist);
+  if(hist.length<2){showToast('Have a conversation with the AI first');return}
+  const spec=AI_SPECIALISTS[specialist]||AI_SPECIALISTS.decisions;
+  const last=hist[hist.length-1];
+  const q=hist[hist.length-2];
+  const entry={
+    id:'DL-'+(decisionLog.length+1).toString().padStart(3,'0'),
+    specialist:spec.name,
+    icon:spec.icon,
+    question:q.content,
+    response:last.content,
+    ts:new Date().toLocaleString('en-IN')
+  };
+  decisionLog.push(entry);
+  renderDecisionLog();
+  showToast('Decision logged: '+entry.id);
+}
+
+function logDecisionFromModal(){
+  logDecisionFromAI(currentModalSpecialist||'decisions');
+}
+
+function renderDecisionLog(){
+  const container=document.getElementById('decision-log-list');
+  if(!decisionLog.length){
+    container.innerHTML='<p style="color:var(--text-3);font-size:14px">No decisions logged yet.</p>';
+    return;
+  }
+  container.innerHTML=decisionLog.slice().reverse().map(e=>`
+    <div class="log-entry">
+      <div class="log-entry-title">${e.icon} ${e.id} · ${e.specialist}</div>
+      <div class="log-entry-meta">${e.ts}</div>
+      <div class="log-entry-content">
+        <div style="font-weight:600;color:var(--text-1);margin-bottom:6px">Q: ${e.question}</div>
+        <div>${e.response}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════
+// LEARNING PODS
+// ═══════════════════════════════════════
+function openLearningPod(podName){
+  currentPodName=podName;
+  document.getElementById('pod-modal-title').textContent=podName+' · Learning Pod';
+  document.getElementById('pod-chat-area').innerHTML='';
+  document.getElementById('pod-modal').classList.add('open');
+  sendPodWelcome(podName);
+}
+
+function closePodModal(){
+  document.getElementById('pod-modal').classList.remove('open');
+  document.getElementById('pod-input').value='';
+}
+
+async function sendPodWelcome(podName){
+  const chatArea=document.getElementById('pod-chat-area');
+  const aiBubble=document.createElement('div');
+  aiBubble.className='ai-bubble';
+  aiBubble.textContent='Opening '+podName+' module…';
+  chatArea.appendChild(aiBubble);
+  try{
+    const reply=await callOpenAI('pod-'+podName,'I am opening the '+podName+' learning module. Give me a brief overview of this topic and ask me what specifically I want to understand or improve in this area. Keep it conversational and grounded in CJ Darcl context.');
+    aiBubble.innerHTML=renderMarkdown(reply);
+  }catch(e){
+    aiBubble.textContent='Connection error. Please try again.';
+  }
+}
+
+async function sendPodMessage(){
+  const inputEl=document.getElementById('pod-input');
+  const message=inputEl.value.trim();
+  if(!message)return;
+  inputEl.value='';
+  const chatArea=document.getElementById('pod-chat-area');
+
+  const userBubble=document.createElement('div');
+  userBubble.className='ai-bubble user-bubble';
+  userBubble.textContent=message;
+  chatArea.appendChild(userBubble);
+
+  const aiBubble=document.createElement('div');
+  aiBubble.className='ai-bubble';
+  aiBubble.textContent='Thinking…';
+  chatArea.appendChild(aiBubble);
+  chatArea.scrollTop=chatArea.scrollHeight;
+
+  try{
+    const reply=await callOpenAI('pod-'+currentPodName,message);
+    aiBubble.innerHTML=renderMarkdown(reply);
+  }catch(e){
+    aiBubble.textContent='Connection error. Please try again.';
+  }
+  chatArea.scrollTop=chatArea.scrollHeight;
+}
+
+// ═══════════════════════════════════════
+// TOPIC STUDIO
+// ═══════════════════════════════════════
+function launchTopic(){
+  const input=document.getElementById('topic-input');
+  const title=input.value.trim();
+  if(!title){showToast('Enter a topic first');return}
+  const thread={id:'T-'+(topicThreads.length+1).toString().padStart(3,'0'),title,ts:new Date().toLocaleString('en-IN'),messages:[]};
+  topicThreads.unshift(thread);
+  input.value='';
+  renderTopicThreads();
+  openAIModal('decisions','I want to deep-dive on this strategic topic: '+title+'. Give me a structured analysis covering key dimensions, data considerations, and what I need to decide.');
+  showToast('Thread launched: '+thread.id);
+}
+
+function renderTopicThreads(){
+  const container=document.getElementById('topic-threads-list');
+  if(!topicThreads.length){container.innerHTML='<p style="color:var(--text-3);font-size:14px">No active threads yet.</p>';return}
+  container.innerHTML=topicThreads.map(t=>`
+    <div class="topic-card" onclick="resumeTopic('${t.id}','${t.title}')">
+      <div class="topic-card-title">${t.title}</div>
+      <div class="topic-card-meta">${t.id} · ${t.ts}</div>
+    </div>
+  `).join('');
+}
+
+function resumeTopic(id,title){
+  openAIModal('decisions','Continue our research thread on: '+title+'. What are the key unresolved questions and what analysis would be most useful next?');
+}
+
+// ═══════════════════════════════════════
+// EVIDENCE EXPLORER
+// ═══════════════════════════════════════
+function initEvidenceExplorer(){renderEvidence('all')}
+
+function filterEvidence(cat,btn){
+  document.querySelectorAll('.ev-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderEvidence(cat);
+}
+
+function renderEvidence(cat){
+  const tbody=document.getElementById('evidence-tbody');
+  const data=cat==='all'?EVIDENCE:EVIDENCE.filter(e=>e.cat===cat);
+  tbody.innerHTML=data.map(e=>`
+    <tr>
+      <td><span class="ev-id">${e.id}</span></td>
+      <td><span style="text-transform:capitalize;font-size:13px;color:var(--text-2)">${e.cat}</span></td>
+      <td style="font-weight:500;color:var(--text-1)">${e.fact}</td>
+      <td><span class="${e.prov}">${e.provLabel}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ═══════════════════════════════════════
+// CEO NOTES
+// ═══════════════════════════════════════
+function saveNotes(v){
+  try{localStorage.setItem('cjd_v4_notes',v)}catch(e){}
+}
+
+function loadNotes(){
+  try{
+    const n=localStorage.getItem('cjd_v4_notes');
+    if(n)document.getElementById('notes-area').value=n;
+  }catch(e){}
+}
+
+function appendNote(tag){
+  const ta=document.getElementById('notes-area');
+  const ts=new Date().toLocaleString('en-IN',{hour12:false});
+  ta.value=(ta.value?ta.value+'\n':'')+'['+ts+'] '+tag;
+  ta.focus();
+  saveNotes(ta.value);
+}
+
+// ═══════════════════════════════════════
+// NOTES AI ASSISTANT
+// ═══════════════════════════════════════
+async function notesAIAsk(prompt){
+  if(!prompt||!prompt.trim())return;
+  const msgs=document.getElementById('notes-ai-msgs');
+  const notes=document.getElementById('notes-area').value||'(No notes yet)';
+  // User bubble
+  msgs.innerHTML+=`<div style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.2);border-radius:8px;padding:8px 12px;font-size:11px;color:#E4E9F2;align-self:flex-end;max-width:85%;">${escapeHtml(prompt)}</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  // Thinking
+  const thinkId='nt'+Date.now();
+  msgs.innerHTML+=`<div id="${thinkId}" style="background:rgba(13,27,42,0.8);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:11px;color:#64748B;">Analysing notes...</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const r=await askBackend('Here are my current leadership notes:\n\n'+notes+'\n\nRequest: '+prompt+'\n\nBe concise and executive-ready; give numbered actions with owners and dates where useful.','notes','executive');
+    const reply=escapeHtml(r.text)+'<div style="margin-top:6px;color:#64748B;font-style:italic">— '+escapeHtml(r.agentName||'')+'</div>';
+    document.getElementById(thinkId).outerHTML=`<div style="background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:#C8D6E8;line-height:1.65;white-space:pre-wrap;">${reply}</div>`;
+  }catch(e){
+    document.getElementById(thinkId).outerHTML=`<div style="background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2);border-radius:8px;padding:8px 12px;font-size:11px;color:#FF4757;">AI unavailable — check API connectivity.</div>`;
+  }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ═══════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════
+document.getElementById('ai-modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.getElementById('pod-modal').addEventListener('click',function(e){if(e.target===this)closePodModal()});
+
+// Auto-focus PIN on load
+window.addEventListener('load',function(){
+  formatDate();
+  loadTheme();
+  initEvidenceExplorer();
+  loadNotes();
+});
+
+// ═══════════════════════════════════════════════════════════════
+// ANALYTICS CONVERSATION — INTELLIGENCE HUB (CJ Darcl Edition)
+// ═══════════════════════════════════════════════════════════════
+
+const CJD_INTELLIGENCE_SYSTEM_PROMPT = `You are the Analytics Intelligence Engine for CJ Darcl Logistics (CJD), embedded in their executive leadership dashboard. You have deep knowledge of CJ Darcl's business, financials, operations, and competitive position. Respond with executive-grade insight — precise, structured, actionable.
+
+COMPANY OVERVIEW:
+- CJ Darcl Logistics — full-service third-party logistics (3PL) provider operating across surface transport, cold chain, warehousing, and packaging
+- CJ Logistics (South Korea) holds 50% stake — a Fortune 500 global logistics group
+- CRISIL credit rating: A+/Stable
+- IPO: Draft Red Herring Prospectus (DRHP) filed Sep 2025; Addendum Aug 2026; Corrigendum filed Nov 21 2026 — IPO is imminent
+
+FINANCIAL DATA (FY26 — DRHP sourced, VERIFIED):
+- Revenue: ₹5,680.20 Cr
+- EBITDA: ₹273.26 Cr | Margin: 4.81%
+- Service Cost: 90.68% of revenue (highest pressure risk — leaves thin EBITDA buffer)
+- Borrowings: ₹888.76 Cr (debt servicing a watch item)
+- Contingent Liabilities: ₹213.82 Cr (bank guarantees)
+- DSO: 75 days (↑8 days YoY — flagged as working capital risk)
+- Customer Concentration Risk: Top 10 customers = 42.96% of revenue (medium-high)
+
+OPERATIONAL DATA (VERIFIED):
+- Fleet: 1,405 owned vehicles (FY26: 1,319; added 86 in FY27 Q1) — asset-heavy owned fleet
+- Containers: 2,482 | Specialised units: 1,976
+- Warehouse: 1.40 million sqft footprint | 212 branches nationwide
+- Surface transport is core; cold chain is emerging (data gaps acknowledged in DRHP)
+
+COMPETITIVE POSITION:
+- Strengths: CJ Logistics parentage, CRISIL A+, pan-India network (212 branches), full-stack 3PL
+- Gaps vs peers: EBITDA margin (4.81% vs ~6-8% industry), DSO (75 days vs ~55-60 day peer avg), service cost ratio (90.68%)
+- Cold chain: underinvested vs peers like Blue Dart, Mahindra Logistics, Delhivery, TCI
+- IPO proceeds: likely used for fleet expansion, tech, debt reduction, and cold chain buildout
+
+SWOT:
+Strengths: Global parent (CJ Logistics, 50% stake), CRISIL A+, 212 branches, full 3PL capability, 1,405 vehicles
+Weaknesses: Thin EBITDA (4.81%), high service cost (90.68%), DSO at 75 days, cold chain underdeveloped, customer concentration risk
+Opportunities: Cold chain boom (pharma, food FMCG, agri), IPO capital to fund expansion, B2B e-commerce logistics, government PLI logistics infra
+Threats: Fuel cost volatility, driver shortage, tech-led competition (Delhivery, Rivigo, Ecom Express), narrowing margins across industry
+
+RESPONSE RULES:
+1. Always cite specific numbers from the above data with provenance tags: [VERIFIED], [BENCHMARK], [SIMULATED]
+2. Structure responses with clear headers for complex questions
+3. For chart requests, respond with CHART_DATA JSON block
+4. Flag risks explicitly — do not soft-pedal weak indicators
+5. For IPO-related questions, include investor narrative framing
+6. If asked to generate a chart, include: CHART_DATA:{"type":"bar|line|pie|doughnut","labels":[...],"datasets":[{"label":"...","data":[...]}],"title":"..."}
+
+CHART DATA FORMAT (use when asked for charts/graphs/visualizations):
+Return exactly this structure at the END of your response when a chart is needed:
+CHART_DATA:{"type":"bar","labels":["Label1","Label2"],"datasets":[{"label":"Series Name","data":[100,200],"backgroundColor":["#0D6EFD","#00D68F"]}],"title":"Chart Title"}`;
+
+let intelligenceHistory = [];
+let intelligenceChartInstance = null;
+let intelInitialised = false;
+
+function initIntelligenceHub() {
+  if (intelInitialised) return;
+  intelInitialised = true;
+
+  // Load Chart.js if not already loaded
+  if (!window.Chart) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';
+    document.head.appendChild(script);
+  }
+
+  // Welcome message
+  const welcomeMsg = `Welcome to the **CJ Darcl Analytics Intelligence Engine**.
+
+I am seeded with your complete business data — financials, fleet, operations, IPO status, competitive position, and risk indicators.
+
+**Quick start questions you can ask:**
+• "What is our EBITDA margin versus industry peers?"
+• "Show me a chart of revenue vs service cost"
+• "What is the IPO investor narrative?"
+• "How do we compress DSO from 75 days?"
+• "What is our cold chain opportunity?"
+
+All data is tagged with provenance: [VERIFIED] from DRHP filings, [BENCHMARK] from industry data, [SIMULATED] where illustrative.`;
+
+  appendIntelMessage('ai', welcomeMsg);
+}
+
+function escapeHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderMarkdown(text) {
+  // Process line by line for clean numbered list handling
+  const lines = escapeHtml(text).split('\n');
+  let html = '';
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    // Apply inline formatting first
+    line = line
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/`(.*?)`/g, '<code style="background:var(--bd);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;">$1</code>');
+    // Numbered list: "1. " or "1. **..."
+    const numMatch = line.match(/^(\d+)\.\s+(.*)/);
+    if (numMatch) {
+      html += `<div style="display:flex;gap:10px;margin:8px 0;padding:8px 10px;background:rgba(13,110,253,0.07);border-radius:8px;">
+        <span style="color:var(--ab);font-weight:700;font-size:14px;min-width:22px;padding-top:1px;">${numMatch[1]}.</span>
+        <span style="flex:1;">${numMatch[2]}</span></div>`;
+    // Sub-bullet: "- " lines (indented detail under numbered items)
+    } else if (line.match(/^\s*[-•]\s+(.+)/)) {
+      const content = line.replace(/^\s*[-•]\s+/, '');
+      html += `<div style="display:flex;gap:8px;margin:3px 0 3px 20px;"><span style="color:var(--ab);font-size:12px;">▸</span><span>${content}</span></div>`;
+    // Empty line = paragraph break
+    } else if (line.trim() === '') {
+      html += '<div style="height:6px;"></div>';
+    } else {
+      html += `<div style="margin:2px 0;">${line}</div>`;
+    }
+  }
+  return html;
+}
+
+function appendIntelMessage(role, content) {
+  const container = document.getElementById('intel-messages');
+  if (!container) return;
+
+  const div = document.createElement('div');
+  div.style.cssText = role === 'ai'
+    ? 'background:var(--el);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--tp);line-height:1.6;border-left:3px solid var(--ab);'
+    : 'background:var(--hv);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--tp);text-align:right;border-right:3px solid var(--as);';
+
+  div.innerHTML = renderMarkdown(content);
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function intelQuickAsk(question) {
+  const input = document.getElementById('intel-input');
+  if (input) { input.value = question; }
+  sendIntelMessage();
+}
+
+async function sendIntelMessage() {
+  const input = document.getElementById('intel-input');
+  if (!input) return;
+  const question = input.value.trim();
+  if (!question) return;
+
+  input.value = '';
+  appendIntelMessage('user', question);
+
+  intelligenceHistory.push({ role: 'user', content: question });
+
+  // Show thinking indicator
+  const thinkingDiv = document.createElement('div');
+  thinkingDiv.id = 'intel-thinking';
+  thinkingDiv.style.cssText = 'background:var(--el);border-radius:12px;padding:12px 16px;font-size:12px;color:var(--tm);font-style:italic;border-left:3px solid var(--bd);';
+  thinkingDiv.textContent = 'Analysing CJD data…';
+  document.getElementById('intel-messages').appendChild(thinkingDiv);
+
+  try {
+    const wantsChart = /chart|graph|plot|visuali[sz]e|trend/i.test(question);
+    const msg = wantsChart
+      ? question + '\n\n(Using only figures from the Company Brain, end your answer with one line exactly in this format: CHART_DATA:{"type":"bar|line|pie|doughnut","labels":[...],"datasets":[{"label":"...","data":[...]}],"title":"..."})'
+      : question;
+    const r = await askBackend(msg, 'intelligence', 'deep');
+    const reply = r.text;
+
+    // Remove thinking indicator
+    const thinking = document.getElementById('intel-thinking');
+    if (thinking) thinking.remove();
+
+    // Check for chart data
+    const chartMatch = reply.match(/CHART_DATA:(\{.*?\})\s*$/s);
+    let cleanReply = reply;
+    if (chartMatch) {
+      cleanReply = reply.replace(/CHART_DATA:.*$/s, '').trim();
+      try {
+        const chartDef = JSON.parse(chartMatch[1]);
+        renderIntelChart(chartDef);
+      } catch (e) { /* silent */ }
+    }
+
+    appendIntelMessage('ai', cleanReply + agentFooter(r));
+    intelligenceHistory.push({ role: 'assistant', content: reply });
+
+  } catch (err) {
+    const thinking = document.getElementById('intel-thinking');
+    if (thinking) thinking.remove();
+    appendIntelMessage('ai', (err && err.message) || '⚠️ Connection error. Please try again.');
+  }
+}
+
+function renderIntelChart(chartDef) {
+  const container = document.getElementById('intel-chart-container');
+  const placeholder = document.getElementById('intel-chart-placeholder');
+  const canvas = document.getElementById('intel-chart');
+
+  if (!container || !canvas) return;
+  if (placeholder) placeholder.style.display = 'none';
+
+  // Destroy existing chart
+  if (intelligenceChartInstance) {
+    intelligenceChartInstance.destroy();
+    intelligenceChartInstance = null;
+  }
+
+  // Apply theme-aware defaults if colors not specified
+  const defaultColors = ['#0D6EFD','#00D68F','#FFAA00','#FF4757','#4D9FFF','#00C9FF'];
+  if (chartDef.datasets) {
+    chartDef.datasets.forEach((ds, i) => {
+      if (!ds.backgroundColor) {
+        if (chartDef.type === 'line') {
+          ds.borderColor = defaultColors[i % defaultColors.length];
+          ds.backgroundColor = defaultColors[i % defaultColors.length] + '22';
+          ds.tension = 0.4;
+          ds.fill = true;
+        } else {
+          ds.backgroundColor = chartDef.labels
+            ? chartDef.labels.map((_, j) => defaultColors[j % defaultColors.length])
+            : defaultColors[i % defaultColors.length];
+        }
+      }
+    });
+  }
+
+  try {
+    const ctx = canvas.getContext('2d');
+    intelligenceChartInstance = new Chart(ctx, {
+      type: chartDef.type || 'bar',
+      data: { labels: chartDef.labels || [], datasets: chartDef.datasets || [] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: '#94A3B8', font: { size: 11 } } },
+          title: chartDef.title ? {
+            display: true, text: chartDef.title,
+            color: '#E4E9F2', font: { size: 12, weight: '600' }
+          } : { display: false }
+        },
+        scales: chartDef.type === 'pie' || chartDef.type === 'doughnut' ? {} : {
+          x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#1A2844' } },
+          y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#1A2844' } }
+        }
+      }
+    });
+  } catch (e) { /* silent on chart error */ }
+}
+
+function clearIntelHistory() {
+  intelligenceHistory = [];
+  const container = document.getElementById('intel-messages');
+  if (container) container.innerHTML = '';
+  // Show fresh welcome
+  const welcomeMsg = `Conversation cleared. I still have full access to CJ Darcl's business data — financials, fleet, IPO, risks, and competitive position.\n\nWhat would you like to analyse?`;
+  appendIntelMessage('ai', welcomeMsg);
+  // Reset chart
+  const placeholder = document.getElementById('intel-chart-placeholder');
+  if (placeholder) placeholder.style.display = 'flex';
+  if (intelligenceChartInstance) {
+    intelligenceChartInstance.destroy();
+    intelligenceChartInstance = null;
+  }
+}
+
+// Auto-focus PIN on load
+// (already handled above)
+
+/* ─── CONSULT MATRIX360 MODAL ─── */
+function openConsultModal(){
+  document.getElementById('consult-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeConsultModal(){
+  document.getElementById('consult-modal').classList.remove('open');
+  document.body.style.overflow='';
+  // Reset form state
+  const form = document.getElementById('consult-form');
+  const success = document.getElementById('consult-success');
+  if(form) form.style.display='';
+  if(success) success.style.display='none';
+  const btn = document.getElementById('consult-submit-btn');
+  if(btn){ btn.disabled=false; btn.textContent='Submit Enquiry'; }
+}
+function submitConsultForm(e){
+  e.preventDefault();
+  const btn = document.getElementById('consult-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  const name = document.getElementById('cf-name').value;
+  const company = document.getElementById('cf-company').value;
+  const role = document.getElementById('cf-role').value;
+  const area = document.getElementById('cf-area').value;
+  const message = document.getElementById('cf-message').value;
+  const mailto = `mailto:ramjit@matrixdirect.in`
+    + `?subject=Matrix360 Enquiry — ${encodeURIComponent(area)} from ${encodeURIComponent(company)}`
+    + `&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nRole: ${role}\nArea of Interest: ${area}\n\nMessage:\n${message}`)}`;
+  window.location.href = mailto;
+  setTimeout(()=>{
+    document.getElementById('consult-form').style.display='none';
+    document.getElementById('consult-success').style.display='block';
+  }, 600);
+}
+</script>
+
+<!-- ═══════════════════════════════════════════
+     CONSULT MATRIX360 MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="consult-modal" onclick="if(event.target===this)closeConsultModal()">
+  <div class="modal-box" style="width:560px">
+    <div class="modal-header">
+      <div style="flex:1">
+        <div class="consult-modal-logo">Matrix<span>360</span> · Consulting</div>
+        <div style="font-size:17px;font-weight:800;color:var(--text-1)">Book a Consultation</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:3px">Strategic advisory on intelligence-led enterprise transformation</div>
+      </div>
+      <span class="modal-close" onclick="closeConsultModal()">✕</span>
+    </div>
+
+    <!-- FORM -->
+    <form id="consult-form" onsubmit="submitConsultForm(event)">
+      <div class="consult-form-grid">
+        <div class="consult-field">
+          <label>Your Name</label>
+          <input id="cf-name" type="text" placeholder="Full name" required>
+        </div>
+        <div class="consult-field">
+          <label>Company</label>
+          <input id="cf-company" type="text" placeholder="Organisation" required>
+        </div>
+        <div class="consult-field">
+          <label>Your Role</label>
+          <input id="cf-role" type="text" placeholder="Title / designation" required>
+        </div>
+        <div class="consult-field">
+          <label>Area of Interest</label>
+          <select id="cf-area" required>
+            <option value="" disabled selected>Select a focus area…</option>
+            <option>IPO Strategy</option>
+            <option>EBITDA Optimisation</option>
+            <option>Fleet & Operations</option>
+            <option>Cold Chain</option>
+            <option>Risk Advisory</option>
+            <option>Financial Restructuring</option>
+            <option>Investor Relations</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="consult-field full-width">
+          <label>Message</label>
+          <textarea id="cf-message" placeholder="Briefly describe your challenge or what you'd like to explore…" required></textarea>
+        </div>
+      </div>
+      <button class="consult-submit" id="consult-submit-btn" type="submit">Submit Enquiry</button>
+      <div class="consult-contact-note">Your enquiry goes directly to ramjit@matrixdirect.in · Matrix360, Kolkata</div>
+    </form>
+
+    <!-- SUCCESS STATE -->
+    <div id="consult-success" class="consult-success">
+      <div class="consult-success-icon">✅</div>
+      <h3>Enquiry Sent</h3>
+      <p>Your email client has opened with the pre-filled details.<br>
+         Ramjit Ray and the Matrix360 team will respond within 24 hours.</p>
+      <button class="consult-submit" style="margin-top:20px;max-width:200px;margin-left:auto;margin-right:auto;display:block" onclick="closeConsultModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
