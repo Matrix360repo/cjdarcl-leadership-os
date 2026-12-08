@@ -9,7 +9,7 @@ import { listCompetitors } from './competitors';
 async function recent(type: string, days: number, limit: number) {
   const since = new Date(Date.now() - days * 86400e3).toISOString().slice(0, 10);
   const { data } = await db().from('events').select('id,event_name,event_date,description,impact,raw')
-    .eq('event_type', type).eq('company_id', companyId()).gte('event_date', since)
+    .eq('event_type', type).eq('company_id', companyId()).is('raw->>duplicateOf', null).gte('event_date', since)
     .order('event_date', { ascending: false }).limit(limit);
   return data ?? [];
 }

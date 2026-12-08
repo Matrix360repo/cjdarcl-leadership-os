@@ -3037,7 +3037,7 @@ async function loadNews(){
         <div class="ix-card-text">${ixEsc(n.summary)}</div>
         ${n.impact?'<div class="ix-kv"><b>Impact'+(n.impactLevel?' · '+ixEsc(n.impactLevel):'')+'</b>'+ixEsc(n.impact)+'</div>':''}
         ${n.opportunity&&n.opportunityType!=='None'?'<div class="ix-kv ix-opp"><b>Opportunity · '+ixEsc(n.opportunityType||'')+'</b>'+ixEsc(n.opportunity)+'</div>':''}
-        <div class="ix-card-foot">${ixLink(n.url,n.source||ixHost(n.url))}</div>
+        <div class="ix-card-foot">${ixLink(n.url,n.source||ixHost(n.url))}${(n.alsoReported||[]).slice(0,4).map(o=>ixLink(o.url,o.source||ixHost(o.url))).join('')}${(n.alsoReported||[]).length?'<span class="ix-date">also reported by '+n.alsoReported.length+' more</span>':''}</div>
       </div>`).join('');
   }catch(e){el.innerHTML=ixEmpty('News feed unavailable: '+ixEsc(e.message))}
 }

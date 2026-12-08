@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams;
   let q = db().from('events').select('id,event_name,event_date,description,impact,raw,created_at')
-    .eq('event_type', 'industry_news').eq('company_id', companyId());
+    .eq('event_type', 'industry_news').eq('company_id', companyId()).is('raw->>duplicateOf', null);
   if (p.get('from')) q = q.gte('event_date', p.get('from')!);
   if (p.get('to')) q = q.lte('event_date', p.get('to')!);
   if (p.get('category')) q = q.eq('raw->>category', p.get('category')!);
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   const items = (data ?? []).filter((n) => (n.raw?.relevance ?? 0) >= min).map((n) => ({
     id: n.id, headline: n.event_name, summary: n.description, impact: n.impact, date: n.event_date, capturedAt: n.raw?.capturedAt ?? n.created_at,
     source: n.raw?.source, url: n.raw?.url, category: n.raw?.category, relevance: n.raw?.relevance ?? 0, impactLevel: n.raw?.impactLevel,
-    opportunity: n.raw?.opportunity, opportunityType: n.raw?.opportunityType, priority: n.raw?.priority,
+    opportunity: n.raw?.opportunity, opportunityType: n.raw?.opportunityType, priority: n.raw?.priority, alsoReported: n.raw?.alsoReported ?? [],
   }));
   return NextResponse.json({ items, categories: NEWS_CATEGORIES, opportunityTypes: OPPORTUNITY_TYPES }, { headers: { 'Cache-Control': 's-maxage=60' } });
 }

@@ -31,7 +31,7 @@ export async function buildMarketIntel(query: string): Promise<{ context: string
     const words = q.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 4).slice(0, 6);
 
     const [newsRes, obsRes, briefRes] = await Promise.all([
-      db().from('events').select('id,event_name,event_date,description,raw').eq('event_type', 'industry_news').eq('company_id', companyId()).gte('event_date', since30).order('event_date', { ascending: false }).limit(150),
+      db().from('events').select('id,event_name,event_date,description,raw').eq('event_type', 'industry_news').eq('company_id', companyId()).is('raw->>duplicateOf', null).gte('event_date', since30).order('event_date', { ascending: false }).limit(150),
       db().from('events').select('id,event_name,event_date,description,raw').eq('event_type', 'competitor_observation').eq('company_id', companyId()).gte('event_date', since90).order('event_date', { ascending: false }).limit(200),
       db().from('events').select('event_date,event_name,description').eq('event_type', 'exec_summary').eq('company_id', companyId()).order('event_date', { ascending: false }).limit(1),
     ]);

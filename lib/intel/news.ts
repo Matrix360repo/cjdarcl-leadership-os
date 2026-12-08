@@ -91,6 +91,31 @@ function looksLikeArticle(url: string): boolean {
   } catch { return false; }
 }
 
+type Also = { source: string; url: string; headline: string };
+
+/**
+ * Story-level de-duplication: different outlets report the same event with different
+ * headlines. The AI marks each item that covers the same event as an EARLIER item in the
+ * list (list is in keep-priority order). Returns index → root index. Never throws.
+ */
+async function sameStory(list: { headline: string; date: string }[]): Promise<Map<number, number>> {
+  const out = new Map<number, number>();
+  if (list.length < 2) return out;
+  const res = await llmJSON<{ duplicates?: { i: number; of: number }[] }>(
+    'You de-duplicate a news feed. Items are listed in priority order. An item is a duplicate only if it reports the SAME underlying event or announcement ' +
+    'as an EARLIER item (same decision, same deal, same data release). Different events on a similar topic are NOT duplicates. ' +
+    'Return JSON {"duplicates":[{"i":laterIndex,"of":earlierIndex}]} — empty array if none.',
+    JSON.stringify(list.map((x, i) => ({ i, headline: x.headline, date: x.date })))
+  );
+  for (const d of res?.duplicates ?? []) {
+    if (!Number.isInteger(d.i) || !Number.isInteger(d.of) || d.of >= d.i || d.i >= list.length || d.of < 0) continue;
+    let root = d.of;
+    while (out.has(root)) root = out.get(root)!;
+    out.set(d.i, root);
+  }
+  return out;
+}
+
 export async function scanNews(): Promise<Record<string, unknown>> {
   const rescored = await rescoreUnassessed();
   const profile = await getCompanyProfile();
@@ -128,15 +153,50 @@ export async function scanNews(): Promise<Record<string, unknown>> {
   const ids = candidates.map((c) => `NEWS-${hash(c.url.replace(/[?#].*$/, ''))}`);
   const tids = candidates.map((c) => hash(normaliseTitle(c.headline!)));
   const { data: existing } = ids.length
-    ? await db().from('events').select('id,raw').eq('event_type', 'industry_news').eq('company_id', companyId()).gte('event_date', new Date(Date.now() - 30 * 86400e3).toISOString().slice(0, 10))
+    ? await db().from('events').select('id,event_name,event_date,raw').eq('event_type', 'industry_news').eq('company_id', companyId()).gte('event_date', new Date(Date.now() - 30 * 86400e3).toISOString().slice(0, 10))
     : { data: [] as { id: string; raw: { titleHash?: string } }[] };
   const known = new Set<string>((existing ?? []).flatMap((e: { id: string; raw: { titleHash?: string } }) => [e.id, e.raw?.titleHash ?? '']));
-  const fresh = candidates.map((c, i) => ({ c, id: ids[i], th: tids[i] })).filter((x) => !known.has(x.id) && !known.has(x.th));
-  if (!fresh.length) return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length, stored: 0 };
+  const urlFresh = candidates.map((c, i) => ({ c, id: ids[i], th: tids[i] })).filter((x) => !known.has(x.id) && !known.has(x.th));
+
+  // Same story, different outlet: check new items against each other and the last 10 days
+  type Ex = { id: string; event_name: string; event_date: string; raw: Record<string, unknown> };
+  const recentStories = ((existing ?? []) as Ex[])
+    .filter((e) => !e.raw?.duplicateOf && e.event_date >= new Date(Date.now() - 10 * 86400e3).toISOString().slice(0, 10))
+    .sort((a, b) => Number(b.raw?.relevance ?? 0) - Number(a.raw?.relevance ?? 0));
+  const storyList = [
+    ...recentStories.map((e) => ({ headline: e.event_name, date: e.event_date })),
+    ...urlFresh.map((x) => ({ headline: x.c.headline!, date: x.c.published })),
+  ];
+  const dupOf = await sameStory(storyList);
+  const E = recentStories.length;
+  const alsoFor = new Map<number, Also[]>();
+  const addAlso = (root: number, a: Also) => alsoFor.set(root, [...(alsoFor.get(root) ?? []), a]);
+  for (const [i, root] of dupOf) {
+    const a: Also = i < E
+      ? { source: String(recentStories[i].raw?.source ?? ''), url: String(recentStories[i].raw?.url ?? ''), headline: recentStories[i].event_name }
+      : { source: urlFresh[i - E].c.source || hostOf(urlFresh[i - E].c.url), url: urlFresh[i - E].c.url, headline: urlFresh[i - E].c.headline! };
+    addAlso(root, a);
+  }
+  // Earlier stored items that turn out to be repeats are folded into their main story
+  for (let i = 0; i < E; i++) {
+    const root = dupOf.get(i);
+    if (root != null && root < E) await db().from('events').update({ raw: { ...recentStories[i].raw, duplicateOf: recentStories[root].id } }).eq('id', recentStories[i].id);
+  }
+  for (const [root, extra] of alsoFor) {
+    if (root >= E) continue;
+    const r = recentStories[root];
+    const prev = (Array.isArray(r.raw?.alsoReported) ? r.raw.alsoReported : []) as Also[];
+    const merged = [...prev, ...extra].filter((a, k, arr) => a.url && arr.findIndex((b) => b.url === a.url) === k);
+    await db().from('events').update({ raw: { ...r.raw, alsoReported: merged } }).eq('id', r.id);
+  }
+  const fresh = urlFresh.filter((_, j) => !dupOf.has(E + j));
+  const storyDuplicates = urlFresh.length - fresh.length;
+  if (!fresh.length) return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length, storyDuplicates, stored: 0 };
 
   const scores = await assess(fresh.map((x) => ({ headline: x.c.headline!, summary: x.c.summary, source: x.c.source, date: x.c.published })));
   const rows = fresh.map((x, i) => {
     const a = scores.get(i);
+    const also = alsoFor.get(E + urlFresh.indexOf(x)) ?? [];
     return {
       id: x.id,
       company_id: companyId(),
@@ -145,10 +205,10 @@ export async function scanNews(): Promise<Record<string, unknown>> {
       event_date: x.c.published,
       description: x.c.summary ?? '',
       impact: a?.impact ?? '',
-      raw: { url: x.c.url, source: x.c.source || hostOf(x.c.url), titleHash: x.th, capturedAt: new Date().toISOString(), ...scoredRaw(a, x.c.category || 'Market & Demand') },
+      raw: { url: x.c.url, source: x.c.source || hostOf(x.c.url), titleHash: x.th, capturedAt: new Date().toISOString(), ...(also.length ? { alsoReported: also } : {}), ...scoredRaw(a, x.c.category || 'Market & Demand') },
     };
   });
   const { error } = await db().from('events').upsert(rows);
   if (error) throw new Error('news store failed: ' + error.message);
-  return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length - fresh.length, stored: rows.length };
+  return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length - fresh.length, storyDuplicates, stored: rows.length };
 }
