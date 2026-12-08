@@ -2495,6 +2495,114 @@ async function callOpenAI(specialist, message, depthMode){
   return r.text+agentFooter(r);
 }
 
+
+// ═══════════════════════════════════════
+// LIVE KPI TILES — values come from the Supabase Company Brain via /api/kpis
+// ═══════════════════════════════════════
+function periodRank(p){
+  const m=String(p).match(/^(?:Q([1-4])\s+)?FY(\d{4})$/);
+  if(!m)return -1;
+  return parseInt(m[2],10)*10+(m[1]?parseInt(m[1],10):4);
+}
+function kpiSeries(F,metric){
+  const per=F[metric]||{};
+  return Object.keys(per).map(p=>({period:p,rank:periodRank(p),...per[p]})).filter(x=>x.rank>0).sort((a,b)=>a.rank-b.rank);
+}
+function kpiFY(F,metric,offset){ // latest full fiscal year (offset 1 = the year before)
+  const s=kpiSeries(F,metric).filter(x=>!/^Q/.test(x.period));
+  return s[s.length-1-(offset||0)]||null;
+}
+function kpiLatest(F,metric){const s=kpiSeries(F,metric);return s[s.length-1]||null;}
+function shortFY(p){const m=String(p).match(/FY(\d{4})/);return m?('FY'+m[1].slice(2)):p;}
+const SMALL='<span style="font-size:16px;font-weight:600">';
+function fmtCr(v){const [i,d]=Number(v).toFixed(2).split('.');return '₹'+Number(i).toLocaleString('en-IN')+SMALL+'.'+d+'Cr</span>';}
+function fmtPct(v){const [i,d]=Number(v).toFixed(2).split('.');return i+SMALL+'.'+d+'%</span>';}
+function fmtInt(v){return Math.round(Number(v)).toLocaleString('en-IN');}
+function arrow(d){return d>0?'↑':(d<0?'↓':'→');}
+function yoyPct(cur,prev){return (cur&&prev&&prev.value)?((cur.value-prev.value)/prev.value*100):null;}
+
+const KPI_TILES={
+  'revenue':      F=>{const c=kpiFY(F,'revenue_operations'),p=kpiFY(F,'revenue_operations',1),g=yoyPct(c,p);
+                      return c&&{fact:c,label:'Revenue '+shortFY(c.period),value:fmtCr(c.value),delta:g==null?null:arrow(g)+' '+Math.abs(g).toFixed(2)+'% YoY',good:g>=0};},
+  'ebitda':       F=>{const c=kpiFY(F,'ebitda'),m=kpiFY(F,'ebitda_margin');
+                      return c&&{fact:c,value:fmtCr(c.value),delta:m?m.value.toFixed(2)+'% margin':null,neutral:true};},
+  'pat':          F=>{const c=kpiFY(F,'pat'),m=kpiFY(F,'pat_margin');
+                      return c&&{fact:c,value:fmtCr(c.value),delta:m?m.value.toFixed(2)+'% net margin':null,neutral:true};},
+  'owned fleet':  F=>{const c=kpiLatest(F,'owned_fleet'),y=kpiFY(F,'owned_fleet');let d=null;
+                      if(c&&y&&c.period!==y.period){const n=c.value-y.value;d=arrow(n)+' '+fmtInt(Math.abs(n))+' since '+shortFY(y.period);}
+                      else{const p=kpiFY(F,'owned_fleet',1);if(c&&p){const n=c.value-p.value;d=arrow(n)+' '+fmtInt(Math.abs(n))+' YoY';}}
+                      return c&&{fact:c,value:fmtInt(c.value),delta:d,good:true};},
+  'fy fleet':     F=>{const c=kpiFY(F,'owned_fleet');return c&&{fact:c,label:shortFY(c.period)+' Fleet',value:fmtInt(c.value)};},
+  'dso':          F=>{const c=kpiFY(F,'closing_receivables_days_proxy'),p=kpiFY(F,'closing_receivables_days_proxy',1);let d=null,good=true;
+                      if(c&&p){const n=c.value-p.value;good=n<=0;d=arrow(n)+' '+Math.abs(n).toFixed(1)+' days YoY'+(n>0?' (risk)':'');}
+                      return c&&{fact:c,value:Math.round(c.value)+SMALL+' days</span>',delta:d,good:good};},
+  'customers':    F=>{const c=kpiFY(F,'customers'),p=kpiFY(F,'customers',1);let d=null;
+                      if(c&&p){const n=c.value-p.value;d=arrow(n)+' '+fmtInt(Math.abs(n))+' YoY';}
+                      return c&&{fact:c,value:fmtInt(c.value),delta:d,good:true};},
+  'warehouse':    F=>{const c=kpiFY(F,'warehouse_area'),b=kpiLatest(F,'branches');
+                      return c&&{fact:c,value:(c.value/1e6).toFixed(2)+SMALL+'M sq ft</span>',delta:b?fmtInt(b.value)+' branches':null,neutral:true};},
+  'service cost': F=>{const c=kpiFY(F,'service_cost_share'),p=kpiFY(F,'service_cost_share',1);let d=null;
+                      if(c&&p){const n=c.value-p.value;d=arrow(n)+' '+Math.abs(n).toFixed(2)+' pts YoY'+(n>0?' (pressure)':'');}
+                      return c&&{fact:c,value:fmtPct(c.value),delta:d,good:!(c&&p&&c.value>p.value)};},
+  'borrowings':   F=>{const c=kpiFY(F,'borrowings_excluding_leases');return c&&{fact:c,value:fmtCr(c.value)};},
+  'contingent':   F=>{const c=kpiFY(F,'bank_guarantees');return c&&{fact:c,value:fmtCr(c.value)};},
+  'containers':   F=>{const c=kpiLatest(F,'containers');return c&&{fact:c,value:fmtInt(c.value)};},
+  'specialised':  F=>{const c=kpiLatest(F,'specialised_containers');return c&&{fact:c,value:fmtInt(c.value)};},
+  'branches':     F=>{const c=kpiLatest(F,'branches');return c&&{fact:c,value:fmtInt(c.value)};},
+  'concentration':F=>{const c=kpiLatest(F,'top_ten_customer_revenue_share');return c&&{fact:c,value:fmtPct(c.value)};},
+  'stake':        F=>{const c=kpiLatest(F,'ownership_cj_logistics');return c&&{fact:c,value:Math.round(c.value)+'%'};}
+};
+function tileKey(label){
+  const l=label.toLowerCase().replace(/verified|benchmark|simulated/g,'').trim();
+  if(/^revenue/.test(l))return 'revenue';
+  if(/^ebitda/.test(l))return 'ebitda';
+  if(/^pat\b/.test(l))return 'pat';
+  if(/^fy\d\d fleet/.test(l))return 'fy fleet';
+  if(/^(owned )?fleet$/.test(l))return 'owned fleet';
+  if(/^dso/.test(l))return 'dso';
+  if(/customers$/.test(l))return 'customers';
+  if(/^warehouse/.test(l))return 'warehouse';
+  if(/^service cost/.test(l))return 'service cost';
+  if(/^borrowings/.test(l))return 'borrowings';
+  if(/^contingent/.test(l))return 'contingent';
+  if(/^containers/.test(l))return 'containers';
+  if(/^specialised/.test(l))return 'specialised';
+  if(/^branches/.test(l))return 'branches';
+  if(/^(top 10 revenue|concentration)/.test(l))return 'concentration';
+  if(/cj logistics stake/.test(l))return 'stake';
+  return null;
+}
+async function loadLiveKpis(){
+  let data;
+  try{
+    const r=await fetch('/api/kpis',{cache:'no-store'});
+    data=await r.json();
+    if(!r.ok||!data.facts)throw new Error(data.error||('HTTP '+r.status));
+  }catch(e){
+    console.warn('Live KPIs unavailable:',e);
+    showToast&&showToast('Live data unavailable — showing last saved figures');
+    return;
+  }
+  const F=data.facts;let n=0;
+  document.querySelectorAll('.metric-card').forEach(card=>{
+    const labelEl=card.querySelector('.card-label');const valEl=card.querySelector('.card-value');
+    if(!labelEl||!valEl)return;
+    const tag=labelEl.querySelector('.pv');
+    if(!tag||!/VERIFIED/i.test(tag.textContent))return; // only company facts; leave benchmarks/simulations
+    const key=tileKey(labelEl.textContent);const fn=key&&KPI_TILES[key];if(!fn)return;
+    let t;try{t=fn(F);}catch(e){t=null;}
+    if(!t)return;
+    valEl.innerHTML=t.value;
+    if(t.label&&labelEl.firstChild&&labelEl.firstChild.nodeType===3)labelEl.firstChild.textContent=t.label+' ';
+    const dEl=card.querySelector('.card-delta');
+    if(dEl&&t.delta){dEl.textContent=t.delta;dEl.className='card-delta '+(t.neutral?'delta-nu':(t.good?'delta-up':'delta-dn'));}
+    card.title='Live from Supabase · '+t.fact.period+' · fact '+t.fact.id+(t.fact.sourceId?(' · source '+t.fact.sourceId):'');
+    tag.textContent='LIVE';
+    n++;
+  });
+  console.info('Live KPI tiles updated:',n);
+}
+
 // ═══════════════════════════════════════
 // PANEL CHAT
 // ═══════════════════════════════════════
@@ -2792,6 +2900,7 @@ window.addEventListener('load',function(){
   loadTheme();
   initEvidenceExplorer();
   loadNotes();
+  loadLiveKpis();
 });
 
 // ═══════════════════════════════════════════════════════════════
