@@ -1144,6 +1144,66 @@ img,canvas,svg{max-width:100%}
   [style*="grid-template-columns:repeat(4"],[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr 1fr !important}
 }
 
+/* ═══ ENTERPRISE INTELLIGENCE PAGES ═══ */
+.ix-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ix-filters .ai-input{flex:1 1 220px;width:auto}
+.ix-filters select,.page-sub select{background:var(--surface-2);color:var(--text-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px}
+.ix-filters .send-btn{margin-top:0}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.ix-card{background:var(--chat-ai-bg);border:1px solid var(--chat-ai-border);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--chat-shadow);min-width:0}
+.ix-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ix-card-title{font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.35;color:var(--text-1)}
+.ix-card-text{font-size:13.5px;line-height:1.6;color:var(--chat-body)}
+.ix-card-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px}
+.ix-kv{font-size:13px;line-height:1.55;color:var(--chat-body)}
+.ix-kv b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700;margin-bottom:1px}
+.ix-opp{background:rgba(0,200,122,.07);border:1px solid rgba(0,200,122,.18);border-radius:10px;padding:7px 10px}
+.ix-err{color:var(--red)}
+.ix-chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.12);color:var(--text-2)}
+.ix-P1{background:var(--red-bg);color:var(--red)}.ix-P2{background:var(--amber-bg);color:var(--amber)}
+.ix-date{font-size:11.5px;color:var(--text-3);margin-left:auto}
+.ix-score{min-width:30px;height:24px;padding:0 7px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.ix-score.hi{background:rgba(0,200,122,.15);color:var(--green)}.ix-score.md{background:var(--amber-bg);color:var(--amber)}.ix-score.lo{background:rgba(127,140,160,.14);color:var(--text-3)}
+.ix-empty{padding:28px 16px;text-align:center;color:var(--text-3);font-size:14px;border:1px dashed var(--border);border-radius:14px;grid-column:1/-1}
+.ix-panel{background:var(--chat-ai-bg);border:1px solid var(--chat-ai-border);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:var(--chat-shadow)}
+.ix-panel-title,.ix-section-title{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--chat-heading);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ix-section-title{margin:20px 0 10px}
+.ix-sub{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:10px 0 6px}
+.ix-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ix-item{padding:9px 0;border-top:1px solid var(--chat-ai-border);font-size:14px;line-height:1.6;color:var(--chat-body)}
+.ix-item:first-of-type{border-top:0}
+.ix-item .src-chip{margin-top:6px;margin-right:6px}
+.ix-hero{border-left:3px solid var(--gold)}
+.ix-hero-title{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1.3;color:var(--text-1);margin:6px 0 8px}
+.ix-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--gold-dim);border:1px solid var(--gold-border);font-size:13.5px;color:var(--text-1)}
+.ix-strip a{color:var(--gold);font-weight:700;text-decoration:none;margin-left:auto}
+.ix-threat{font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.ix-threat.high{background:var(--red-bg);color:var(--red)}.ix-threat.medium{background:var(--amber-bg);color:var(--amber)}.ix-threat.low{background:var(--green-bg);color:var(--green)}
+.ix-timeline{display:flex;flex-direction:column;gap:10px}
+.ix-tl-item{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.ix-tl-date{font-size:12px;font-weight:700;color:var(--text-3);padding-top:14px;text-align:right}
+.ix-tl-body{background:var(--chat-ai-bg);border:1px solid var(--chat-ai-border);border-left:3px solid var(--teal-mid);border-radius:4px 12px 12px 4px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.ix-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ix-tab{border:1px solid var(--border);background:transparent;color:var(--text-2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ix-tab.active{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold)}
+.ix-nodata{opacity:.6}
+.ix-spark{display:block;margin-top:8px;color:var(--teal-mid)}
+.ix-missing{border-left:3px solid var(--amber)}
+.ix-status{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(127,140,160,.14);color:var(--text-2)}
+.ix-status.success,.ix-status.healthy{background:var(--green-bg);color:var(--green)}
+.ix-status.failed,.ix-status.error{background:var(--red-bg);color:var(--red)}
+.ix-status.configured{background:var(--blue-bg);color:var(--blue)}
+.ix-code{font-family:var(--font-mono);font-size:12px;background:rgba(127,140,160,.1);border:1px solid var(--chat-ai-border);border-radius:10px;padding:12px;overflow-x:auto;margin-top:10px;white-space:pre;color:var(--text-1)}
+@media(max-width:768px){
+  .ix-grid{grid-template-columns:1fr}
+  .ix-two{grid-template-columns:1fr}
+  .ix-tl-item{grid-template-columns:1fr;gap:4px}
+  .ix-tl-date{text-align:left;padding-top:0}
+  .ix-filters select{flex:1 1 45%}
+  .ix-tabs{flex-wrap:nowrap;overflow-x:auto}
+  .ix-tab{flex:0 0 auto}
+}
+
 </style>
 </head>
 <body>
@@ -1214,6 +1274,14 @@ img,canvas,svg{max-width:100%}
     <div class="nav-item" onclick="showPage('evidence')"><span class="nav-icon">🔬</span>Evidence Explorer</div>
     <div class="nav-item" onclick="showPage('decisionlog')"><span class="nav-icon">📋</span>Decision Log</div>
     <div class="nav-item" onclick="showPage('notes')"><span class="nav-icon">📝</span>CEO Notes</div>
+    <div class="sidebar-section">Market Intelligence</div>
+    <div class="nav-item" onclick="showPage('briefing')"><span class="nav-icon">🗞️</span>Daily Briefing</div>
+    <div class="nav-item" onclick="showPage('news')"><span class="nav-icon">📰</span>Industry News</div>
+    <div class="nav-item" onclick="showPage('competitors')"><span class="nav-icon">🎯</span>Competitors</div>
+    <div class="sidebar-section">Enterprise</div>
+    <div class="nav-item" onclick="showPage('departments')"><span class="nav-icon">🏢</span>Departments</div>
+    <div class="nav-item" onclick="showPage('jobs')"><span class="nav-icon">⚙️</span>Automation & Jobs</div>
+    <div class="nav-item" onclick="showPage('integrations')"><span class="nav-icon">🔌</span>Integrations</div>
     <div class="sidebar-section">Data Intelligence</div>
     <div class="nav-item" onclick="showPage('intelligence')"><span class="nav-icon">🧬</span>Analytics Conversation</div>
   </div>
@@ -2193,6 +2261,75 @@ img,canvas,svg{max-width:100%}
     <!-- ══════════════════════════════════════════
          ANALYTICS CONVERSATION — INTELLIGENCE HUB
     ══════════════════════════════════════════ -->
+    <!-- ══════════ INDUSTRY NEWS ══════════ -->
+    <div class="page" id="page-news">
+      <div class="page-heading">Industry News Feed</div>
+      <div class="page-sub">AI-scanned daily · every item dated, sourced and scored for relevance to the company · <span id="news-meta">loading…</span></div>
+      <div class="ix-filters">
+        <input id="news-q" class="ai-input" placeholder="Search news history…" onkeydown="if(event.key==='Enter')loadNews()">
+        <select id="news-cat" onchange="loadNews()"><option value="">All categories</option></select>
+        <select id="news-opp" onchange="loadNews()"><option value="">All opportunity types</option></select>
+        <select id="news-min" onchange="loadNews()"><option value="0">Any relevance</option><option value="40">Relevance 40+</option><option value="60">Relevance 60+</option><option value="80">Relevance 80+</option></select>
+        <select id="news-range" onchange="loadNews()"><option value="3">Last 3 days</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="">All history</option></select>
+        <button class="send-btn" onclick="loadNews()">Search</button>
+      </div>
+      <div id="news-list" class="ix-grid"></div>
+    </div>
+
+    <!-- ══════════ COMPETITORS ══════════ -->
+    <div class="page" id="page-competitors">
+      <div class="page-heading">Competitor Intelligence</div>
+      <div class="page-sub">Competitors discovered and researched daily from public sources · dated history · <span id="comp-meta">loading…</span></div>
+      <div id="comp-analysis"></div>
+      <div class="ix-section-title">Tracked competitors</div>
+      <div id="comp-cards" class="ix-grid"></div>
+      <div class="ix-section-title">Activity timeline</div>
+      <div class="ix-filters">
+        <select id="comp-filter" onchange="renderCompTimeline()"><option value="">All competitors</option></select>
+        <select id="comp-type" onchange="renderCompTimeline()"><option value="">All activity types</option></select>
+      </div>
+      <div id="comp-timeline"></div>
+    </div>
+
+    <!-- ══════════ DAILY BRIEFING ══════════ -->
+    <div class="page" id="page-briefing">
+      <div class="page-heading">Daily Executive Briefing</div>
+      <div class="page-sub">Generated every morning from the news scan, competitor research and company KPIs · <select id="brief-date" onchange="loadBriefing(this.value)"></select></div>
+      <div id="brief-body"></div>
+    </div>
+
+    <!-- ══════════ DEPARTMENTS ══════════ -->
+    <div class="page" id="page-departments">
+      <div class="page-heading">Department Views</div>
+      <div class="page-sub">Live KPIs per function from the Company Brain · AI answers are limited to the selected department's data</div>
+      <div id="dept-tabs" class="ix-tabs"></div>
+      <div id="dept-body"></div>
+      <div class="chat-panel" style="margin-top:16px">
+        <div class="chat-panel-title" id="dept-chat-title">Department AI</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="deptAsk('Give the top 3 insights and recommended actions for this department based on its KPIs and current market news.')">Top insights</button>
+          <button class="qa-btn" onclick="deptAsk('What are the biggest risks for this department right now?')">Risks</button>
+          <button class="qa-btn" onclick="deptAsk('How did this department\'s KPIs trend over the last three years?')">Trends</button>
+        </div>
+        <div class="chat-area" id="chat-dept"></div>
+        <div class="input-row"><input class="ai-input" id="dept-input" placeholder="Ask about this department…" onkeydown="if(event.key==='Enter')deptAsk()"><button class="send-btn" onclick="deptAsk()">Send</button></div>
+      </div>
+    </div>
+
+    <!-- ══════════ AUTOMATION & JOBS ══════════ -->
+    <div class="page" id="page-jobs">
+      <div class="page-heading">Automation & Scheduled Jobs</div>
+      <div class="page-sub">Daily research runs automatically · every run is logged with time, result, retries and errors</div>
+      <div id="jobs-body"></div>
+    </div>
+
+    <!-- ══════════ INTEGRATIONS ══════════ -->
+    <div class="page" id="page-integrations">
+      <div class="page-heading">Enterprise Integrations</div>
+      <div class="page-sub">Connections to the systems where company data lives · status is checked live</div>
+      <div id="int-body"></div>
+    </div>
+
     <div class="page" id="page-intelligence">
       <div class="page-header">
         <div class="page-title">🧬 Analytics Conversation</div>
@@ -2599,9 +2736,10 @@ function showPage(id){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   const pg=document.getElementById('page-'+id);
   if(pg)pg.classList.add('active');
-  event.currentTarget.classList.add('active');
+  if(window.event&&event.currentTarget&&event.currentTarget.classList)event.currentTarget.classList.add('active');
   closeNav();
   if(id==='intelligence') initIntelligenceHub();
+  ({news:loadNews,competitors:loadCompetitors,briefing:()=>loadBriefing(),departments:loadDepartments,jobs:loadJobs,integrations:loadIntegrations}[id]||(()=>{}))();
 }
 
 function toggleNav(){
@@ -2652,10 +2790,10 @@ const AGENT_LABELS={
   'execution-tracker':'Execution Tracker','evidence-curator':'Evidence Curator','governance-guardian':'Governance Guardian',
   'learning-curator':'Learning Curator','research-coordinator':'Research Coordinator','synthesis-director':'Synthesis Director'
 };
-async function askBackend(message, key, depthMode){
+async function askBackend(message, key, depthMode, department){
   const resp=await fetch('/api/chat',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({message:message,sessionId:sessionFor(key||'general'),depthMode:depthMode||'executive'})
+    body:JSON.stringify({message:message,sessionId:sessionFor(key||'general'),depthMode:depthMode||'executive',department:department||undefined})
   });
   const ctype=resp.headers.get('content-type')||'';
   if(!resp.ok||ctype.includes('application/json')){
@@ -2858,6 +2996,193 @@ function bindLiveText(F,data){
   }
   console.info('Live text figures bound:',n);
   return n;
+}
+
+// ═══════════════════════════════════════
+// ENTERPRISE INTELLIGENCE PAGES (news, competitors, briefing,
+// departments, jobs, integrations) — all data from live APIs
+// ═══════════════════════════════════════
+const IX={news:[],comp:null,dept:'ceo',depts:[]};
+const ixEsc=s=>escapeHtml(String(s==null?'':s));
+const ixAttr=s=>ixEsc(s).replace(/"/g,'&quot;');
+function ixHost(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function ixDate(d){if(!d)return '';const t=new Date(d);return isNaN(t)?d:t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function ixAgo(d){const m=(Date.now()-new Date(d))/6e4;if(isNaN(m))return '';if(m<60)return Math.round(m)+' min ago';if(m<1440)return Math.round(m/60)+' h ago';return Math.round(m/1440)+' d ago'}
+async function ixGet(url){const r=await fetch(url,{cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+function ixEmpty(msg){return '<div class="ix-empty">'+msg+'</div>'}
+function ixScore(n){const c=n>=75?'hi':n>=50?'md':'lo';return '<span class="ix-score '+c+'" title="Relevance to the company (AI-scored)">'+Math.round(n)+'</span>'}
+function ixLink(url,label){return url?'<a class="src-chip" href="'+ixAttr(url)+'" target="_blank" rel="noopener noreferrer"><span class="src-dot"></span>'+ixEsc(label||ixHost(url))+'</a>':''}
+
+// ── NEWS ─────────────────────────────────
+async function loadNews(){
+  const el=document.getElementById('news-list');if(!el)return;
+  el.innerHTML='<div class="ix-empty">'+typingHtml('Loading news')+'</div>';
+  const p=new URLSearchParams();
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  if(v('news-q'))p.set('q',v('news-q'));if(v('news-cat'))p.set('category',v('news-cat'));if(v('news-opp'))p.set('opportunity',v('news-opp'));
+  if(v('news-min')&&v('news-min')!=='0')p.set('minScore',v('news-min'));
+  if(v('news-range')){p.set('from',new Date(Date.now()-Number(v('news-range'))*864e5).toISOString().slice(0,10))}
+  try{
+    const j=await ixGet('/api/intel/news?'+p);
+    const fill=(id,arr)=>{const s=document.getElementById(id);if(s&&s.options.length<=1)arr.forEach(x=>s.add(new Option(x,x)))};
+    fill('news-cat',j.categories||[]);fill('news-opp',j.opportunityTypes||[]);
+    IX.news=j.items||[];
+    const last=IX.news.reduce((m,n)=>n.capturedAt>m?n.capturedAt:m,'');
+    document.getElementById('news-meta').textContent=IX.news.length+' items'+(last?' · last scan '+ixAgo(last):'');
+    if(!IX.news.length){el.innerHTML=ixEmpty('No news items match these filters yet. The scan runs every morning; try a wider date range.');return}
+    el.innerHTML=IX.news.sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:b.relevance-a.relevance)).map(n=>`
+      <div class="ix-card">
+        <div class="ix-card-top">${ixScore(n.relevance)}<span class="ix-chip">${ixEsc(n.category||'')}</span>${n.priority?'<span class="ix-chip ix-'+ixAttr(n.priority)+'">'+ixEsc(n.priority)+'</span>':''}<span class="ix-date">${ixDate(n.date)}</span></div>
+        <div class="ix-card-title">${ixEsc(n.headline)}</div>
+        <div class="ix-card-text">${ixEsc(n.summary)}</div>
+        ${n.impact?'<div class="ix-kv"><b>Impact'+(n.impactLevel?' · '+ixEsc(n.impactLevel):'')+'</b>'+ixEsc(n.impact)+'</div>':''}
+        ${n.opportunity&&n.opportunityType!=='None'?'<div class="ix-kv ix-opp"><b>Opportunity · '+ixEsc(n.opportunityType||'')+'</b>'+ixEsc(n.opportunity)+'</div>':''}
+        <div class="ix-card-foot">${ixLink(n.url,n.source||ixHost(n.url))}</div>
+      </div>`).join('');
+  }catch(e){el.innerHTML=ixEmpty('News feed unavailable: '+ixEsc(e.message))}
+}
+
+// ── COMPETITORS ─────────────────────────
+async function loadCompetitors(){
+  const cards=document.getElementById('comp-cards');if(!cards)return;
+  cards.innerHTML='<div class="ix-empty">'+typingHtml('Loading competitors')+'</div>';
+  try{
+    const j=await ixGet('/api/intel/competitors');IX.comp=j;
+    document.getElementById('comp-meta').textContent=j.competitors.length+' competitors · '+j.observations.length+' observations'+(j.analysis?' · analysis '+ixDate(j.analysis.date):'');
+    const a=j.analysis;
+    document.getElementById('comp-analysis').innerHTML=a?`
+      <div class="ix-panel"><div class="ix-panel-title">AI competitive comparison <span class="ix-date">${ixDate(a.date)}</span></div>
+      ${a.trends?'<p class="ix-card-text">'+ixEsc(a.trends)+'</p>':''}
+      <div class="md-table-wrap"><table class="md-table"><thead><tr><th>Competitor</th><th>Threat</th><th>Strengths</th><th>Weaknesses</th><th>Opportunity for us</th></tr></thead><tbody>
+      ${(a.comparison||[]).map(c=>`<tr><td><b>${ixEsc(c.competitor)}</b></td><td><span class="ix-threat ${ixAttr((c.threatLevel||'').toLowerCase())}">${ixEsc(c.threatLevel||'')}</span></td><td>${ixEsc(c.strengths)}</td><td>${ixEsc(c.weaknesses)}</td><td>${ixEsc(c.opportunityForUs)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="ix-two">${ixList('Threats',a.threats)}${ixList('Strategic opportunities',a.opportunities)}</div></div>`:ixEmpty('The AI comparison appears after the first daily competitor run.');
+    cards.innerHTML=j.competitors.length?j.competitors.map(c=>{const s=c.latest||{};return `
+      <div class="ix-card">
+        <div class="ix-card-top"><span class="ix-chip">${c.listed?'Listed'+(c.ticker?' · '+ixEsc(c.ticker):''):'Unlisted'}</span><span class="ix-date">${c.observationCount} updates</span></div>
+        <div class="ix-card-title">${ixEsc(c.name)}</div>
+        <div class="ix-card-text">${ixEsc(c.why||'')}</div>
+        ${c.segment?'<div class="ix-kv"><b>Segment</b>'+ixEsc(c.segment)+'</div>':''}
+        ${s.revenue?'<div class="ix-kv"><b>Latest revenue</b>'+ixEsc(s.revenue)+(s.revenuePeriod?' ('+ixEsc(s.revenuePeriod)+')':'')+'</div>':''}
+        ${s.fleet?'<div class="ix-kv"><b>Fleet</b>'+ixEsc(s.fleet)+'</div>':''}
+        ${s.network?'<div class="ix-kv"><b>Network</b>'+ixEsc(s.network)+'</div>':''}
+        ${s.positioning?'<div class="ix-kv"><b>Positioning</b>'+ixEsc(s.positioning)+'</div>':''}
+        <div class="ix-card-foot">${s.url?ixLink(s.url,'figures: '+ixHost(s.url)):''}${c.website?ixLink(c.website,'website'):''}${c.lastResearchedAt?'<span class="ix-date">researched '+ixAgo(c.lastResearchedAt)+'</span>':''}</div>
+      </div>`}).join(''):ixEmpty('Competitors are discovered on the first daily run.');
+    const f=document.getElementById('comp-filter');f.length=1;j.competitors.forEach(c=>f.add(new Option(c.name,c.id)));
+    const t=document.getElementById('comp-type');t.length=1;[...new Set(j.observations.map(o=>o.type))].forEach(x=>t.add(new Option(x,x)));
+    renderCompTimeline();
+  }catch(e){cards.innerHTML=ixEmpty('Competitor data unavailable: '+ixEsc(e.message))}
+}
+function ixList(title,arr){return '<div><div class="ix-sub">'+ixEsc(title)+'</div>'+((arr||[]).length?'<ul class="md-ul">'+arr.map(x=>'<li><div class="md-li"><strong>'+ixEsc(x.title||'')+'</strong> — '+ixEsc(x.detail||'')+'</div></li>').join('')+'</ul>':'<div class="ix-date">None identified</div>')+'</div>'}
+function renderCompTimeline(){
+  const el=document.getElementById('comp-timeline');if(!el||!IX.comp)return;
+  const f=document.getElementById('comp-filter').value,t=document.getElementById('comp-type').value;
+  const rows=IX.comp.observations.filter(o=>(!f||o.competitorId===f)&&(!t||o.type===t));
+  el.innerHTML=rows.length?'<div class="ix-timeline">'+rows.map(o=>`
+    <div class="ix-tl-item"><div class="ix-tl-date">${ixDate(o.date)}</div><div class="ix-tl-body">
+      <div><span class="ix-chip">${ixEsc(o.type)}</span> <b>${ixEsc(o.competitor)}</b></div>
+      <div class="ix-card-title" style="font-size:14.5px">${ixEsc(o.title)}</div>
+      <div class="ix-card-text">${ixEsc(o.summary)}</div>${ixLink(o.url,o.source)}</div></div>`).join('')+'</div>':ixEmpty('No observations for this filter yet.');
+}
+
+// ── BRIEFING ────────────────────────────
+async function loadBriefing(date){
+  const el=document.getElementById('brief-body');if(!el)return;
+  el.innerHTML='<div class="ix-empty">'+typingHtml('Loading briefing')+'</div>';
+  try{
+    const [j,news,comp]=await Promise.all([ixGet('/api/intel/briefing'+(date?'?date='+encodeURIComponent(date):'')),ixGet('/api/intel/news?limit=500').catch(()=>({items:[]})),ixGet('/api/intel/competitors').catch(()=>({observations:[]}))]);
+    const sel=document.getElementById('brief-date');
+    if(sel&&!date){sel.length=0;(j.history||[]).forEach(h=>sel.add(new Option(ixDate(h.date),h.date)))}
+    const b=j.briefing;if(!b){el.innerHTML=ixEmpty('The first briefing is generated after the morning news scan.');return}
+    const refMap={};(news.items||[]).forEach(n=>refMap[n.id]={url:n.url,label:n.source});(comp.observations||[]).forEach(o=>refMap[o.id]={url:o.url,label:o.source});
+    const refs=r=>(r||[]).map(id=>refMap[id]?ixLink(refMap[id].url,refMap[id].label):'').join('');
+    const block=(title,arr,fn)=>(arr&&arr.length)?'<div class="ix-panel"><div class="ix-panel-title">'+title+'</div>'+arr.map(fn).join('')+'</div>':'';
+    el.innerHTML=`<div class="ix-panel ix-hero"><div class="ix-date">${ixDate(b.date)} · from ${b.inputs?b.inputs.news+' news items and '+b.inputs.competitorObservations+' competitor updates':'stored intelligence'}</div>
+      <div class="ix-hero-title">${ixEsc(b.headline)}</div><p class="ix-card-text">${ixEsc(b.summary)}</p></div>
+      <div class="ix-two">
+      ${block('Opportunities',b.opportunities,x=>'<div class="ix-item"><b>'+ixEsc(x.title)+'</b><div class="ix-card-text">'+ixEsc(x.detail)+'</div>'+refs(x.refs)+'</div>')}
+      ${block('Threats',b.threats,x=>'<div class="ix-item"><b>'+ixEsc(x.title)+'</b><div class="ix-card-text">'+ixEsc(x.detail)+'</div>'+refs(x.refs)+'</div>')}
+      </div>
+      ${block('Competitor moves',b.competitorMoves,x=>'<div class="ix-item"><b>'+ixEsc(x.competitor)+'</b> — '+ixEsc(x.move)+'<div class="ix-card-text">So what: '+ixEsc(x.soWhat)+'</div>'+refs(x.refs)+'</div>')}
+      ${block('Recommended actions',b.actions,x=>'<div class="ix-item"><span class="ix-chip">'+ixEsc(x.urgency||'')+'</span> <span class="ix-chip">'+ixEsc(x.owner||'')+'</span><div style="margin-top:6px">'+ixEsc(x.action)+'</div>'+refs(x.refs)+'</div>')}`;
+  }catch(e){el.innerHTML=ixEmpty('Briefing unavailable: '+ixEsc(e.message))}
+}
+async function loadBriefingStrip(){
+  const host=document.getElementById('page-command');if(!host)return;
+  try{const j=await ixGet('/api/intel/briefing');const b=j.briefing;if(!b)return;
+    let s=document.getElementById('brief-strip');
+    if(!s){s=document.createElement('div');s.id='brief-strip';s.className='ix-strip';const sub=host.querySelector('.page-sub');sub&&sub.after(s)}
+    s.innerHTML='<span class="ix-chip">Today\'s briefing · '+ixDate(b.date)+'</span> <b>'+ixEsc(b.headline)+'</b> <a href="#" onclick="ixGo(\'briefing\');return false">Read →</a>';
+  }catch(e){}
+}
+function ixGo(id){const n=[...document.querySelectorAll('.nav-item')].find(x=>(x.getAttribute('onclick')||'').includes("'"+id+"'"));if(n)n.click()}
+
+// ── DEPARTMENTS ─────────────────────────
+function ixFmt(v,f){if(v==null)return '—';const n=Number(v);
+  if(f==='cr')return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';if(f==='pct')return n.toFixed(2)+'%';if(f==='days')return Math.round(n)+' days';
+  if(f==='sqft')return (n/1e6).toFixed(2)+'M sq ft';if(f==='x')return n.toFixed(2)+'×';if(f==='tco2')return (n/1e6).toFixed(2)+'M tCO₂e';return Math.round(n).toLocaleString('en-IN')}
+function ixSpark(series){const s=series.filter(x=>/^FY\d{4}$/.test(x.period));if(s.length<2)return '';const vs=s.map(x=>x.value),mn=Math.min(...vs),mx=Math.max(...vs),w=90,h=26;
+  const pts=s.map((x,i)=>(i*(w/(s.length-1))).toFixed(1)+','+(h-2-((x.value-mn)/((mx-mn)||1))*(h-4)).toFixed(1)).join(' ');
+  return '<svg class="ix-spark" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+async function loadDepartments(){
+  const tabs=document.getElementById('dept-tabs');if(!tabs)return;
+  try{const j=await ixGet('/api/departments');IX.depts=j.departments;
+    tabs.innerHTML=j.departments.map(d=>'<button class="ix-tab'+(d.id===IX.dept?' active':'')+'" onclick="selectDept(\''+d.id+'\')">'+d.icon+' '+ixEsc(d.name)+'</button>').join('');
+    selectDept(IX.dept);
+  }catch(e){tabs.innerHTML=ixEmpty('Departments unavailable: '+ixEsc(e.message))}
+}
+async function selectDept(id){
+  IX.dept=id;document.querySelectorAll('.ix-tab').forEach(b=>b.classList.toggle('active',(b.getAttribute('onclick')||'').includes("'"+id+"'")));
+  const d=IX.depts.find(x=>x.id===id)||{};document.getElementById('dept-chat-title').textContent=(d.icon||'')+' '+(d.name||'')+' AI · '+(d.scope==='all'?'organisation-wide access':'department data only');
+  document.getElementById('chat-dept').innerHTML='';
+  const el=document.getElementById('dept-body');el.innerHTML='<div class="ix-empty">'+typingHtml('Loading live KPIs')+'</div>';
+  try{const v=await ixGet('/api/departments/'+id);
+    el.innerHTML='<div class="ix-date" style="margin:4px 0 10px">'+ixEsc(v.department.focus)+' · '+v.coverage.available+' of '+v.coverage.total+' KPIs have data</div><div class="metric-grid">'+
+      v.kpis.map(k=>{const l=k.latest,fy=k.latestFY;if(!k.available)return '<div class="metric-card ix-nodata"><div class="card-label">'+ixEsc(k.label)+'</div><div class="card-value" style="font-size:15px">No data</div><div class="card-delta delta-nu">Not in Company Brain yet</div></div>';
+        const showFY=fy&&l&&l.period!==fy.period;const good=k.yoy==null?null:(['closing_receivables_days_proxy','service_cost_share','top_ten_customer_revenue_share','borrowings_excluding_leases','finance_cost','employee_cost_share'].includes(k.metric)?k.yoy<=0:k.yoy>=0);
+        return '<div class="metric-card" title="'+ixAttr((l.web?'Live from the web':'Live from Supabase')+' · '+l.period+(l.factId?' · fact '+l.factId:'')+(l.sourceId?' · source '+l.sourceId:''))+'"><div class="card-label">'+ixEsc(k.label)+' <span class="pv">LIVE</span></div>'+
+          '<div class="card-value" style="font-size:20px">'+ixFmt(l.value,k.format)+'</div><div class="card-delta delta-nu">'+ixEsc(l.period)+(showFY?' · '+ixEsc(fy.period)+': '+ixFmt(fy.value,k.format):'')+'</div>'+
+          (k.yoy!=null?'<div class="card-delta '+(good?'delta-up':'delta-dn')+'">'+(k.yoy>=0?'↑ ':'↓ ')+Math.abs(k.yoy).toFixed(1)+'% YoY ('+ixEsc(k.prevFY.period)+'→'+ixEsc(k.latestFY.period)+')</div>':'')+ixSpark(k.series)+'</div>'}).join('')+'</div>'+
+      (v.department.missing&&v.department.missing.length?'<div class="ix-panel ix-missing"><div class="ix-panel-title">Not yet connected</div>'+v.department.missing.map(m=>'<div class="ix-item">'+ixEsc(m.data)+' <span class="ix-chip">connect '+ixEsc(m.system)+'</span></div>').join('')+'<div class="ix-date">These figures will appear automatically once the system is connected on the Integrations page — nothing is estimated in the meantime.</div></div>':'');
+  }catch(e){el.innerHTML=ixEmpty('Department data unavailable: '+ixEsc(e.message))}
+}
+async function deptAsk(preset){
+  const inp=document.getElementById('dept-input');const msg=(preset||inp.value).trim();if(!msg)return;if(!preset)inp.value='';
+  const area=document.getElementById('chat-dept');
+  const u=document.createElement('div');u.className='ai-bubble user-bubble';u.textContent=msg;area.appendChild(u);
+  const a=document.createElement('div');a.className='ai-bubble';a.innerHTML=typingHtml('Analysing');area.appendChild(a);area.scrollTop=area.scrollHeight;
+  try{const r=await askBackend(msg,'dept-'+IX.dept,'executive',IX.dept);a.innerHTML=renderMarkdown(r.text+agentFooter(r))}catch(e){a.innerHTML=renderMarkdown(e.message||'Connection error')}
+  area.scrollTop=area.scrollHeight;
+}
+
+// ── JOBS ────────────────────────────────
+async function loadJobs(){
+  const el=document.getElementById('jobs-body');if(!el)return;
+  el.innerHTML='<div class="ix-empty">'+typingHtml('Loading job log')+'</div>';
+  try{const j=await ixGet('/api/intel/jobs');
+    const badge=s=>'<span class="ix-status '+ixAttr(s)+'">'+ixEsc(s)+'</span>';
+    const summ=r=>{const x=r.result||{};return ixEsc(Object.entries(x).filter(([k,v])=>typeof v!=='object').map(([k,v])=>k+': '+v).join(' · ')||r.error||'')};
+    const last=Object.values(j.lastByJob||{});
+    el.innerHTML='<div class="ix-panel"><div class="ix-panel-title">Schedule</div>'+j.schedule.map(s=>'<div class="ix-item"><b>'+ixEsc(s.when)+'</b> — '+ixEsc(s.job)+'</div>').join('')+
+      (j.statsRefresh?'<div class="ix-item"><b>Last stats refresh</b> — '+ixEsc(ixDate(j.statsRefresh.ranAt))+' · '+ixEsc(j.statsRefresh.summary||((j.statsRefresh.added||[]).length+' new figures'))+'</div>':'')+'</div>'+
+      '<div class="ix-section-title">Latest run per job</div><div class="ix-grid">'+(last.length?last.map(r=>'<div class="ix-card"><div class="ix-card-top">'+badge(r.status)+'<span class="ix-date">'+ixAgo(r.at)+'</span></div><div class="ix-card-title">'+ixEsc(r.job.replace(/_/g,' '))+'</div><div class="ix-card-text">'+summ(r)+'</div><div class="ix-date">'+(r.durationMs/1000).toFixed(1)+' s · '+r.attempts+' attempt'+(r.attempts>1?'s':'')+'</div></div>').join(''):ixEmpty('No runs logged yet.'))+'</div>'+
+      '<div class="ix-section-title">Execution log</div><div class="md-table-wrap"><table class="md-table"><thead><tr><th>When</th><th>Job</th><th>Status</th><th>Duration</th><th>Result / error</th></tr></thead><tbody>'+
+      (j.runs||[]).map(r=>'<tr><td>'+ixEsc(new Date(r.at).toLocaleString('en-IN'))+'</td><td>'+ixEsc(r.job)+'</td><td>'+badge(r.status)+'</td><td>'+(r.durationMs/1000).toFixed(1)+' s</td><td>'+summ(r)+'</td></tr>').join('')+'</tbody></table></div>';
+  }catch(e){el.innerHTML=ixEmpty('Job log unavailable: '+ixEsc(e.message))}
+}
+
+// ── INTEGRATIONS ────────────────────────
+async function loadIntegrations(){
+  const el=document.getElementById('int-body');if(!el)return;
+  try{const j=await ixGet('/api/integrations');
+    const label={not_connected:'Not connected',configured:'Configured',healthy:'Healthy',error:'Error'};
+    el.innerHTML='<div class="ix-grid">'+j.integrations.map(c=>'<div class="ix-card"><div class="ix-card-top"><span class="ix-status '+ixAttr(c.status)+'">'+ixEsc(label[c.status]||c.status)+'</span></div><div class="ix-card-title">'+ixEsc(c.name)+'</div><div class="ix-card-text">'+ixEsc(c.covers)+'</div>'+
+      '<div class="ix-kv"><b>Feeds departments</b>'+c.departments.map(ixEsc).join(', ')+'</div><div class="ix-kv"><b>Connection method</b>'+ixEsc(c.mode)+'</div>'+
+      (c.lastSyncAt?'<div class="ix-kv"><b>Last sync</b>'+ixEsc(new Date(c.lastSyncAt).toLocaleString('en-IN'))+' · '+(c.lastRecords||0)+' records</div>':'')+(c.lastError?'<div class="ix-kv ix-err"><b>Last error</b>'+ixEsc(c.lastError)+'</div>':'')+'</div>').join('')+'</div>'+
+      '<div class="ix-panel"><div class="ix-panel-title">How data flows in</div><div class="ix-card-text">Each system sends records to a secure import endpoint (server key required). Every record is validated (metric, period, number, unit), stored with lineage — which system, which batch, when — and becomes available to the dashboards and the AI Brain immediately. Real-time API sync is used where the system supports it; otherwise a scheduled export is imported.</div>'+
+      '<pre class="ix-code">POST /api/integrations\nAuthorization: Bearer &lt;server key&gt;\n{"action":"import","connector":"hrms",\n "records":[{"metric":"headcount","period":"Q2 FY2027","value":0,"unit":"count"}]}</pre></div>';
+  }catch(e){el.innerHTML=ixEmpty('Integrations unavailable: '+ixEsc(e.message))}
 }
 
 // ═══════════════════════════════════════
@@ -3158,6 +3483,7 @@ window.addEventListener('load',function(){
   initEvidenceExplorer();
   loadNotes();
   loadLiveKpis();
+  loadBriefingStrip();
 });
 
 // ═══════════════════════════════════════════════════════════════

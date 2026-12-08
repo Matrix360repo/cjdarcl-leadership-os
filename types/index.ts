@@ -471,6 +471,8 @@ export interface OrchestrationRequest {
   onChunk?: (chunk: StreamChunk) => void;
   /** false = caller saves the turn itself (chat route); default true */
   persist?: boolean;
+  /** Department view the user is in (ceo, finance, hr...) — scopes what the Brain may disclose */
+  department?: string;
 }
 
 export interface OrchestrationResult {

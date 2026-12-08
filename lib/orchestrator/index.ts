@@ -6,6 +6,7 @@
 
 import { getServerClient } from '@/lib/db/client';
 import { queryBrain } from '@/lib/brain';
+import { buildMarketIntel, departmentScope } from '@/lib/intel/brain-context';
 import { AGENT_SKILLS, DEPTH_GUIDANCE } from '@/lib/agents/skills';
 import { webSearch, hostOf } from '@/lib/web/search';
 import { streamOpenAI } from '@/lib/streaming';
@@ -421,9 +422,14 @@ Return JSON:
 
 // ─── Brain Context Builder ────────────────────────────────────────────────────
 
-async function buildBrainContext(query: string, _agentId: AgentId): Promise<{ context: string; citations: Citation[] }> {
+async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<string> | null = null): Promise<{ context: string; citations: Citation[] }> {
   try {
     const brainResult = await queryBrain(query);
+    if (allowed) {
+      // Department scope: only this function's metrics; narrative passages may mix departments, so omit them
+      brainResult.facts = brainResult.facts.filter((f) => allowed.has(f.metric));
+      brainResult.passages = [];
+    }
     const citations: Citation[] = [];
     const contextParts: string[] = [];
 
@@ -753,6 +759,7 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
     depthMode = 'deep',
     preferredAgent,
     onChunk,
+    department,
   } = request;
 
   // 1. Classify intent
@@ -761,16 +768,18 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
 
   // 2. Build brain context (+ live web search for time-sensitive or uncovered company questions)
   const timeSensitive = WEB_TRIGGER.test(query);
-  const [brain, earlyWeb] = await Promise.all([
-    buildBrainContext(query, primaryAgentId as AgentId),
+  const scope = await departmentScope(department);
+  const [brain, earlyWeb, intel] = await Promise.all([
+    buildBrainContext(query, primaryAgentId as AgentId, scope.allowed),
     timeSensitive ? buildWebContext(query) : Promise.resolve(null),
+    buildMarketIntel(query),
   ]);
   let web = earlyWeb;
   if (!web && !timeSensitive && brain.citations.length === 0 && COMPANY_TRIGGER.test(query)) {
     web = await buildWebContext(query);
   }
-  const brainContext = brain.context + (web?.context ?? '');
-  const brainCitations: Citation[] = [...brain.citations, ...(web?.citations ?? [])];
+  const brainContext = scope.instruction + brain.context + intel.context + (web?.context ?? '');
+  const brainCitations: Citation[] = [...brain.citations, ...intel.citations, ...(web?.citations ?? [])];
 
   // 3. Load conversation history
   let conversationContext: Array<{ role: string; content: string }> = [];
@@ -981,6 +990,7 @@ export const orchestrator = {
     userId?: string;
     sessionId?: string;
     conversationId?: string;
+    department?: string;
   }): Promise<OrchestrationResult> =>
     orchestrate({
       query:          params.message,
@@ -988,6 +998,7 @@ export const orchestrator = {
       conversationId: params.conversationId ?? '',
       userId:         params.userId ?? 'default',
       depthMode:      params.depthMode ?? 'deep',
+      department:     params.department,
       // The chat route saves the whole turn itself after streaming, so don't save here too
       persist:        false,
     }).then((result) => ({

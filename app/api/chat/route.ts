@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { message, sessionId, userId = 'default', depthMode = 'deep' } = body;
+  const department = typeof (body as { department?: unknown }).department === 'string' ? (body as { department?: string }).department : undefined;
 
   if (!message || typeof message !== 'string' || message.trim().length === 0) {
     return NextResponse.json({ error: 'Message is required' }, { status: 400 });
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
     userId,
     sessionId: memory.sessionId,
     conversationId: memory.conversationId,
+    department,
   });
 
   // Governance pre-check
