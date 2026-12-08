@@ -379,7 +379,9 @@ ${AGENT_SKILLS[agentId] ?? config.description}
    Never invent or "remember" a company figure. Never compare a quarter with a full year as if alike.
    When the context already holds a computed ratio, use it as-is instead of recalculating
    (e.g. closing_receivables_days_proxy IS the DSO figure; ebitda_margin, pat_margin are given).
-   If you must calculate, show the inputs and double-check the arithmetic before stating a trend.
+   Year-on-year changes are given under "Computed changes" — quote them exactly; never describe
+   several years with one blended growth rate. Copy every figure digit-for-digit from the context.
+   If you must calculate something else, show the inputs and double-check the arithmetic.
 2. Everything else — general business, finance, accounting, economics, logistics industry,
    management concepts, definitions, how-to, current-affairs background, or any question that has
    nothing to do with the company — answer fully and helpfully from your own knowledge. You do not
@@ -392,9 +394,10 @@ ${AGENT_SKILLS[agentId] ?? config.description}
 5. LIVE WEB RESULTS (when present in the context) are current internet findings searched for this
    question. Use them for anything recent: latest results, IPO status, share price, news, market,
    competitors, regulation. Cite them as [Source: <full URL>] and always state the date of the
-   information. If a web figure is newer than the Company Brain, lead with the newer one and
-   mention the earlier figure; if they conflict for the same period, say so and prefer the
-   primary source (SEBI/NSE/BSE filings, company releases, credit-rating reports) over news.
+   information. If a web figure is for a NEWER period than the Company Brain holds, lead with it
+   and mention the Brain's latest figure. For any period the Company Brain already covers, the
+   Brain figure is authoritative: use it and ignore conflicting web or aggregator figures
+   (do not report "discrepancies" from secondary sites such as Tofler or news summaries).
 6. When filed sources conflict: November 2026 corrigendum > September filing > Annual report.
 
 ## STYLE
@@ -445,6 +448,37 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
           text: factText,
           confidence: fact.confidence,
         });
+      }
+      // Pre-computed changes, so the model never has to do (and get wrong) the arithmetic
+      const byMetric = new Map<string, { period: string; value: number; unit: string }[]>();
+      for (const f of brainResult.facts) {
+        if (typeof f.value !== 'number' || !f.period) continue;
+        const arr = byMetric.get(f.metric) ?? [];
+        if (!arr.some((x) => x.period === f.period)) arr.push({ period: f.period, value: f.value, unit: f.unit ?? '' });
+        byMetric.set(f.metric, arr);
+      }
+      const lines: string[] = [];
+      const pts = (u: string, m: string) => /pct|%|percent|days|ratio|share|margin/i.test(u + ' ' + m);
+      const fmt = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(2) : v.toFixed(2).replace(/\.?0+$/, ''));
+      for (const [metric, arr] of byMetric) {
+        const series = (re: RegExp) => arr.filter((x) => re.test(x.period)).sort((a, b) => a.period.localeCompare(b.period));
+        const describe = (s: { period: string; value: number; unit: string }[]) => s.map((x, i) => {
+          if (i === 0) return `${x.period} ${fmt(x.value)}`;
+          const prev = s[i - 1];
+          const diff = x.value - prev.value;
+          const chg = pts(x.unit, metric)
+            ? `${diff >= 0 ? '+' : ''}${fmt(diff)} ${/days/i.test(x.unit + metric) ? 'days' : 'pts'}`
+            : `${diff >= 0 ? '+' : ''}${((diff / Math.abs(prev.value)) * 100).toFixed(1)}%`;
+          return `${x.period} ${fmt(x.value)} (${chg} vs ${prev.period})`;
+        }).join(' → ');
+        const fy = series(/^FY\d{4}$/);
+        if (fy.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} [${fy[0].unit}]: ${describe(fy)}`);
+        const q1 = series(/^Q1 FY\d{4}$/);
+        if (q1.length >= 2) lines.push(`- ${metric.replace(/_/g, ' ')} Q1 year-on-year [${q1[0].unit}]: ${describe(q1)}`);
+      }
+      if (lines.length) {
+        contextParts.push('\n### Computed changes (exact — use these, do not recalculate)');
+        contextParts.push(...lines);
       }
     }
 
