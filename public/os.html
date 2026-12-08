@@ -3028,7 +3028,7 @@ async function loadNews(){
     const j=await ixGet('/api/intel/news?'+p);
     const fill=(id,arr)=>{const s=document.getElementById(id);if(s&&s.options.length<=1)arr.forEach(x=>s.add(new Option(x,x)))};
     fill('news-cat',j.categories||[]);fill('news-opp',j.opportunityTypes||[]);
-    IX.news=j.items||[];
+    IX.news=(j.items||[]).slice().sort((a,b)=>(b.relevance||0)-(a.relevance||0)||String(b.date).localeCompare(String(a.date)));
     const last=IX.news.reduce((m,n)=>n.capturedAt>m?n.capturedAt:m,'');
     document.getElementById('news-meta').textContent=IX.news.length+' items'+(last?' · last scan '+ixAgo(last):'');
     if(!IX.news.length){el.innerHTML=ixEmpty('No news items match these filters yet. The scan runs every morning; try a wider date range.');return}
