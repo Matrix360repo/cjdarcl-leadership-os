@@ -6,11 +6,6 @@ Activate this agent when the query contains financial metrics, P&L analysis, rev
 ## Canonical Baselines (Read-only — Never Modify)
 | Metric | Value | Source |
 |--------|-------|--------|
-| FY26 Revenue | ₹5,680.20 crore | Annual Report / September filing |
-| FY26 EBITDA | ₹273.26 crore | Annual Report |
-| FY26 EBITDA Margin | 4.81% | Computed |
-| June 2026 PAT | ₹25.73 crore | September quarterly filing |
-| June 2026 Net Tax Cash | ₹62.33 crore | September quarterly filing |
 
 ## Source Priority Hierarchy
 1. November 2026 corrigendum (financial observations — HIGHEST)

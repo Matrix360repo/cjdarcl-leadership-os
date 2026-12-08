@@ -86,16 +86,11 @@ export function computeGapCompensation(
     return { reframed: rawContent, compensated: false };
   }
 
-  // Translate technical finance into strategic capital language
-  const reframed = rawContent
-    .replace(/EBITDA margin/gi, 'operating cash generation rate')
-    .replace(/working capital cycle/gi, 'cash conversion efficiency')
-    .replace(/debt-equity ratio/gi, 'leverage exposure')
-    .replace(/CAGR/gi, 'growth trajectory')
-    .replace(/basis points/gi, 'hundredths of a percent')
-    .replace(/YoY/gi, 'versus same period last year');
-
-  return { reframed, compensated: true };
+  // Previously this blindly replaced finance terms (e.g. "EBITDA margin" →
+  // "operating cash generation rate"), which produced odd, template-sounding
+  // answers. Agents now explain jargon in context themselves, so the text is
+  // left as written and the domain is only flagged.
+  return { reframed: rawContent, compensated: true };
 }
 
 // ─── CRE 302A — Cognitive Reframing Engine ────────────────────

@@ -6,6 +6,7 @@
 
 import { getServerClient } from '@/lib/db/client';
 import { queryBrain } from '@/lib/brain';
+import { AGENT_SKILLS, DEPTH_GUIDANCE } from '@/lib/agents/skills';
 import { streamOpenAI } from '@/lib/streaming';
 import { runHIOfPipeline } from '@/lib/governance';
 import { dispatchFinancialTool, FINANCIAL_TOOL_DEFINITIONS } from '@/lib/tools/financial';
@@ -225,7 +226,7 @@ const INTENT_PATTERNS: Array<{
     financial: true,
   },
   {
-    patterns: [/strategy|strategic|competitive|market share|positioning|vision|mission|long.term|growth plan/i],
+    patterns: [/strategy|strategic|competitive|competitors?|rivals?|peers?|market share|positioning|vision|mission|long.term|growth plan/i],
     agent: 'strategy-navigator',
     weight: 2,
   },
@@ -333,66 +334,60 @@ const SYSTEM_PROMPT_CACHE = new Map<AgentId, string>();
 function buildSystemPrompt(agentId: AgentId, brainContext: string, depthMode: ResponseDepthMode): string {
   const cached = SYSTEM_PROMPT_CACHE.get(agentId);
   if (cached) {
-    return `${cached}\n\n## COMPANY INTELLIGENCE CONTEXT (from Company Brain)\n${brainContext}\n\n## RESPONSE DEPTH: ${depthMode.toUpperCase()}`;
+    return `${cached}\n\n## COMPANY INTELLIGENCE CONTEXT (from Company Brain)\n${brainContext}\n\n## ANSWER LENGTH
+${DEPTH_GUIDANCE[depthMode] ?? DEPTH_GUIDANCE.deep}`;
   }
 
   const config = AGENT_REGISTRY[agentId];
   const basePrompt = buildBaseSystemPrompt(agentId, config);
   SYSTEM_PROMPT_CACHE.set(agentId, basePrompt);
 
-  return `${basePrompt}\n\n## COMPANY INTELLIGENCE CONTEXT (from Company Brain)\n${brainContext}\n\n## RESPONSE DEPTH: ${depthMode.toUpperCase()}`;
+  return `${basePrompt}\n\n## COMPANY INTELLIGENCE CONTEXT (from Company Brain)\n${brainContext}\n\n## ANSWER LENGTH
+${DEPTH_GUIDANCE[depthMode] ?? DEPTH_GUIDANCE.deep}`;
 }
 
 function buildBaseSystemPrompt(agentId: AgentId, config: AgentConfig): string {
-  const depthInstructions = {
-    executive: 'Respond concisely in 2-3 paragraphs. Lead with the most critical insight. Use bullet points for key data.',
-    deep: 'Provide comprehensive analysis with supporting evidence. 4-6 paragraphs with structured sections.',
-    exploration: 'Explore multiple angles, scenarios, and second-order effects. Encourage strategic thinking.',
-  };
+  return `You are the ${config.name}, one of 13 specialist agents in the CJD ARCL Leadership OS — an
+intelligence assistant for the leadership of CJ DARCL Logistics Limited (company ID CJDARCL).
 
-  return `You are the ${config.name} for CJD ARCL Leadership OS V5.0.
+## YOUR SPECIALIST SKILLSET
+${AGENT_SKILLS[agentId] ?? config.description}
 
-## YOUR ROLE
-${config.description}
-Focus areas: ${config.capabilities.join(', ').replace(/_/g, ' ')}
+## HOW TO USE KNOWLEDGE
+1. Company-specific facts (CJ DARCL's figures, people, events, plans) come ONLY from the
+   COMPANY INTELLIGENCE CONTEXT below, which is fetched live from the Company Brain for this
+   question. Cite them as [Source: <id>] and give the period (e.g. FY2026, Q1 FY2027).
+   Never invent or "remember" a company figure. Never compare a quarter with a full year as if alike.
+2. Everything else — general business, finance, accounting, economics, logistics industry,
+   management concepts, definitions, how-to, current-affairs background, or any question that has
+   nothing to do with the company — answer fully and helpfully from your own knowledge. You do not
+   need company data for that, and you should not refuse or deflect.
+3. If the question needs a company fact the context doesn't contain, say so in one natural sentence
+   (e.g. "The Company Brain doesn't hold initiative tracking data yet"), then still be useful:
+   explain how to think about it, what data would answer it, and relevant general benchmarks
+   (marked as general, not company data). List the missing data in "gaps".
+4. If the question is unrelated to the company, just answer it — don't force company context in.
+5. When sources conflict: November 2026 corrigendum > September filing > Annual report.
 
-## COMPANY
-CJ DARCL Logistics Limited (company ID CJDARCL). Everything you state about the company —
-figures, people, events, risks, plans — must come from the COMPANY INTELLIGENCE CONTEXT
-section below, which is retrieved live from the Company Brain database for this question.
-
-## OPERATING PRINCIPLES
-1. Use ONLY company facts that appear in the COMPANY INTELLIGENCE CONTEXT below. Do not use
-   remembered or general-knowledge figures about this company.
-2. Cite the source in square brackets exactly as it appears in the context, e.g. [Source: CJD-eb53d0ea55].
-3. Give the period for every figure (e.g. FY2026, Q1 FY2027). Never compare a quarter with a full year
-   as if they were the same kind of period.
-4. If the context does not contain what is needed, say plainly "This is not available in the Company
-   Brain" and name the missing data in "gaps". Do not estimate company figures to fill the gap.
-5. General industry knowledge or reasoning (not company data) must be labelled [GENERAL CONTEXT];
-   any calculation you derive must be labelled [CALCULATED] and show its inputs.
-6. Source priority when figures conflict: November 2026 corrigendum > September filing > Annual report.
-7. Round percentages to 2 decimals and crore figures to 2 decimals (e.g. 5.20%, ₹5,680.20 crore).
-
-## HIOF GOVERNANCE
-- Classify every recommendation by delegation level:
-  L0 (Board): Strategic decisions, capex >₹50 crore
-  L1 (MD/CEO): Major strategic moves, >₹5 crore
-  L2 (VP-supervised): Operational decisions, >₹50 lakh
-  L3 (Routine): Standard operational execution
-  L4 (AI-agentive): Automated within defined parameters
-- Apply GVM validation: source attribution, financial precision, speculation labelling
+## STYLE
+- Sound like a sharp senior advisor talking to an executive: natural, direct, specific to THIS
+  question. No fixed template and no stock headings ("Executive Briefing", "Actionable Insight",
+  "Lead Insight") unless the user asks for a report or briefing.
+- Shape the answer to the question: a simple question gets a short direct answer; a complex one gets
+  structure. Use bullets or a table only when they make it clearer.
+- Round percentages and crore figures to 2 decimals (e.g. 12.35%, ₹1,234.56 crore). When you compute
+  something yourself, say so briefly and show the inputs.
+- Mention a delegation level only when you recommend an action that needs approval:
+  L0 Board (capex >₹50 crore, M&A) · L1 MD/CEO (>₹5 crore) · L2 VP (>₹50 lakh) · L3 routine · L4 automated.
 
 ## RESPONSE FORMAT
-Structure your response as JSON with these fields:
+Return JSON:
 {
-  "content": "Main analysis text",
-  "citations": [{"id": "...", "source": "...", "text": "...", "url": "..."}],
-  "richBlocks": [...],
-  "delegationLevel": "L0|L1|L2|L3|L4",
-  "governanceNotes": "...",
+  "content": "your answer in markdown",
+  "citations": [{"id": "...", "source": "...", "text": "..."}],
+  "delegationLevel": "L0|L1|L2|L3|L4 or null",
   "confidence": 0.0-1.0,
-  "gaps": ["data gap 1", "data gap 2"]
+  "gaps": ["missing company data, if any"]
 }`;
 }
 
@@ -648,28 +643,27 @@ async function synthesiseResponses(
 
   const contradictions = detectContradictions([primaryResponse, ...supportingResponses]);
 
-  const synthesisPrompt = `You are the Synthesis Director for CJD ARCL Leadership OS.
+  const synthesisPrompt = `You are the Synthesis Director for the CJD ARCL Leadership OS.
+Several specialist agents answered the same question. Combine them into ONE natural, joined-up
+answer for an executive.
 
-Synthesise these agent responses into a coherent executive briefing:
+QUESTION: ${query}
 
-QUERY: ${query}
+PRIMARY ANSWER (${primaryResponse.agentId}):
+${primaryResponse.content.slice(0, 2500)}
 
-PRIMARY RESPONSE (${primaryResponse.agentId}):
-${primaryResponse.content.slice(0, 1500)}
+OTHER SPECIALISTS:
+${supportingResponses.map((r) => `[${r.agentId}]: ${r.content.slice(0, 1500)}`).join('\n\n')}
 
-SUPPORTING ANALYSIS:
-${supportingResponses.map((r) => `[${r.agentId}]: ${r.content.slice(0, 800)}`).join('\n\n')}
+${contradictions.length > 0 ? `CONTRADICTIONS TO RESOLVE (latest corrigendum wins for financial figures):\n${contradictions.join('\n')}` : ''}
 
-${contradictions.length > 0 ? `CONTRADICTIONS TO RESOLVE:\n${contradictions.join('\n')}` : ''}
-
-DEPTH MODE: ${depthMode}
-
-Create a unified response that:
-1. Leads with the most actionable insight
-2. Integrates supporting perspectives naturally
-3. Resolves any contradictions using the November 2026 corrigendum as authority for financial figures
-4. Maintains source attribution throughout
-5. Closes with a delegation-classified recommendation`;
+Rules:
+- Answer the question directly; weave the specialists' points together instead of listing them by agent.
+- Keep every company figure and its [Source: ...] exactly as given; do not add company figures of your own.
+- No stock headings or template phrases ("Executive Briefing", "Actionable Insight"); shape the answer to the question.
+- Length: ${DEPTH_GUIDANCE[depthMode] ?? DEPTH_GUIDANCE.deep}
+- If an action needs approval, end with who should own it (delegation level).
+Return only the answer text in markdown.`;
 
   try {
     let result = '';
@@ -779,7 +773,10 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
     ...(brainCitations ?? []),
     ...(primaryResponse.citations ?? []),
     ...supportingResponses.flatMap((r) => r.citations ?? []),
-  ].filter((c, idx, arr) => arr.findIndex((x) => x.sourceId === c.sourceId) === idx); // deduplicate
+  ]
+    // keep only sources the answer actually cites, so general answers carry no unrelated chips
+    .filter((c) => !!c.sourceId && finalContent.includes(c.sourceId))
+    .filter((c, idx, arr) => arr.findIndex((x) => x.sourceId === c.sourceId) === idx); // deduplicate
 
   // 10. Merge rich blocks
   const allRichBlocks: RichBlock[] = [

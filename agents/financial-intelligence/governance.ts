@@ -18,23 +18,7 @@ export function validateFinancialResponse(response: AgentResponse): GovernanceVa
     warnings.push('GVM-700: Response may contain unlabelled speculation');
   }
 
-  // Check canonical baseline compliance
-  const CANONICAL = {
-    'FY26 Revenue': 5680.20,
-    'FY26 EBITDA': 273.26,
-    'June 2026 PAT': 25.73,
-  };
-
-  // Extract ₹ figures from content and check against baselines
-  const rupeeFigures = response.content.match(/₹[\d,]+(\.\d+)?\s*crore/gi) || [];
-  for (const fig of rupeeFigures) {
-    const num = parseFloat(fig.replace(/[₹, crore]/gi, ''));
-    for (const [key, baseline] of Object.entries(CANONICAL)) {
-      if (Math.abs(num - baseline) < 0.5 && Math.abs(num - baseline) > 0.01) {
-        warnings.push(`GVM-700: Possible imprecise ${key} figure: ${num} vs canonical ${baseline}`);
-      }
-    }
-  }
+  // Company figures are not hardcoded; values come from the Company Brain at runtime.
 
   // Delegation level validation
   const DELEGATION_THRESHOLDS = {
