@@ -25,7 +25,7 @@ async function kpiLines(): Promise<string> {
 export async function dailyBriefing(): Promise<Record<string, unknown>> {
   const profile = await getCompanyProfile();
   const news = (await recent('industry_news', 3, 60)).sort((a, b) => (b.raw?.relevance ?? 0) - (a.raw?.relevance ?? 0)).slice(0, 15);
-  const moves = await recent('competitor_observation', 10, 40);
+  const moves = await recent('competitor_observation', 30, 40);
   const kpis = await kpiLines();
   if (!news.length && !moves.length) throw new Error('nothing new to brief on (no news or competitor items in window)');
   const brief = await llmJSON<Record<string, unknown>>(
