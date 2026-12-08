@@ -438,7 +438,7 @@ async function buildBrainContext(query: string, _agentId: AgentId, allowed: Set<
 
     if (brainResult.facts.length > 0) {
       contextParts.push('### Relevant Facts');
-      for (const fact of brainResult.facts.slice(0, 12)) {
+      for (const fact of brainResult.facts.slice(0, 36)) {
         const factText = `${fact.metric.replace(/_/g, " ")} (${fact.period ?? "period n/a"}, fact ${fact.id}): ${fact.value ?? fact.valueText ?? "n/a"} ${fact.unit ?? ""}`.trim();
         contextParts.push(`- ${factText} [Source: ${fact.sourceId}]`);
         citations.push({

@@ -149,13 +149,25 @@ export async function searchFacts(
   const periodRank = (p?: string) => (p ? (p.startsWith('Q1') ? 0.5 : 0) + Number(p.slice(-4)) : 0);
   const scored = facts.map((f) => {
     const metric = f.metric.toLowerCase();
-    let score = keywords.reduce((s, k) => s + (metric.includes(k) ? 3 : 0), 0);
+    let score = keywords.reduce((s, k) => s + (metric.includes(k) ? 3 : 0) + (metric.startsWith(k) ? 2 : 0), 0);
     if (metric === keywords.join('_')) score += 2;
     if (f.period && periods.includes(f.period)) score += 5;
     return { f, score };
   });
   scored.sort((a, b) => b.score - a.score || periodRank(b.f.period) - periodRank(a.f.period));
-  return scored.slice(0, limit).map((s) => s.f);
+  // Pick the best-matching metrics, then return EVERY period of each, so trends are complete
+  const metricOrder: string[] = [];
+  for (const s of scored) {
+    if (s.score <= 0) break;
+    if (!metricOrder.includes(s.f.metric)) metricOrder.push(s.f.metric);
+    if (metricOrder.length >= 6) break;
+  }
+  if (!metricOrder.length) return scored.slice(0, limit).map((s) => s.f);
+  const rank = new Map(metricOrder.map((m, i) => [m, i]));
+  return facts
+    .filter((f) => rank.has(f.metric))
+    .sort((a, b) => rank.get(a.metric)! - rank.get(b.metric)! || periodRank(b.period) - periodRank(a.period))
+    .slice(0, Math.max(limit, 36));
 }
 
 // ─── Semantic passage search (pgvector) ──────────────────────
