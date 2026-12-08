@@ -34,7 +34,65 @@ async function companyContext(): Promise<string> {
   return Array.from(latest.values()).join('; ');
 }
 
+type ScoreInput = { headline: string; summary?: string; source?: string; date: string };
+
+/** AI scores each item for this company. Throws if scoring fails, so unscored items are never stored. */
+async function assess(items: ScoreInput[]): Promise<Map<number, Assessed>> {
+  const profile = await getCompanyProfile();
+  const ctx = await companyContext();
+  const out = new Map<number, Assessed>();
+  for (let s = 0; s < items.length; s += 15) {
+    const batch = items.slice(s, s + 15);
+    const res = await llmJSON<{ items: Assessed[] }>(
+      `You are the market-intelligence analyst for ${profile.name} (${profile.industry}, ${profile.country}). Company facts: ${ctx}. ` +
+      `For each news item judge, specifically for this company: relevance 0-100; impactLevel High|Medium|Low; impact (1 sentence on the business effect); ` +
+      `opportunity (1 concrete sentence, or "No direct opportunity"); opportunityType one of ${OPPORTUNITY_TYPES.join(', ')}; priority P1|P2|P3; ` +
+      `category one of ${NEWS_CATEGORIES.join(', ')}. Be sober — generic news scores below 40. Return JSON {"items":[{"i":index,...}]} covering every item.`,
+      JSON.stringify(batch.map((x, i) => ({ i, ...x })))
+    );
+    if (!res?.items?.length) throw new Error('news scoring failed (AI returned no assessment)');
+    for (const a of res.items) if (typeof a.i === 'number' && a.i >= 0 && a.i < batch.length) out.set(s + a.i, a);
+  }
+  return out;
+}
+
+function scoredRaw(a: Assessed | undefined, fallbackCategory: string) {
+  return {
+    category: NEWS_CATEGORIES.includes(a?.category ?? '') ? a!.category : fallbackCategory,
+    relevance: Math.max(0, Math.min(100, Math.round(Number(a?.relevance) || 0))), impactLevel: a?.impactLevel ?? 'Low',
+    opportunity: a?.opportunity ?? '', opportunityType: OPPORTUNITY_TYPES.includes(a?.opportunityType ?? '') ? a!.opportunityType : 'None',
+    priority: a?.priority ?? 'P3', assessed: !!a,
+  };
+}
+
+/** Re-scores recent items that were stored without an assessment. */
+export async function rescoreUnassessed(): Promise<number> {
+  const { data } = await db().from('events').select('id,event_name,description,event_date,impact,raw')
+    .eq('event_type', 'industry_news').eq('company_id', companyId()).eq('raw->>assessed', 'false').limit(60);
+  const rows = (data ?? []) as { id: string; event_name: string; description: string; event_date: string; raw: Record<string, unknown> }[];
+  if (!rows.length) return 0;
+  const scores = await assess(rows.map((r) => ({ headline: r.event_name, summary: r.description, source: String(r.raw?.source ?? ''), date: r.event_date })));
+  let n = 0;
+  for (const [i, r] of rows.entries()) {
+    const a = scores.get(i);
+    if (!a) continue;
+    await db().from('events').update({ impact: a.impact ?? '', raw: { ...r.raw, ...scoredRaw(a, String(r.raw?.category ?? 'Market & Demand')) } }).eq('id', r.id);
+    n++;
+  }
+  return n;
+}
+
+/** Generic section/listing pages are not articles. */
+function looksLikeArticle(url: string): boolean {
+  try {
+    const p = new URL(url).pathname.replace(/\/+$/, '');
+    const last = p.split('/').pop()?.toLowerCase() ?? '';
+    return p.length >= 12 && !['news', 'latest', 'category', 'tag', 'tags', 'index', 'home', 'search'].includes(last);
+  } catch { return false; }
+}
+
 export async function scanNews(): Promise<Record<string, unknown>> {
+  const rescored = await rescoreUnassessed();
   const profile = await getCompanyProfile();
   const today = todayIST();
   const searches = await Promise.all(profile.newsTopics.map((topic) =>
@@ -57,7 +115,7 @@ export async function scanNews(): Promise<Record<string, unknown>> {
     for (const [i, it] of items.entries()) {
       const url = urls[i];
       const published = validDate(it.published);
-      if (!url || !published || !it.headline) { rejected++; continue; }
+      if (!url || !published || !it.headline || !looksLikeArticle(url)) { rejected++; continue; }
       const key = cleanUrl(url).replace(/[?#].*$/, '');
       const tkey = normaliseTitle(it.headline);
       if (seen.has(key) || seen.has(tkey)) continue;
@@ -74,20 +132,11 @@ export async function scanNews(): Promise<Record<string, unknown>> {
     : { data: [] as { id: string; raw: { titleHash?: string } }[] };
   const known = new Set<string>((existing ?? []).flatMap((e: { id: string; raw: { titleHash?: string } }) => [e.id, e.raw?.titleHash ?? '']));
   const fresh = candidates.map((c, i) => ({ c, id: ids[i], th: tids[i] })).filter((x) => !known.has(x.id) && !known.has(x.th));
-  if (!fresh.length) return { searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length, stored: 0 };
+  if (!fresh.length) return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length, stored: 0 };
 
-  const ctx = await companyContext();
-  const assessed = await llmJSON<{ items: Assessed[] }>(
-    `You are the market-intelligence analyst for ${profile.name} (${profile.industry}, ${profile.country}). Company facts: ${ctx}. ` +
-    `For each news item judge, specifically for this company: relevance 0-100; impactLevel High|Medium|Low; impact (1 sentence on the business effect); ` +
-    `opportunity (1 concrete sentence, or "No direct opportunity"); opportunityType one of ${OPPORTUNITY_TYPES.join(', ')}; priority P1|P2|P3; ` +
-    `category one of ${NEWS_CATEGORIES.join(', ')}. Be sober — generic news scores below 40. Return {"items":[{"i":index,...}]}.`,
-    JSON.stringify(fresh.map((x, i) => ({ i, headline: x.c.headline, summary: x.c.summary, source: x.c.source, date: x.c.published })))
-  );
-  const byIndex = new Map<number, Assessed>((assessed?.items ?? []).map((a) => [a.i, a]));
-
+  const scores = await assess(fresh.map((x) => ({ headline: x.c.headline!, summary: x.c.summary, source: x.c.source, date: x.c.published })));
   const rows = fresh.map((x, i) => {
-    const a = byIndex.get(i);
+    const a = scores.get(i);
     return {
       id: x.id,
       company_id: companyId(),
@@ -96,15 +145,10 @@ export async function scanNews(): Promise<Record<string, unknown>> {
       event_date: x.c.published,
       description: x.c.summary ?? '',
       impact: a?.impact ?? '',
-      raw: {
-        url: x.c.url, source: x.c.source || hostOf(x.c.url), category: a?.category || x.c.category || 'Market & Demand',
-        relevance: Math.max(0, Math.min(100, Math.round(a?.relevance ?? 0))), impactLevel: a?.impactLevel ?? 'Low',
-        opportunity: a?.opportunity ?? '', opportunityType: a?.opportunityType ?? 'None', priority: a?.priority ?? 'P3',
-        titleHash: x.th, capturedAt: new Date().toISOString(), assessed: !!a,
-      },
+      raw: { url: x.c.url, source: x.c.source || hostOf(x.c.url), titleHash: x.th, capturedAt: new Date().toISOString(), ...scoredRaw(a, x.c.category || 'Market & Demand') },
     };
   });
   const { error } = await db().from('events').upsert(rows);
   if (error) throw new Error('news store failed: ' + error.message);
-  return { searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length - fresh.length, stored: rows.length };
+  return { rescored, searched: profile.newsTopics.length, candidates: candidates.length, rejected, duplicates: candidates.length - fresh.length, stored: rows.length };
 }

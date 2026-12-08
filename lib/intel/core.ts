@@ -80,7 +80,7 @@ export async function llmJSON<T = unknown>(system: string, user: string, opts: {
         model: opts.model ?? process.env.OPENAI_MODEL_FAST ?? 'gpt-4o-mini',
         temperature: 0.2,
         response_format: { type: 'json_object' },
-        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        messages: [{ role: 'system', content: system + ' Respond with a single valid JSON object.' }, { role: 'user', content: user }],
       }),
     });
     if (!r.ok) {
