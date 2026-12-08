@@ -2500,16 +2500,16 @@ async function callOpenAI(specialist, message, depthMode){
 // LIVE KPI TILES — values come from the Supabase Company Brain via /api/kpis
 // ═══════════════════════════════════════
 function periodRank(p){
-  const m=String(p).match(/^(?:Q([1-4])\s+)?FY(\d{4})$/);
+  const m=String(p).match(/^(?:([QH])([1-4])\s+)?FY(\d{4})$/);
   if(!m)return -1;
-  return parseInt(m[2],10)*10+(m[1]?parseInt(m[1],10):4);
+  const end=!m[1]?4:(m[1]==='H'?Number(m[2])*2:Number(m[2]));return parseInt(m[3],10)*10+end+(m[1]?0:0.5);
 }
 function kpiSeries(F,metric){
   const per=F[metric]||{};
   return Object.keys(per).map(p=>({period:p,rank:periodRank(p),...per[p]})).filter(x=>x.rank>0).sort((a,b)=>a.rank-b.rank);
 }
 function kpiFY(F,metric,offset){ // latest full fiscal year (offset 1 = the year before)
-  const s=kpiSeries(F,metric).filter(x=>!/^Q/.test(x.period));
+  const s=kpiSeries(F,metric).filter(x=>!/^[QH]/.test(x.period));
   return s[s.length-1-(offset||0)]||null;
 }
 function kpiLatest(F,metric){const s=kpiSeries(F,metric);return s[s.length-1]||null;}
@@ -2596,7 +2596,10 @@ async function loadLiveKpis(){
     if(t.label&&labelEl.firstChild&&labelEl.firstChild.nodeType===3)labelEl.firstChild.textContent=t.label+' ';
     const dEl=card.querySelector('.card-delta');
     if(dEl&&t.delta){dEl.textContent=t.delta;dEl.className='card-delta '+(t.neutral?'delta-nu':(t.good?'delta-up':'delta-dn'));}
-    card.title='Live from Supabase · '+t.fact.period+' · fact '+t.fact.id+(t.fact.sourceId?(' · source '+t.fact.sourceId):'');
+    let host='';try{host=t.fact.url?new URL(t.fact.url).hostname.replace(/^www\./,''):'';}catch(e){}
+    card.title=(t.fact.web?'Live from the web (auto-refreshed, double-checked) · ':'Live from Supabase · ')+t.fact.period+' · fact '+t.fact.id+
+      (host?(' · '+host):(t.fact.sourceId?(' · source '+t.fact.sourceId):''))+
+      (data.webCheckedAt?(' · web last checked '+new Date(data.webCheckedAt).toLocaleDateString('en-IN')):'');
     tag.textContent='LIVE';
     n++;
   });

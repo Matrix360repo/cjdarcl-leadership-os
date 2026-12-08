@@ -7,6 +7,7 @@
 import { getServerClient } from '@/lib/db/client';
 import { queryBrain } from '@/lib/brain';
 import { AGENT_SKILLS, DEPTH_GUIDANCE } from '@/lib/agents/skills';
+import { webSearch, hostOf } from '@/lib/web/search';
 import { streamOpenAI } from '@/lib/streaming';
 import { runHIOfPipeline } from '@/lib/governance';
 import { dispatchFinancialTool, FINANCIAL_TOOL_DEFINITIONS } from '@/lib/tools/financial';
@@ -252,7 +253,7 @@ const INTENT_PATTERNS: Array<{
     weight: 2,
   },
   {
-    patterns: [/scenario|what.if|simulat|forecast|projection|model|assumption|sensitivity|grows? (by )?\d+\s*%|stress.test/i],
+    patterns: [/scenario|what.if|simulat|forecast|projection|model|assumption|sensitivity|grows? (by )?\d+\s*%|stress.test/i],
     agent: 'scenario-architect',
     financial: true,
     weight: 3,
@@ -263,7 +264,7 @@ const INTENT_PATTERNS: Array<{
     weight: 2,
   },
   {
-    patterns: [/decision|recommend|advise|option|choice|priority|should (I|we)|what should|invest(ment)?/i],
+    patterns: [/decision|recommend|advise|option|choice|priority|should (I|we)|what should|invest(ment)?/i],
     agent: 'decision-advisor',
     weight: 2,
   },
@@ -367,7 +368,13 @@ ${AGENT_SKILLS[agentId] ?? config.description}
    explain how to think about it, what data would answer it, and relevant general benchmarks
    (marked as general, not company data). List the missing data in "gaps".
 4. If the question is unrelated to the company, just answer it — don't force company context in.
-5. When sources conflict: November 2026 corrigendum > September filing > Annual report.
+5. LIVE WEB RESULTS (when present in the context) are current internet findings searched for this
+   question. Use them for anything recent: latest results, IPO status, share price, news, market,
+   competitors, regulation. Cite them as [Source: <full URL>] and always state the date of the
+   information. If a web figure is newer than the Company Brain, lead with the newer one and
+   mention the earlier figure; if they conflict for the same period, say so and prefer the
+   primary source (SEBI/NSE/BSE filings, company releases, credit-rating reports) over news.
+6. When filed sources conflict: November 2026 corrigendum > September filing > Annual report.
 
 ## STYLE
 - Sound like a sharp senior advisor talking to an executive: natural, direct, specific to THIS
@@ -457,6 +464,38 @@ async function buildBrainContext(query: string, _agentId: AgentId): Promise<{ co
       citations: [],
     };
   }
+}
+
+// ─── Live Web Context ─────────────────────────────────────────────────────────
+
+const WEB_TRIGGER =
+  /\b(latest|current(ly)?|today|now|recent(ly)?|news|update[sd]?|status|this (week|month|quarter|year)|price|share|stock|ipo|listing|listed|market|competitors?|rivals?|peers?|industry|sector|trend|regulat\w*|policy|budget|economy|inflation|diesel|fuel|rate|20(2[6-9]|3\d))\b/i;
+const COMPANY_TRIGGER = /\b(cj ?darcl|cjd|darcl|our|we|us|company)\b/i;
+
+async function buildWebContext(query: string): Promise<{ context: string; citations: Citation[] } | null> {
+  const today = new Date().toISOString().slice(0, 10);
+  const web = await webSearch(
+    `Today is ${today}. Search the web for current, dated information to help answer this question ` +
+      `from the leadership team of CJ Darcl Logistics Limited (Indian logistics company, 50% owned by ` +
+      `CJ Logistics, Korea):\n"${query}"\n` +
+      `Prefer primary sources (SEBI/NSE/BSE filings, company website and releases, CRISIL/ICRA) and ` +
+      `reputable business news. Give concise findings; put a date on every figure; say if nothing ` +
+      `recent was found.`,
+    { timeoutMs: 25000 }
+  );
+  if (!web) return null;
+  const citations: Citation[] = web.citations.slice(0, 8).map((c, i) => ({
+    id: `web-${i}`,
+    sourceId: c.url,
+    sourceName: hostOf(c.url),
+    text: c.title ?? c.url,
+    confidence: 'medium',
+  }));
+  const sourceLines = citations.map((c) => `- ${c.text}: ${c.sourceId}`).join('\n');
+  const context =
+    `\n\n### Live web results (searched ${today})\n${web.text}\n` +
+    (citations.length ? `Web sources:\n${sourceLines}` : '');
+  return { context, citations };
 }
 
 // ─── Single Agent Execution ───────────────────────────────────────────────────
@@ -700,11 +739,18 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
   const classification = classifyIntent(query);
   const primaryAgentId = preferredAgent ?? classification.primaryAgent;
 
-  // 2. Build brain context
-  const { context: brainContext, citations: brainCitations } = await buildBrainContext(
-    query,
-    primaryAgentId as AgentId
-  );
+  // 2. Build brain context (+ live web search for time-sensitive or uncovered company questions)
+  const timeSensitive = WEB_TRIGGER.test(query);
+  const [brain, earlyWeb] = await Promise.all([
+    buildBrainContext(query, primaryAgentId as AgentId),
+    timeSensitive ? buildWebContext(query) : Promise.resolve(null),
+  ]);
+  let web = earlyWeb;
+  if (!web && !timeSensitive && brain.citations.length === 0 && COMPANY_TRIGGER.test(query)) {
+    web = await buildWebContext(query);
+  }
+  const brainContext = brain.context + (web?.context ?? '');
+  const brainCitations: Citation[] = [...brain.citations, ...(web?.citations ?? [])];
 
   // 3. Load conversation history
   let conversationContext: Array<{ role: string; content: string }> = [];
@@ -776,7 +822,7 @@ export async function orchestrate(request: OrchestrationRequest): Promise<Orches
     ...supportingResponses.flatMap((r) => r.citations ?? []),
   ]
     // keep only sources the answer actually cites, so general answers carry no unrelated chips
-    .filter((c) => !!c.sourceId && finalContent.includes(c.sourceId))
+    .filter((c) => !!c.sourceId && (c.id.startsWith('web-') || finalContent.includes(c.sourceId)))
     .filter((c, idx, arr) => arr.findIndex((x) => x.sourceId === c.sourceId) === idx); // deduplicate
 
   // 10. Merge rich blocks

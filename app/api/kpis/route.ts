@@ -11,10 +11,10 @@ export async function GET() {
     const db = createServerClient();
     const { data, error } = await db
       .from('facts')
-      .select('id, metric, period, value, unit, source_id');
+      .select('id, metric, period, value, unit, source_id, source_ref, verification_status');
     if (error) throw error;
 
-    const facts: Record<string, Record<string, { id: string; value: number; unit: string | null; sourceId: string | null }>> = {};
+    const facts: Record<string, Record<string, { id: string; value: number; unit: string | null; sourceId: string | null; url: string | null; web: boolean }>> = {};
     for (const row of data ?? []) {
       if (row.value === null || row.value === undefined || !row.period) continue;
       (facts[row.metric] ??= {})[row.period] = {
@@ -22,11 +22,17 @@ export async function GET() {
         value: Number(row.value),
         unit: row.unit,
         sourceId: row.source_id,
+        url: row.source_ref && /^https?:/.test(row.source_ref) ? row.source_ref : null,
+        web: row.verification_status === 'web-confirmed',
       };
     }
 
+    // When the daily web refresh last ran (see /api/cron/refresh-stats)
+    const { data: log } = await db.from('sources').select('raw').eq('id', 'WEB-REFRESH-LOG').maybeSingle();
+    const webCheckedAt = (log?.raw as { ranAt?: string } | null)?.ranAt ?? null;
+
     return NextResponse.json(
-      { facts, generatedAt: new Date().toISOString() },
+      { facts, generatedAt: new Date().toISOString(), webCheckedAt },
       { headers: { 'Cache-Control': 's-maxage=60, stale-while-revalidate=300' } }
     );
   } catch (err) {
